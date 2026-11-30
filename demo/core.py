@@ -176,6 +176,12 @@ def scenarios():
     return out
 
 
+JUMPS = {"Before the leak": ("before", "app_pages/monitor.py"),
+         "Alarm fires": ("alarm", "app_pages/monitor.py"),
+         "History catches the leak": ("history", "app_pages/inspection.py"),
+         "Full leak replay": ("compare", "app_pages/replay.py")}
+
+
 def set_scenario(event, seed, clock):
     """Button callback: set the shared controls to a scenario (callbacks run before the widgets are drawn)."""
     st.session_state["event"] = event; st.session_state["seed"] = seed
@@ -191,12 +197,20 @@ def sidebar():
     if st.session_state.pop("stop_play", False):
         st.session_state["playing"] = False
     sb = st.sidebar
-    sb.markdown("**Metro train air compressor (APU)**  \nMetroPT-3 · Porto metro · 2020")
-    event = sb.selectbox("Test period", ["F2", "F3", "F4"], key="event", format_func=EVENT_NAMES.get)
-    seed = sb.selectbox("Inspection schedule", list(range(5)), key="seed", format_func=lambda s: f"Schedule {s + 1}")
-    method = sb.selectbox("Alarm rule", list(METHODS), key="method", format_func=METHODS.get)
-    fa = sb.select_slider("Alarm sensitivity (false alarms per day allowed)", [0.5, 1.0, 2.0, 5.0],
-                          key="fa", help="Set on normal data from before the test period. The thesis uses 1 per day.")
+    with sb.container(horizontal=True, vertical_alignment="center"):
+        st.markdown("**APU-01** · air compressor")
+        jump = st.menu_button("Jump to", list(JUMPS), key="jump", icon=":material/bolt:", type="tertiary")
+    if jump:                                       # before the widgets below are drawn, so their state can change
+        ev, sd, t = scenarios()[JUMPS[jump][0]]
+        set_scenario(ev, sd, t)
+        st.switch_page(JUMPS[jump][1])
+    status_slot, clock_slot = sb.container(), sb.container()
+    with sb.expander("Settings", icon=":material/tune:"):
+        event = st.selectbox("Test period", ["F2", "F3", "F4"], key="event", format_func=EVENT_NAMES.get)
+        seed = st.selectbox("Inspection schedule", list(range(5)), key="seed", format_func=lambda s: f"Schedule {s + 1}")
+        method = st.selectbox("Alarm rule", list(METHODS), key="method", format_func=METHODS.get)
+        fa = st.select_slider("False alarms per day allowed", [0.5, 1.0, 2.0, 5.0], key="fa")
+    sb = clock_slot
     d, info = run(event, seed, fa)
     lo, hi = d.time.min().to_pydatetime(), d.time.max().to_pydatetime()
     key = f"clock_{event}_{seed}"
@@ -206,18 +220,17 @@ def sidebar():
     if key not in st.session_state:
         st.session_state[key] = min(max(info["leak"][0] - pd.Timedelta("2h"), d.time.min()), d.time.max()).to_pydatetime()
     clock = sb.slider("System clock", min_value=lo, max_value=hi, step=WIN.to_pytimedelta(), format="MMM D, HH:mm",
-                      key=key, help="Replay time. Everything in the system shows what was known at this moment.")
-    with sb.container(horizontal=True, vertical_alignment="bottom"):
-        st.toggle("Play", key="playing", help="Advance the system clock automatically, like a live feed.")
+                      key=key)
+    with sb.container(horizontal=True, vertical_alignment="center"):
+        st.toggle("Play", key="playing")
         st.selectbox("Speed", [1, 3, 6], key="speed", format_func=lambda k: f"{k * 10} min/s", label_visibility="collapsed")
     clock = pd.Timestamp(clock)
     now = d[d.time <= clock]
     if len(now):
         last = now.iloc[-1]
         state, icon, color = status_of(float(last[f"risk_{method}"]), bool(last[f"alarm_{method}"]))
-        sb.badge(f"{state} · {clock:%b %d, %H:%M}", icon=icon, color=color)
-    sb.caption(":material/history: Replay of recorded data, not a live connection. Models are trained only on data "
-               "from before the test period.")
+        status_slot.badge(f"{state} · {clock:%b %d, %H:%M}", icon=icon, color=color, width="stretch")
+    st.sidebar.badge("Replay · MetroPT-3 recorded data", icon=":material/history:", color="gray")
     return dict(event=event, seed=seed, method=method, fa=fa, d=d, info=info, clock=clock, lo=lo, hi=hi, clock_key=key)
 
 

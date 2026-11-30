@@ -2,11 +2,8 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-st.caption("How the method behind this system was tested in the thesis. All results use grouped cross-validation or "
-           "forward-in-time splits; thresholds and settings are chosen without test data. PR-AUC: area under the "
-           "precision-recall curve (1 is perfect).")
 
-st.subheader("Main result: synthetic factory benchmark (AI4I-PMDI, 10 schedules)", anchor=False)
+st.subheader("AI4I-PMDI · 10 inspection schedules", anchor=False)
 ai = pd.DataFrame({
     "Input": ["Current readings only", "LOCF with indicators", "AMA (current + last readings)", "Evidence-gated history"],
     "All faults": [0.454, 0.568, 0.577, 0.588],
@@ -19,8 +16,7 @@ st.altair_chart(alt.Chart(long).mark_bar().encode(
     color=alt.Color("Faults:N", legend=alt.Legend(orient="top", title=None)),
     yOffset="Faults:N", tooltip=["Input", "Faults", alt.Tooltip("PR-AUC:Q", format=".3f")]).properties(height=260),
     alt="PR-AUC of four inputs on AI4I-PMDI, for all faults and for faults visible only in unmeasured sensors")
-st.caption("Evidence gate minus AMA: +0.011 (95% interval +0.001 to +0.022, p = 0.045). Evidence gate minus LOCF: "
-           "+0.021 (+0.007 to +0.033, p = 0.002). Paired bootstrap over machines.")
+st.caption("Gate − AMA +0.011 (p = 0.045) · Gate − LOCF +0.021 (p = 0.002) · paired bootstrap over machines")
 
 st.subheader("All datasets", anchor=False)
 st.dataframe(pd.DataFrame([
@@ -45,13 +41,3 @@ st.dataframe(pd.DataFrame([
     {"Model": "Causal Transformer (tuned)", "AI4I-PMDI": 0.222, "C-MAPSS FD001": 0.975, "C-MAPSS FD002": 0.962},
 ]), hide_index=True, alt="PR-AUC of the evidence gate and tuned sequence models",
     column_config={c: st.column_config.NumberColumn(format="%.3f") for c in ["AI4I-PMDI", "C-MAPSS FD001", "C-MAPSS FD002"]})
-st.caption("The Transformer is better on slowly wearing engines, where the whole history of a unit matters. On faults "
-           "that appear suddenly in sensors that were not measured (AI4I-PMDI), the simple evidence-gated history is far "
-           "better. FD002 Transformer: one schedule.")
-
-st.subheader("Limits", anchor=False)
-st.markdown(
-    "- Most fault labels come from synthetic or simulated data; the real datasets have few recorded faults.\n"
-    "- On MetroPT-3 the partial-inspection schedule is simulated on readings that were in fact complete.\n"
-    "- The system has not been run live in a plant. This app replays recorded data."
-)

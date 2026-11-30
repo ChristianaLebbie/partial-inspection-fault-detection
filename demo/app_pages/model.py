@@ -5,8 +5,6 @@ import streamlit as st
 import core
 
 ctx = st.session_state["ctx"]; info = ctx["info"]; tr = info["train"]
-st.caption(f"Models for {core.EVENT_NAMES[ctx['event']]}, schedule {ctx['seed'] + 1}. A separate set is trained for "
-           "each test period, always on data recorded before it.")
 
 with st.container(horizontal=True):
     st.metric("Training period", f"{pd.Timestamp(tr['fit_from']):%b %d} – {pd.Timestamp(tr['fit_to']):%b %d}",
@@ -30,9 +28,7 @@ st.dataframe(pd.DataFrame([
     {"Model": "Combined rule, history part", "Inputs": f"{len(tr['features_ama'])}, trained with onset examples",
      "Alarm threshold": fmt(th), "Used by": "Combined rule"},
 ]), hide_index=True, alt="The models, their inputs and alarm thresholds")
-st.caption(f"All models: gradient-boosted trees (XGBoost, 300 trees, depth 4, learning rate 0.05). Thresholds for "
-           f"{ctx['fa']:g} false alarm(s) per day on the calibration inspections. Combined rule: "
-           f"{info['share']:.0%} of the false-alarm budget to the current part, chosen on the previous leak.")
+st.caption(f"XGBoost · 300 trees · depth 4 · learning rate 0.05 · {ctx['fa']:g} false alarm/day · combined-rule share {info['share']:.0%}")
 
 st.subheader("Evidence gate", anchor=False)
 ev = pd.DataFrame([{"Sensor": core.nice(s), "Group": core.sensor_group(s), "Evidence kept": v["E"]}
@@ -45,14 +41,11 @@ bars = alt.Chart(ev).mark_bar().encode(
     tooltip=["Sensor", "Group", alt.Tooltip("Evidence kept:Q", format=".2f")])
 st.altair_chart((bars + rule).properties(height=22 * len(ev) + 40),
                 alt="Evidence kept by each sensor's last reading, with the gate at 0.5")
-st.caption("E = how well the last earlier reading separates faults from normal operation, divided by how well the "
-           "current reading does, on training data only. History is kept when E ≥ 0.5 (red line). On this slowly "
-           "changing compressor every sensor keeps its evidence; on AI4I-PMDI the gate drops speed and torque history.")
+st.caption("History kept when E ≥ 0.5 (training data only).")
 
 st.subheader("Safeguards against leakage", anchor=False)
-st.markdown(
-    "- Training, calibration and threshold choice use only data recorded **before** the test period.\n"
-    "- History features use strictly earlier inspections; a unit test checks that changing present or future data "
-    "never changes a record's features.\n"
-    "- Labels are never an input. The maintenance record is shown only to evaluate the alarms."
-)
+with st.container(horizontal=True):
+    st.badge("Trained only on data before the test period", icon=":material/history:", color="green")
+    st.badge("History from strictly earlier inspections", icon=":material/lock_clock:", color="green")
+    st.badge("Thresholds set on earlier normal data", icon=":material/tune:", color="green")
+    st.badge("Labels never used as input", icon=":material/block:", color="green")

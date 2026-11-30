@@ -7,70 +7,87 @@ import core
 ctx = st.session_state["ctx"]; d, info, clock, m = ctx["d"], ctx["info"], ctx["clock"], ctx["method"]
 now = d[d.time <= clock]
 if now.empty:
-    st.info("No inspections yet at this time. Move the system clock forward.", icon=":material/schedule:")
+    st.info("Waiting for the first inspection.", icon=":material/schedule:")
     st.stop()
 last = now.iloc[-1]
 risk = float(last[f"risk_{m}"])
-state, icon, color = core.status_of(risk if not last[f"alarm_{m}"] else max(risk, 1.0))
-st.caption(f"Air compressor (APU) of a metro train · {core.METHODS[m]} · "
-           f"{ctx['fa']:g} false alarm(s) per day allowed · system clock {clock:%b %d %Y, %H:%M}")
-
+state, icon, color = core.status_of(risk, bool(last[f"alarm_{m}"]))
 ep = core.episodes(d, m, until=clock)
-active = ep[(ep.end >= last.time)] if len(ep) else ep
-day = now[now.time > clock - pd.Timedelta("24h")]
+acks = st.session_state.get("acks", {})
+prefix = f"{ctx['event']}|{ctx['seed']}|{m}|{ctx['fa']}|"
+open_n = sum(1 for s in ep.start if not acks.get(prefix + str(s), {}).get("ack")) if len(ep) else 0
+active = ep[ep.end >= last.time] if len(ep) else ep
+sens = core.sensors()
+fresh = sum(not np.isnan(last[f"seen_{s}"]) for s in sens)
+
+with st.container(horizontal=True, vertical_alignment="center"):
+    st.badge(state, icon=icon, color=color)
+    st.badge(core.METHODS[m], icon=":material/rule:", color="blue")
+    st.badge(f"{ctx['fa']:g} false alarm/day budget", icon=":material/tune:", color="gray")
+    st.badge(f"{clock:%a %b %d %Y · %H:%M}", icon=":material/schedule:", color="gray")
 
 with st.container(horizontal=True):
     st.metric("Status", state, border=True, height="stretch")
     st.metric("Risk index", f"{risk:.2f}", border=True, height="stretch",
-              help="Fault score divided by the alarm threshold of the selected rule. Alarm at 1 or more, watch from 0.5.")
-    st.metric("Alarm active since", f"{active.start.iloc[0]:%b %d, %H:%M}" if len(active) else "no active alarm",
-              border=True, height="stretch")
-    st.metric("Alarm episodes, last 24 h", len(ep[ep.end > clock - pd.Timedelta("24h")]) if len(ep) else 0,
-              border=True, height="stretch")
-    st.metric("Inspections, last 24 h", len(day), border=True, height="stretch")
+              chart_data=d[(d.time > clock - pd.Timedelta("6h")) & (d.time <= clock)][f"risk_{m}"].clip(upper=2).round(3).tolist(),
+              chart_type="area")
+    st.metric("Active alarm since", f"{active.start.iloc[0]:%H:%M}" if len(active) else "—", border=True, height="stretch")
+    st.metric("Open alarms", open_n, border=True, height="stretch")
+    st.metric("Inspections · 24 h", len(now[now.time > clock - pd.Timedelta("24h")]), border=True, height="stretch")
+    st.metric("Sensors read now", f"{fresh} / {len(sens)}", border=True, height="stretch")
 
 if state == "Alarm":
-    st.error(f"The {core.METHODS[m].lower()} is raising an alarm. Inspect the air system of the compressor "
-             "(pipes, valves and seals) for a leak.", icon=":material/error:", title="Alarm")
-elif state == "Watch":
-    st.warning("The risk index is rising but is still below the alarm level.", icon=":material/warning:", title="Watch")
-else:
-    st.success("No sign of a fault in the latest inspections.", icon=":material/check_circle:", title="Normal")
+    st.error(f"Alarm since {active.start.iloc[0]:%H:%M} · check air system for leaks" if len(active) else "Alarm",
+             icon=":material/error:")
+
+with st.container(border=True):
+    with st.container(horizontal=True, vertical_alignment="center"):
+        st.markdown("**Risk trend**")
+        st.space("stretch")
+        win = st.segmented_control("Window", ["24 h", "48 h", "7 days", "All"], default="48 h", key="mon_win",
+                                   label_visibility="collapsed") or "48 h"
+        rec = st.toggle("Maintenance record", value=True, key="mon_rec")
+    span = {"24 h": pd.Timedelta("24h"), "48 h": pd.Timedelta("48h"), "7 days": pd.Timedelta("7D")}.get(win)
+    start = max(d.time.min(), clock - span) if span is not None else d.time.min()
+    w = d[(d.time >= start) & (d.time <= clock)][["time", f"risk_{m}"]].rename(columns={f"risk_{m}": "risk"})
+    w["risk"] = w.risk.clip(lower=1e-3)
+    dom = [start.to_pydatetime(), clock.to_pydatetime()]
+    layers = []
+    la, lb = info["leak"]
+    if rec and lb > start and la < clock:
+        layers.append(alt.Chart(pd.DataFrame({"a": [max(la, start)], "b": [min(lb, clock)]}))
+                      .mark_rect(opacity=0.18, color="#ef4444").encode(x="a:T", x2="b:T"))
+    layers.append(alt.Chart(pd.DataFrame({"y": [1.0]})).mark_rule(strokeDash=[4, 4], color="#ef4444").encode(y="y:Q"))
+    layers.append(alt.Chart(pd.DataFrame({"y": [0.5]})).mark_rule(strokeDash=[2, 4], color="#f59e0b").encode(y="y:Q"))
+    layers.append(alt.Chart(w).mark_area(line={"color": "#3b82f6"}, color="#3b82f6", opacity=0.25).encode(
+        x=alt.X("time:T", title=None, scale=alt.Scale(domain=dom)),
+        y=alt.Y("risk:Q", scale=alt.Scale(type="log", domain=[1e-3, 10]), title="Risk index"),
+        tooltip=[alt.Tooltip("time:T", format="%b %d %H:%M"), alt.Tooltip("risk:Q", format=".2f")]))
+    st.altair_chart(alt.layer(*layers).properties(height=260), alt="Risk index over time with watch and alarm levels")
 
 left, right = st.columns([3, 2])
-with left:
-    with st.container(border=True):
-        st.markdown("**Risk over the last 48 hours**")
-        w = d[(d.time > clock - pd.Timedelta("48h")) & (d.time <= clock)][["time", f"risk_{m}"]].rename(columns={f"risk_{m}": "risk"})
-        w["risk"] = w.risk.clip(lower=1e-3)
-        show_rec = st.toggle("Show maintenance record (for evaluation only)", value=True, key="mon_rec",
-                             help="The reported leak period. A plant would not know this in real time.")
-        dom = [(clock - pd.Timedelta("48h")).to_pydatetime(), clock.to_pydatetime()]
-        layers = []
-        la, lb = info["leak"]
-        if show_rec and lb > dom[0] and la < dom[1]:
-            layers.append(alt.Chart(pd.DataFrame({"a": [max(la, pd.Timestamp(dom[0]))], "b": [min(lb, pd.Timestamp(dom[1]))]}))
-                          .mark_rect(opacity=0.15, color="#d62728").encode(x="a:T", x2="b:T"))
-        layers.append(alt.Chart(pd.DataFrame({"y": [1.0]})).mark_rule(strokeDash=[4, 4], color="#d62728").encode(y="y:Q"))
-        layers.append(alt.Chart(pd.DataFrame({"y": [0.5]})).mark_rule(strokeDash=[2, 4], color="#e0a030").encode(y="y:Q"))
-        layers.append(alt.Chart(w).mark_line(color=core.COLORS[core.METHODS[m]], strokeWidth=1.5).encode(
-            x=alt.X("time:T", title=None, scale=alt.Scale(domain=dom)),
-            y=alt.Y("risk:Q", scale=alt.Scale(type="log", domain=[1e-3, 10]), title="Risk index (log scale)"),
-            tooltip=[alt.Tooltip("time:T", format="%b %d %H:%M"), alt.Tooltip("risk:Q", format=".2f")]))
-        st.altair_chart(alt.layer(*layers).properties(height=260),
-                        alt="Risk index over the last 48 hours with the watch level at 0.5 and the alarm level at 1")
-        st.caption("Red dashed line: alarm level. Orange dotted line: watch level. Shaded: reported leak.")
-with right:
-    with st.container(border=True, height="stretch"):
-        st.markdown("**Latest inspection**")
-        st.markdown(f":material/schedule: {last.time:%b %d, %H:%M}  \n:material/sensors: Measured: **{last.measured}**")
-        sens = [c[len("seen_"):] for c in d.columns if c.startswith("seen_")]
-        fresh = [s for s in sens if not np.isnan(last[f"seen_{s}"])]
-        carried = [s for s in sens if np.isnan(last[f"seen_{s}"]) and not np.isnan(last[f"last_{s}"])]
-        st.metric("Sensors read now", f"{len(fresh)} of {len(sens)}")
-        st.metric("Sensors known only from an earlier reading", len(carried),
-                  help="Unmeasured now. The system uses each one's last earlier reading instead of ignoring it.")
-        ages = [last[f"stale_{s}"] for s in carried]
-        if ages:
-            st.caption(f"Their last readings are {int(np.nanmin(ages))} to {int(np.nanmax(ages))} inspections old.")
-        st.page_link("app_pages/sensors.py", label="Open sensor view", icon=":material/arrow_forward:")
+with left.container(border=True, height="stretch"):
+    st.markdown("**Recent alarms**")
+    if ep.empty:
+        st.caption("None")
+    else:
+        rec_tab = ep.sort_values("start", ascending=False).head(6)
+        st.dataframe(pd.DataFrame({
+            "Start": rec_tab.start, "Duration (min)": ((rec_tab.end - rec_tab.start).dt.total_seconds() / 60).astype(int),
+            "Peak risk": rec_tab.peak.round(2),
+            "State": ["acknowledged" if acks.get(prefix + str(s), {}).get("ack") else "open" for s in rec_tab.start]}),
+            hide_index=True, alt="Most recent alarm episodes",
+            column_config={"Start": st.column_config.DatetimeColumn(format="MMM D, HH:mm")})
+        st.page_link("app_pages/alarms.py", label="Alarm log", icon=":material/arrow_forward:")
+with right.container(border=True, height="stretch"):
+    st.markdown("**Sensor groups**")
+    rows = []
+    for g, cols in core.groups().items():
+        seen = now[now.measured.str.contains(g, regex=False)]
+        t = seen.time.iloc[-1] if len(seen) else None
+        rows.append({"Group": g, "Last read": t,
+                     "Age (min)": None if t is None else int((last.time - t).total_seconds() / 60),
+                     "Now": "measured" if g in last.measured else "from history"})
+    st.dataframe(pd.DataFrame(rows), hide_index=True, alt="When each sensor group was last measured",
+                 column_config={"Last read": st.column_config.DatetimeColumn(format="HH:mm")})
+    st.page_link("app_pages/sensors.py", label="All sensors", icon=":material/arrow_forward:")

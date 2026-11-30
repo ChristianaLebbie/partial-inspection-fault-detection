@@ -3,7 +3,6 @@ import streamlit as st
 import core
 
 ctx = st.session_state["ctx"]; d, info, clock, m = ctx["d"], ctx["info"], ctx["clock"], ctx["method"]
-st.caption(f"{core.METHODS[m]} · {ctx['fa']:g} false alarm(s) per day allowed · up to {clock:%b %d %Y, %H:%M}")
 
 ep = core.episodes(d, m, until=clock)
 delay, fa = core.detection(d, info, m, until=clock)
@@ -21,7 +20,7 @@ with st.container(horizontal=True):
               help="Minutes from the reported leak start to the end of the first alarming inspection inside the leak.")
 
 if ep.empty:
-    st.info("No alarms up to the system clock.", icon=":material/notifications_off:")
+    st.info("No alarms", icon=":material/notifications_off:")
     st.stop()
 
 tab = pd.DataFrame({
@@ -49,9 +48,6 @@ edited = st.data_editor(
                    "Note": st.column_config.TextColumn(help="What was checked or found, e.g. the technician's finding.")})
 for _, r in edited.iterrows():
     acks[r.key] = dict(ack=bool(r.Acknowledged), note=str(r.Note or ""))
-st.caption("An episode joins alarming inspections less than 30 minutes apart. Acknowledgements and notes are kept "
-           "while this browser tab is open. The maintenance-record column is for evaluation; in a plant it would be "
-           "filled in after the technician's check.")
 
 out = edited.drop(columns="key")
 report = "\n".join([

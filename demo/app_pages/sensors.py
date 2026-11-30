@@ -7,11 +7,9 @@ import core
 ctx = st.session_state["ctx"]; d, info, clock = ctx["d"], ctx["info"], ctx["clock"]
 now = d[d.time <= clock]
 if now.empty:
-    st.info("No inspections yet at this time. Move the system clock forward.", icon=":material/schedule:")
+    st.info("Waiting for the first inspection.", icon=":material/schedule:")
     st.stop()
 last = now.iloc[-1]
-st.caption(f"What the system knows at {clock:%b %d %Y, %H:%M}. Latest inspection {last.time:%H:%M}: "
-           f"measured {last.measured}.")
 
 ev = info["evidence"]
 rows = []
@@ -38,9 +36,6 @@ st.dataframe(tab, hide_index=True, alt="Every sensor's status, value used, age o
                                 min_value=0, max_value=1, format="%.2f",
                                 help="Share of the sensor's fault evidence kept by its last earlier reading, estimated on "
                                      "training data only (the evidence gate). History is trusted at 0.5 or more.")})
-st.caption("When a sensor is not measured in an inspection, the system uses its last earlier reading (AMA) and keeps it "
-           "only if that reading still carries at least half of the sensor's fault evidence (evidence gate). On this "
-           "compressor the readings change slowly, so every sensor's history is trusted.")
 
 st.subheader("Inspection coverage, last 24 hours", anchor=False)
 day = now[now.time > clock - pd.Timedelta("24h")]
@@ -52,4 +47,3 @@ st.altair_chart(alt.Chart(cov).mark_bar().encode(
     y=alt.Y("Group:N", title=None, axis=alt.Axis(labelLimit=260)),
     tooltip=["Group", alt.Tooltip("Share of inspections:Q", format=".0%")]).properties(height=140),
     alt="Share of inspections in the last 24 hours that measured each sensor group")
-st.caption("Each inspection measures one group, so each group is read in only about a third of inspections.")
