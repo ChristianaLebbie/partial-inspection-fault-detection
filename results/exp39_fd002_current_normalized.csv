@@ -1,0 +1,16 @@
+dataset,model,model_label,features,seed,seconds,PR_AUC,ROC_AUC
+C-MAPSS FD002,logreg,Logistic regression,current (normalized within condition),0,2.520148754119873,0.8009185601070091,0.9392762773911087
+C-MAPSS FD002,rf,Random forest,current (normalized within condition),0,32.02223992347717,0.8528497890997279,0.9617662656881416
+C-MAPSS FD002,hgb,Histogram gradient boosting,current (normalized within condition),0,9.907225608825684,0.8395442054652037,0.9562716552810746
+C-MAPSS FD002,mlp,Neural network (MLP),current (normalized within condition),0,102.92286777496338,0.8624065603469174,0.9654720360551079
+C-MAPSS FD002,xgb,XGBoost,current (normalized within condition),0,7.0268778800964355,0.8426195425499887,0.9577710215898105
+C-MAPSS FD002,logreg,Logistic regression,current (normalized within condition),1,2.5677270889282227,0.8078040895675666,0.9401662333913622
+C-MAPSS FD002,rf,Random forest,current (normalized within condition),1,39.22695803642273,0.8538891231400939,0.9612602859785335
+C-MAPSS FD002,hgb,Histogram gradient boosting,current (normalized within condition),1,9.26647162437439,0.8445086067557028,0.9568331294694157
+C-MAPSS FD002,mlp,Neural network (MLP),current (normalized within condition),1,79.95937705039978,0.8666984818425707,0.9655094884821094
+C-MAPSS FD002,xgb,XGBoost,current (normalized within condition),1,5.633427858352661,0.8459249033912204,0.9579287235925096
+C-MAPSS FD002,logreg,Logistic regression,current (normalized within condition),2,1.8096601963043213,0.8053680101518412,0.9377344292518902
+C-MAPSS FD002,rf,Random forest,current (normalized within condition),2,43.25423574447632,0.8546296450684421,0.9607282524656837
+C-MAPSS FD002,hgb,Histogram gradient boosting,current (normalized within condition),2,8.816318273544312,0.8402035369890278,0.9550506464324194
+C-MAPSS FD002,mlp,Neural network (MLP),current (normalized within condition),2,80.90216588973999,0.8615615929456345,0.9646664762959395
+C-MAPSS FD002,xgb,XGBoost,current (normalized within condition),2,6.719525575637817,0.8437534499453881,0.9568323258508298

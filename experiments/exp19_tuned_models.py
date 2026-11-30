@@ -61,6 +61,11 @@ DEFAULT = {"xgb_tuned": dict(n_estimators=300, max_depth=4, learning_rate=0.05, 
 MARGIN = float(os.environ.get("MARGIN", 0.01))   # a tuned configuration must beat the fixed one by this much on validation
 SAFE = bool(int(os.environ.get("SAFE", 1)))      # SAFE=1: the fixed settings of exp13 are always a candidate
 SUFFIX = "_safe" if SAFE else ""
+# CURNORM=1 (correction, Dec 2026): on FD002 also normalize the current-readings baseline within operating condition,
+# exactly as AMA, and run only that baseline, so the comparison isolates the effect of history.
+CURNORM = bool(int(os.environ.get("CURNORM", 0)))
+if CURNORM:
+    SUFFIX += "_curnorm"
 
 
 def make(model, cfg, seed):
@@ -121,6 +126,9 @@ for name in [n for n in ["AI4I-PMDI", "C-MAPSS FD001", "C-MAPSS FD002"] if not O
             return build_features("ama", Z, Hz, static, tr)
 
         builds = {"current": lambda tr: build_features("current", X, H, static, tr), "AMA": ama}
+        if CURNORM and multi:
+            builds = {"current_normalized": lambda tr: build_features(
+                "current", condition_normalise(X, ds.static["cond"].to_numpy(), tr), H, static, tr)}
         n = len(ds.y)
         for model in MODELS:
             for feats, build in builds.items():
