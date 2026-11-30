@@ -10,6 +10,8 @@ does better still. Every number and figure in the thesis is produced by the scri
 
 ## Interactive demo
 
+**Live app: https://partial-inspection-demo.streamlit.app**
+
 `demo/app.py` replays the real MetroPT-3 metro train air compressor through its recorded air leaks, with each
 ten-minute inspection measuring only one of three sensor groups. It compares current readings only, AMA and the
 combined alarm rule, using the same models, schedules and thresholds as the thesis. Models are trained only on data
