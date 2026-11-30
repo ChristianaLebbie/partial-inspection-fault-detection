@@ -12,10 +12,12 @@ does better still. Every number and figure in the thesis is produced by the scri
 
 **Live app: https://partial-inspection-demo.streamlit.app**
 
-`demo/app.py` replays the real MetroPT-3 metro train air compressor through its recorded air leaks, with each
-ten-minute inspection measuring only one of three sensor groups. It compares current readings only, AMA and the
-combined alarm rule, using the same models, schedules and thresholds as the thesis. Models are trained only on data
-recorded before each leak, and every alarm threshold is set on earlier normal data.
+`demo/app.py` is a small condition-monitoring system that replays the real MetroPT-3 metro train air compressor
+through its recorded air leaks, with each ten-minute inspection measuring only one of three sensor groups. It has a
+monitoring dashboard, an alarm log with CSV export, a sensor view (what was measured, what is carried from earlier
+readings and how old it is), a side-by-side method comparison, the validation results and an adjustable alarm
+sensitivity. Models are trained only on data recorded before each leak, and every alarm threshold is set on earlier
+normal data. See `demo/README.md`.
 
 ```bash
 pip install -r demo/requirements.txt

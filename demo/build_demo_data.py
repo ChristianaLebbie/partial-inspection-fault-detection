@@ -6,7 +6,7 @@ threshold is set on the most recent 20% of the normal training windows for one f
 combined rule uses the budget share chosen on the previous leak (results/exp32_split_selected.csv).
 Nothing in the test period is used for training or for setting thresholds.
 
-Out: demo/demo_runs.parquet and demo/demo_meta.json
+Out: demo/demo_runs.parquet, demo/demo_calib.parquet (calibration scores) and demo/demo_meta.json
 """
 import sys
 from pathlib import Path
@@ -20,6 +20,7 @@ from pfi.schedules import random_mix, apply_schedule
 from pfi.history import past_features
 from pfi.methods import build_features
 from pfi.evaluate import fit_predict
+from pfi.strong import evidence_table
 
 src = (ROOT / "experiments" / "exp32_split_selected.py").read_text(encoding="utf-8")
 ns = {"__file__": str(ROOT / "experiments" / "exp32_split_selected.py")}
@@ -61,19 +62,30 @@ for seed in SEEDS:
         df["alarm_combined"] = (df.score_current > tc) | (df.score_history > th)
         df["measured"] = meas.apply(lambda r: ", ".join(k for k, v in r.items() if v) or "none", axis=1)
         for c in SHOW:
-            df[f"true_{c}"] = ds.X.iloc[te][c].to_numpy(); df[f"seen_{c}"] = X.iloc[te][c].to_numpy()
+            df[f"true_{c}"] = ds.X.iloc[te][c].to_numpy()
+        for c in ds.X.columns:   # what the system knows at each inspection: reading now, last earlier reading, its age
+            df[f"seen_{c}"] = X.iloc[te][c].to_numpy(np.float32)
+            df[f"last_{c}"] = H.iloc[te][f"last_{c}"].to_numpy(np.float32)
+            df[f"stale_{c}"] = H.iloc[te][f"stale_{c}"].to_numpy(np.float32)
+        evid = evidence_table(X, H, ds.y, fit)    # evidence kept by each sensor's last reading (training data only)
+        cal_df = pd.DataFrame(dict(score_current=pc[:n], score_ama=pa[:n], score_history=ph[:n]))
         out["runs"][(ev, seed)] = dict(data=df, leak=(str(la), str(lb)), thr=dict(current=thr_c, ama=thr_a, combined=(tc, th)),
-                                       share=share, test_days=(st.max() - st.min() + WIN).total_seconds() / 86400)
+                                       share=share, test_days=(st.max() - st.min() + WIN).total_seconds() / 86400,
+                                       cal=cal_df, cal_days=cal_days,
+                                       evidence={c: dict(S_current=float(evid.loc[c, "S_current"]), S_last=float(evid.loc[c, "S_last"]),
+                                                         E=float(evid.loc[c, "E"])) for c in evid.index})
         print(ev, seed, "done", flush=True)
 # Portable files for the app: one Parquet table with every run, and a small JSON with leaks and thresholds
 here = Path(__file__).parent
-frames, meta = [], {"meta": out["meta"], "runs": {}}
+frames, cals, meta = [], [], {"meta": out["meta"], "runs": {}}
 for (ev, seed), r in out["runs"].items():
-    frames.append(r["data"].assign(event=ev, seed=seed))
+    frames.append(r["data"].assign(event=ev, seed=seed)); cals.append(r["cal"].assign(event=ev, seed=seed))
     tc, th = r["thr"]["combined"]
     meta["runs"][f"{ev}_{seed}"] = dict(leak=r["leak"], share=float(r["share"]), test_days=float(r["test_days"]),
                                         thr=dict(current=float(r["thr"]["current"]), ama=float(r["thr"]["ama"]),
-                                                 combined=[float(tc), float(th)]))
+                                                 combined=[float(tc), float(th)]),
+                                        cal_days=float(r["cal_days"]), evidence=r["evidence"])
 pd.concat(frames, ignore_index=True).to_parquet(here / "demo_runs.parquet", index=False)
+pd.concat(cals, ignore_index=True).to_parquet(here / "demo_calib.parquet", index=False)
 json.dump(meta, open(here / "demo_meta.json", "w"), indent=1, default=str)
 print("saved")
