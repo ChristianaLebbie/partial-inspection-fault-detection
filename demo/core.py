@@ -9,7 +9,7 @@ HERE = Path(__file__).parent
 WIN = pd.Timedelta("10min")
 METHODS = {"combined": "Combined alarm rule", "ama": "AMA (current + last readings)", "current": "Current readings only"}
 COLORS = {"Combined alarm rule": "#2f6fd6", "AMA (current + last readings)": "#e0803a", "Current readings only": "#8a8f98"}
-GROUP_OF = {}
+EVENT_NAMES = {"F2": "May 2020 (leak F2)", "F3": "June 2020 (leak F3)", "F4": "July 2020 (leak F4)"}
 
 
 @st.cache_data
@@ -21,8 +21,11 @@ def load():
 
 
 def groups():
-    meta, _, _ = load()
-    return meta["meta"]["groups"]
+    return load()[0]["meta"]["groups"]
+
+
+def sensors():
+    return [s for cols in groups().values() for s in cols]
 
 
 def sensor_group(sensor):
@@ -87,8 +90,8 @@ def _ratio(score, thr):
     return score / thr
 
 
-def status_of(risk):
-    if risk >= 1:
+def status_of(risk, alarm=False):
+    if alarm or risk >= 1:
         return "Alarm", ":material/error:", "red"
     if risk >= 0.5:
         return "Watch", ":material/warning:", "orange"
@@ -102,12 +105,12 @@ def episodes(d, method, until=None, gap=pd.Timedelta("30min")):
     for _, x in a.iterrows():
         if cur is not None and x.time - cur["end"] <= gap:
             cur["end"] = x.time; cur["n"] += 1; cur["peak"] = max(cur["peak"], x[f"risk_{method}"])
-            cur["leak"] |= bool(x.leak); cur["cur"] |= bool(x.get("alarm_cur_part", False)); cur["his"] |= bool(x.get("alarm_his_part", False))
+            cur["leak"] |= bool(x.leak); cur["cur"] |= bool(x.alarm_cur_part); cur["his"] |= bool(x.alarm_his_part)
         else:
             if cur is not None:
                 rows.append(cur)
             cur = dict(start=x.time, end=x.time, n=1, peak=x[f"risk_{method}"], leak=bool(x.leak),
-                       cur=bool(x.get("alarm_cur_part", False)), his=bool(x.get("alarm_his_part", False)))
+                       cur=bool(x.alarm_cur_part), his=bool(x.alarm_his_part))
     if cur is not None:
         rows.append(cur)
     e = pd.DataFrame(rows, columns=["start", "end", "n", "peak", "leak", "cur", "his"])
@@ -123,23 +126,114 @@ def detection(d, info, method, until=None):
     return delay, int((al & (x.label == 0)).sum())
 
 
+# ------------------------------------------------------------------ scoring one inspection with the trained models
+@st.cache_resource
+def booster(event, seed, kind):
+    import xgboost as xgb
+    b = xgb.Booster(); b.load_model(str(HERE / "models" / f"{event}_{seed}_{kind}.ubj"))
+    return b
+
+
+def score_inspection(event, seed, row, measured_groups, info):
+    """Score one inspection as if only `measured_groups` had been measured now. The last earlier readings (history)
+    are what the system knew before this inspection, so they do not change. Returns scores and alarm decisions."""
+    import xgboost as xgb
+    meas = {s for g in measured_groups for s in groups()[g]}
+    cur = {s: (float(row[f"true_{s}"]) if s in meas else np.nan) for s in sensors()}
+    fc = info["train"]["features_current"]; fa = info["train"]["features_ama"]
+    xc = pd.DataFrame([[cur[c] for c in fc]], columns=fc)
+    xa = pd.DataFrame([[cur[c] if c in cur else float(row[c]) for c in fa]], columns=fa)
+    p_cur = float(booster(event, seed, "current").predict(xgb.DMatrix(xc))[0])
+    p_ama = float(booster(event, seed, "ama").predict(xgb.DMatrix(xa))[0])
+    p_his = float(booster(event, seed, "history").predict(xgb.DMatrix(xa))[0])
+    t = info["thr"]; tc, th = t["combined"]
+    return {
+        "current": dict(score=p_cur, threshold=t["current"], alarm=p_cur > t["current"]),
+        "ama": dict(score=p_ama, threshold=t["ama"], alarm=p_ama > t["ama"]),
+        "combined": dict(score=max(_ratio(p_cur, tc).item(), _ratio(p_his, th).item()), threshold=1.0,
+                         alarm=(p_cur > tc) or (p_his > th)),
+    }
+
+
+# ------------------------------------------------------------------ demo scenarios (start page)
+@st.cache_data
+def scenarios():
+    """Moments in the recorded data that show the system's key behaviour, found from the data (not hand-picked)."""
+    d, info = run("F3", 0, 1.0)
+    la, lb = info["leak"]
+    first = d[d.alarm_combined & d.leak].time.min()
+    out = {"before": ("F3", 0, la - pd.Timedelta("30min")), "alarm": ("F3", 0, first),
+           "compare": ("F3", 0, min(lb, d.time.max()))}
+    # an inspection inside a leak where the pressures were NOT measured, AMA alarms and current readings do not
+    for ev in ["F3", "F2", "F4"]:
+        for sd in range(5):
+            dd, _ = run(ev, sd, 1.0)
+            x = dd[dd.leak & dd.alarm_ama & ~dd.alarm_current & ~dd.measured.str.contains("Pressures", regex=False)]
+            if len(x):
+                out["history"] = (ev, sd, x.time.iloc[0])
+                return out
+    out["history"] = out["alarm"]
+    return out
+
+
+def set_scenario(event, seed, clock):
+    """Button callback: set the shared controls to a scenario (callbacks run before the widgets are drawn)."""
+    st.session_state["event"] = event; st.session_state["seed"] = seed
+    st.session_state["pending_clock"] = (event, seed, pd.Timestamp(clock).to_pydatetime())
+    st.session_state["playing"] = False
+
+
+# ------------------------------------------------------------------ shared sidebar
 def sidebar():
     """Controls shared by every page. Widget values live in st.session_state, so every page sees the same state."""
-    st.sidebar.caption("Machine")
-    st.sidebar.markdown("**Metro train air compressor (APU)**  \nMetroPT-3, Porto metro, 2020")
-    event = st.sidebar.selectbox("Test period", ["F2", "F3", "F4"], index=1, key="event",
-                                 format_func=lambda e: {"F2": "May 2020 (leak F2)", "F3": "June 2020 (leak F3)",
-                                                        "F4": "July 2020 (leak F4)"}[e])
-    seed = st.sidebar.selectbox("Inspection schedule", list(range(5)), key="seed", format_func=lambda s: f"Schedule {s + 1}")
-    method = st.sidebar.selectbox("Alarm rule", list(METHODS), key="method", format_func=METHODS.get)
-    fa = st.sidebar.select_slider("Alarm sensitivity (false alarms per day allowed)", [0.5, 1.0, 2.0, 5.0], value=1.0,
-                                  key="fa", help="Set on normal data from before the test period. The thesis uses 1 per day.")
+    for k, v in {"playing": False, "event": "F3", "seed": 0, "method": "combined", "fa": 1.0, "speed": 1}.items():
+        st.session_state.setdefault(k, v)          # defaults in one place (scenario buttons also set these keys)
+    if st.session_state.pop("stop_play", False):
+        st.session_state["playing"] = False
+    sb = st.sidebar
+    sb.markdown("**Metro train air compressor (APU)**  \nMetroPT-3 · Porto metro · 2020")
+    event = sb.selectbox("Test period", ["F2", "F3", "F4"], key="event", format_func=EVENT_NAMES.get)
+    seed = sb.selectbox("Inspection schedule", list(range(5)), key="seed", format_func=lambda s: f"Schedule {s + 1}")
+    method = sb.selectbox("Alarm rule", list(METHODS), key="method", format_func=METHODS.get)
+    fa = sb.select_slider("Alarm sensitivity (false alarms per day allowed)", [0.5, 1.0, 2.0, 5.0],
+                          key="fa", help="Set on normal data from before the test period. The thesis uses 1 per day.")
     d, info = run(event, seed, fa)
     lo, hi = d.time.min().to_pydatetime(), d.time.max().to_pydatetime()
-    default = min(max(info["leak"][0] + pd.Timedelta("3h"), d.time.min()), d.time.max()).to_pydatetime()
-    clock = st.sidebar.slider("System clock", min_value=lo, max_value=hi, value=default,
-                              step=WIN.to_pytimedelta(), format="MMM D, HH:mm", key=f"clock_{event}_{seed}",
-                              help="Replay time. Everything in the system shows what was known at this moment.")
-    st.sidebar.caption(":material/history: Replay of recorded data, not a live connection. Models are trained only on "
-                       "data from before the test period.")
-    return dict(event=event, seed=seed, method=method, fa=fa, d=d, info=info, clock=pd.Timestamp(clock), lo=lo, hi=hi)
+    key = f"clock_{event}_{seed}"
+    pend = st.session_state.pop("pending_clock", None)
+    if pend and pend[0] == event and pend[1] == seed:
+        st.session_state[key] = min(max(pend[2], lo), hi)
+    if key not in st.session_state:
+        st.session_state[key] = min(max(info["leak"][0] - pd.Timedelta("2h"), d.time.min()), d.time.max()).to_pydatetime()
+    clock = sb.slider("System clock", min_value=lo, max_value=hi, step=WIN.to_pytimedelta(), format="MMM D, HH:mm",
+                      key=key, help="Replay time. Everything in the system shows what was known at this moment.")
+    with sb.container(horizontal=True, vertical_alignment="bottom"):
+        st.toggle("Play", key="playing", help="Advance the system clock automatically, like a live feed.")
+        st.selectbox("Speed", [1, 3, 6], key="speed", format_func=lambda k: f"{k * 10} min/s", label_visibility="collapsed")
+    clock = pd.Timestamp(clock)
+    now = d[d.time <= clock]
+    if len(now):
+        last = now.iloc[-1]
+        state, icon, color = status_of(float(last[f"risk_{method}"]), bool(last[f"alarm_{method}"]))
+        sb.badge(f"{state} · {clock:%b %d, %H:%M}", icon=icon, color=color)
+    sb.caption(":material/history: Replay of recorded data, not a live connection. Models are trained only on data "
+               "from before the test period.")
+    return dict(event=event, seed=seed, method=method, fa=fa, d=d, info=info, clock=clock, lo=lo, hi=hi, clock_key=key)
+
+
+def player(ctx):
+    """Advance the system clock while Play is on, one step per second. Only the timed fragment reruns advance the
+    clock; a full app run (any click) does not, so the replay never races."""
+    @st.fragment(run_every=1.0 if st.session_state.get("playing") else None)
+    def _tick():
+        if st.session_state.get("_full_run", True) or not st.session_state.get("playing"):
+            return
+        nxt = ctx["clock"] + WIN * st.session_state.get("speed", 1)
+        if nxt >= pd.Timestamp(ctx["hi"]):
+            st.session_state["stop_play"] = True
+            nxt = pd.Timestamp(ctx["hi"])
+        st.session_state["pending_clock"] = (ctx["event"], ctx["seed"], nxt.to_pydatetime())
+        st.rerun(scope="app")
+    st.session_state["_full_run"] = True
+    _tick()
+    st.session_state["_full_run"] = False
