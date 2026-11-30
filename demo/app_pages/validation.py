@@ -18,6 +18,15 @@ st.altair_chart(alt.Chart(long).mark_bar().encode(
     alt="PR-AUC of four inputs on AI4I-PMDI, for all faults and for faults visible only in unmeasured sensors")
 st.caption("Gate − AMA +0.011 (p = 0.045) · Gate − LOCF +0.021 (p = 0.002) · paired bootstrap over machines")
 
+st.dataframe(pd.DataFrame([
+    {"Hidden faults (recall at 1 false alarm per 100)": "Partly hidden (~121 per schedule)", "Current readings only": 0.324,
+     "LOCF with indicators": 0.594, "AMA": 0.610},
+    {"Hidden faults (recall at 1 false alarm per 100)": "Fully hidden (~97 per schedule)", "Current readings only": 0.043,
+     "LOCF with indicators": 0.232, "AMA": 0.248},
+]), hide_index=True, alt="Recall on partly and fully hidden faults",
+    column_config={c: st.column_config.NumberColumn(format="percent") for c in
+                   ["Current readings only", "LOCF with indicators", "AMA"]})
+
 st.subheader("All datasets", anchor=False)
 st.dataframe(pd.DataFrame([
     {"Dataset": "AI4I-PMDI", "Type": "synthetic factory", "Result": "Evidence gate 0.588 vs current readings 0.454 (PR-AUC)",
@@ -26,8 +35,8 @@ st.dataframe(pd.DataFrame([
      "Verdict": "closes 70% of the gap"},
     {"Dataset": "C-MAPSS FD002", "Type": "simulated engines, 6 conditions", "Result": "AMA 0.926 vs current 0.844; complete data 0.938",
      "Verdict": "closes 87% of the gap"},
-    {"Dataset": "MetroPT-3", "Type": "real metro compressor", "Result": "AMA 0.598 vs current 0.424; combined rule detects 15/15 leaks, 31 min",
-     "Verdict": "gain, alarms not slower"},
+    {"Dataset": "MetroPT-3", "Type": "real metro compressor", "Result": "Ranking: AMA 0.598 vs current 0.424 · Alarms: split rule = current only (31 min, 3 leaks × 5 schedules)",
+     "Verdict": "better ranking, no faster alarms"},
     {"Dataset": "SCANIA", "Type": "real truck fleet, 23,550 trucks", "Result": "AMA minus current +0.0034 (p = 0.001), equal to complete data",
      "Verdict": "small but significant"},
     {"Dataset": "CARE wind farm A", "Type": "real wind turbines", "Result": "PR-AUC about 0.03 (chance 0.016), no method significant",

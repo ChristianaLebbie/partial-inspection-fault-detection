@@ -70,8 +70,8 @@ for m, label in core.METHODS.items():
             dl, f = core.detection(dd, ii, m)
             res.append((dl, f / ii["test_days"]))
     det = [r[0] for r in res if r[0] is not None]
-    rows.append({"Method": label, "Leaks detected": f"{len(det)} of {len(res)}",
+    rows.append({"Method": label, "Detected (3 leaks × 5 schedules)": f"{len(det)} / {len(res)} runs",
                  "Mean delay (min)": round(float(np.mean(det)), 1) if det else None,
                  "False alarms per day": round(float(np.mean([r[1] for r in res])), 2)})
 st.dataframe(pd.DataFrame(rows), hide_index=True, alt="Detection results over all leaks and schedules")
-st.caption("Mean delay over detected leaks · at 1 false alarm/day these equal the thesis results.")
+st.caption("Delay averaged over detected runs · false alarms = alarming windows outside the reported leaks per test day · current-only and combined rule use one threshold procedure (thesis §4.14)")

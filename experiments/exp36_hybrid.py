@@ -41,7 +41,7 @@ for name in [n for n in CFG if not ONLY or ONLY in n]:
     ds = load_ai4i() if ai4i else load_cmapss(name.split()[-1])
     static = ds.static.astype(float) if ai4i else pd.get_dummies(ds.static["cond"].astype(str), prefix="cond", dtype=float)
     cond = ds.static["cond"].to_numpy() if multi else None; y = ds.y; n = len(y)
-    seeds = range(NSEEDS if not multi else 1)
+    seeds = [int(x) for x in os.environ["SEEDS"].split(",")] if os.environ.get("SEEDS") else range(NSEEDS if not multi else 1)
     for seed in seeds:
         sch = ai4i_realistic(ds, 100 + seed) if ai4i else random_mix(ds, 100 + seed)
         X = apply_schedule(ds.X, sch, ds.groups); hidden = hidden_mask(ds, sch) if ai4i else None
@@ -90,5 +90,5 @@ for name in [n for n in CFG if not ONLY or ONLY in n]:
             if hidden is not None:
                 keep = hidden | (y == 0); r["PR_AUC_hidden"] = average_precision_score(y[keep], p[keep])
             rows.append(r); log(name, seed, k, round(r["PR_AUC"], 4))
-        append(rows, f"exp36_hybrid_{name.replace(' ', '_')}.csv")
+        append(rows, f"exp36_hybrid_{name.replace(' ', '_')}{os.environ.get('OUT_TAG', '')}.csv")
 log("done")

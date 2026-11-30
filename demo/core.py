@@ -61,13 +61,16 @@ def run(event, seed, fa_per_day=1.0):
     d = df[(df.event == event) & (df.seed == seed)].drop(columns=["event", "seed"]).reset_index(drop=True)
     c = cal[(cal.event == event) & (cal.seed == seed)]
     n = len(c); rate = min(1.0, fa_per_day * r["cal_days"] / n)
+    # Current readings only and the combined rule use the same threshold procedure (thesis Section 4.14), so they are
+    # compared on equal terms; current-only is the combined rule with the whole budget on the current model.
+    n_allowed = int(round(fa_per_day * r["cal_days"]))
+    pcur, phis = c.score_current.to_numpy(), c.score_history.to_numpy()
+    cur_thr = _combined_thresholds(pcur, phis, n_allowed, 1.0)[0]
     if fa_per_day == 1.0:
-        thr = dict(current=r["thr"]["current"], ama=r["thr"]["ama"], combined=tuple(r["thr"]["combined"]))
+        thr = dict(current=cur_thr, ama=r["thr"]["ama"], combined=tuple(r["thr"]["combined"]))
     else:
-        tc, th = _combined_thresholds(c.score_current.to_numpy(), c.score_history.to_numpy(),
-                                      int(round(fa_per_day * r["cal_days"])), r["share"])
-        thr = dict(current=float(np.quantile(c.score_current, 1 - rate, method="higher")),
-                   ama=float(np.quantile(c.score_ama, 1 - rate, method="higher")), combined=(tc, th))
+        tc, th = _combined_thresholds(pcur, phis, n_allowed, r["share"])
+        thr = dict(current=cur_thr, ama=float(np.quantile(c.score_ama, 1 - rate, method="higher")), combined=(tc, th))
     tc, th = thr["combined"]
     d["alarm_current"] = d.score_current > thr["current"]
     d["alarm_ama"] = d.score_ama > thr["ama"]

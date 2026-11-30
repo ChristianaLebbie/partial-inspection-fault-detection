@@ -1,0 +1,46 @@
+seed,input,group,n,recall
+0,Current readings only,all hidden,217,0.17050691244239632
+0,Current readings only,partly hidden,111,0.27927927927927926
+0,Current readings only,fully hidden,106,0.05660377358490566
+0,LOCF with indicators,all hidden,217,0.3870967741935484
+0,LOCF with indicators,partly hidden,111,0.5315315315315315
+0,LOCF with indicators,fully hidden,106,0.2358490566037736
+0,AMA,all hidden,217,0.4009216589861751
+0,AMA,partly hidden,111,0.5585585585585585
+0,AMA,fully hidden,106,0.2358490566037736
+1,Current readings only,all hidden,217,0.22119815668202766
+1,Current readings only,partly hidden,123,0.37398373983739835
+1,Current readings only,fully hidden,94,0.02127659574468085
+1,LOCF with indicators,all hidden,217,0.47465437788018433
+1,LOCF with indicators,partly hidden,123,0.6747967479674797
+1,LOCF with indicators,fully hidden,94,0.2127659574468085
+1,AMA,all hidden,217,0.4792626728110599
+1,AMA,partly hidden,123,0.6829268292682927
+1,AMA,fully hidden,94,0.2127659574468085
+2,Current readings only,all hidden,213,0.2112676056338028
+2,Current readings only,partly hidden,122,0.3442622950819672
+2,Current readings only,fully hidden,91,0.03296703296703297
+2,LOCF with indicators,all hidden,213,0.4272300469483568
+2,LOCF with indicators,partly hidden,122,0.6147540983606558
+2,LOCF with indicators,fully hidden,91,0.17582417582417584
+2,AMA,all hidden,213,0.4413145539906103
+2,AMA,partly hidden,122,0.6147540983606558
+2,AMA,fully hidden,91,0.2087912087912088
+3,Current readings only,all hidden,217,0.16589861751152074
+3,Current readings only,partly hidden,119,0.2605042016806723
+3,Current readings only,fully hidden,98,0.05102040816326531
+3,LOCF with indicators,all hidden,217,0.42857142857142855
+3,LOCF with indicators,partly hidden,119,0.5546218487394958
+3,LOCF with indicators,fully hidden,98,0.2755102040816326
+3,AMA,all hidden,217,0.47465437788018433
+3,AMA,partly hidden,119,0.6218487394957983
+3,AMA,fully hidden,98,0.29591836734693877
+4,Current readings only,all hidden,225,0.22666666666666666
+4,Current readings only,partly hidden,128,0.359375
+4,Current readings only,fully hidden,97,0.05154639175257732
+4,LOCF with indicators,all hidden,225,0.4488888888888889
+4,LOCF with indicators,partly hidden,128,0.59375
+4,LOCF with indicators,fully hidden,97,0.25773195876288657
+4,AMA,all hidden,225,0.4488888888888889
+4,AMA,partly hidden,128,0.5703125
+4,AMA,fully hidden,97,0.28865979381443296
