@@ -1,0 +1,129 @@
+where,what,thesis,new
+tab:scenarios S0,PR-AUC (not highlighted),,0.878 ± 0.008
+tab:scenarios S0,ROC-AUC,0.969,0.969
+tab:scenarios S0,recall,77%,76%
+tab:scenarios S0,precision,0.87,0.87
+tab:scenarios REF,PR-AUC (not highlighted),,0.778 ± 0.013
+tab:scenarios REF,ROC-AUC,0.957,0.957
+tab:scenarios REF,recall,70%,69%
+tab:scenarios REF,precision,0.74,0.74
+tab:scenarios S1,PR-AUC (not highlighted),,0.452 ± 0.023
+tab:scenarios S1,ROC-AUC,0.861,0.861
+tab:scenarios S1,recall,38%,40%
+tab:scenarios S1,precision,0.59,0.58
+tab:scenarios S1,hidden-fault recall (default threshold),20%,20.8%
+tab:scenarios S2,PR-AUC (not highlighted),,0.401 ± 0.019
+tab:scenarios S2,ROC-AUC,0.776,0.777
+tab:scenarios S2,recall,29%,29%
+tab:scenarios S2,precision,0.71,0.72
+tab:scenarios S2,hidden-fault recall (default threshold),4%,3.6%
+tab:idreps Current readings only,PR-AUC (not highlighted),,0.452
+tab:idreps Current readings only,SD,,0.023
+tab:idreps Current readings only,ROC-AUC,,0.861
+tab:idreps Current readings only,Brier,,0.024
+tab:idreps LOCF imputation,PR-AUC (not highlighted),,0.447
+tab:idreps LOCF imputation,SD,,0.024
+tab:idreps LOCF imputation,ROC-AUC,,0.908
+tab:idreps LOCF imputation,Brier,,0.025
+tab:idreps LOCF + flags,PR-AUC (not highlighted),,0.574
+tab:idreps LOCF + flags,SD,,0.030
+tab:idreps LOCF + flags,ROC-AUC,,0.924
+tab:idreps LOCF + flags,Brier,,0.021
+tab:idreps LOCF + flags + age,PR-AUC (not highlighted),,0.569
+tab:idreps LOCF + flags + age,SD,,0.030
+tab:idreps LOCF + flags + age,ROC-AUC,,0.924
+tab:idreps LOCF + flags + age,Brier,,0.021
+tab:idreps Trend extrapolation,PR-AUC (not highlighted),,0.572
+tab:idreps Trend extrapolation,SD,,0.026
+tab:idreps Trend extrapolation,ROC-AUC,,0.925
+tab:idreps Trend extrapolation,Brier,,0.021
+tab:idreps Last three values,PR-AUC (not highlighted),,0.549
+tab:idreps Last three values,SD,,0.012
+tab:idreps Last three values,ROC-AUC,,0.927
+tab:idreps Last three values,Brier,,0.022
+tab:idreps Window mean and slope,PR-AUC (not highlighted),,0.542
+tab:idreps Window mean and slope,SD,,0.018
+tab:idreps Window mean and slope,ROC-AUC,,0.930
+tab:idreps Window mean and slope,Brier,,0.022
+tab:idreps Exp. weighted mean,PR-AUC (not highlighted),,0.583
+tab:idreps Exp. weighted mean,SD,,0.017
+tab:idreps Exp. weighted mean,ROC-AUC,,0.930
+tab:idreps Exp. weighted mean,Brier,,0.021
+tab:idreps AMA,PR-AUC (not highlighted),,0.582
+tab:idreps AMA,SD,,0.014
+tab:idreps AMA,ROC-AUC,,0.929
+tab:idreps AMA,Brier,,0.021
+tab:idreps AMA + age,PR-AUC (not highlighted),,0.586
+tab:idreps AMA + age,SD,,0.011
+tab:idreps AMA + age,ROC-AUC,,0.929
+tab:idreps AMA + age,Brier,,0.021
+tab:idreps Reliability gate,PR-AUC (not highlighted),,0.593
+tab:idreps Reliability gate,SD,,0.014
+tab:idreps Reliability gate,ROC-AUC,,0.930
+tab:idreps Reliability gate,Brier,,0.020
+Sec 4.9.3 text,AMA on published schedule S0,0.864,0.864
+tab:paired locf vs current,seeds / diff / interval / Holm p,,3 of 5 / -0.005 / -0.049 to 0.033 / 1.000
+tab:paired locf_ind vs current,seeds / diff / interval / Holm p,,5 of 5 / +0.122 / 0.081 to 0.156 / 0.011
+tab:paired locf_ind vs locf,seeds / diff / interval / Holm p,,5 of 5 / +0.127 / 0.104 to 0.147 / 0.011
+tab:paired cur_last vs current,seeds / diff / interval / Holm p,,5 of 5 / +0.130 / 0.087 to 0.165 / 0.011
+tab:paired cur_last vs locf_ind_age,seeds / diff / interval / Holm p,,4 of 5 / +0.013 / -0.002 to 0.027 / 0.590
+tab:paired trend_impute vs locf_ind_age,seeds / diff / interval / Holm p,,3 of 5 / +0.003 / -0.010 to 0.016 / 1.000
+tab:paired cur_last_age vs cur_last,seeds / diff / interval / Holm p,,4 of 5 / +0.004 / -0.001 to 0.010 / 0.590
+tab:paired cur_lags vs cur_last,seeds / diff / interval / Holm p,,0 of 5 / -0.033 / -0.049 to -0.017 / 0.011
+tab:paired cur_window vs cur_last,seeds / diff / interval / Holm p,,0 of 5 / -0.040 / -0.055 to -0.023 / 0.011
+tab:paired cur_ewma vs cur_last,seeds / diff / interval / Holm p,,2 of 5 / +0.001 / -0.012 to 0.016 / 1.000
+tab:paired gated vs cur_last,seeds / diff / interval / Holm p,,4 of 5 / +0.011 / -0.000 to 0.023 / 0.348
+tab:fixedfa current,recall hidden / visible / all (not highlighted),,19.9 / 81.0 / 38.6
+tab:fixedfa cur_last,recall hidden / visible / all (not highlighted),,44.9 / 68.2 / 50.3
+tab:fixedfa locf_ind_age,recall hidden / visible / all (not highlighted),,42.9 / 69.3 / 49.4
+tab:bytype Random failures,current / AMA,4.2% / 6.3%,3.2% / 7.4%
+tab:bytype Heat dissipation hidden,current / AMA (mean of seeds),,7.2% / 47.9%
+tab:bytype Heat dissipation visible,current / AMA (mean of seeds),,85.1% / 72.9%
+tab:bytypegroup Heat dissipation A (visible),records / current / LOCF+flags / AMA (pooled),,174 / 0.86 / 0.78 / 0.73
+tab:bytypegroup Heat dissipation B (hidden),records / current / LOCF+flags / AMA (pooled),,184 / 0.10 / 0.71 / 0.67
+tab:bytypegroup Heat dissipation C (hidden),records / current / LOCF+flags / AMA (pooled),,172 / 0.05 / 0.26 / 0.27
+tab:bytype Power hidden,current / AMA (mean of seeds),,51.2% / 46.1%
+tab:bytype Power visible,current / AMA (mean of seeds),,91.2% / 69.7%
+tab:bytypegroup Power A (hidden),records / current / LOCF+flags / AMA (pooled),,127 / 0.33 / 0.24 / 0.29
+tab:bytypegroup Power B (visible),records / current / LOCF+flags / AMA (pooled),,149 / 0.91 / 0.71 / 0.70
+tab:bytypegroup Power C (hidden),records / current / LOCF+flags / AMA (pooled),,139 / 0.68 / 0.55 / 0.62
+tab:bytype Overstrain hidden,current / AMA (mean of seeds),,16.8% / 60.1%
+tab:bytype Overstrain visible,current / AMA (mean of seeds),,94.0% / 85.7%
+tab:bytypegroup Overstrain A (hidden),records / current / LOCF+flags / AMA (pooled),,168 / 0.08 / 0.37 / 0.42
+tab:bytypegroup Overstrain B (hidden),records / current / LOCF+flags / AMA (pooled),,153 / 0.27 / 0.79 / 0.80
+tab:bytypegroup Overstrain C (visible),records / current / LOCF+flags / AMA (pooled),,169 / 0.94 / 0.88 / 0.86
+tab:bytype Tool wear hidden,current / AMA (mean of seeds),,0.0% / 2.1%
+tab:bytype Tool wear visible,current / AMA (mean of seeds),,11.1% / 4.6%
+tab:bytypegroup Tool wear A (hidden),records / current / LOCF+flags / AMA (pooled),,70 / 0.00 / 0.01 / 0.00
+tab:bytypegroup Tool wear B (hidden),records / current / LOCF+flags / AMA (pooled),,76 / 0.00 / 0.08 / 0.04
+tab:bytypegroup Tool wear C (visible),records / current / LOCF+flags / AMA (pooled),,64 / 0.11 / 0.02 / 0.05
+tab:example,15 Sep 2015 15:46 group B,,"rpm=1636, torque=35 | label=Normal"
+tab:example,16 Sep 2015 07:55 group A,,"air=302.7, proc=310.8, rpm=1555 | label=Normal"
+tab:example,25 Nov 2015 06:39 group B,,"rpm=1708, torque=29.8 | label=Normal"
+tab:example,29 Nov 2015 19:23 group C,,"torque=52.2, wear=40 | label=HDF"
+tab:example,12 Mar 2016 16:20 group B,,"rpm=1402, torque=40.7 | label=Normal"
+tab:example,13 Mar 2016 01:39 group C,,"torque=36.5, wear=44 | label=Normal"
+tab:example,17 Mar 2016 15:14 group C,,"torque=43.5, wear=47 | label=Normal"
+tab:example,02 Jul 2016 20:23 group B,,"rpm=1926, torque=21.8 | label=Normal"
+tab:example,04 Jul 2016 05:52 group C,,"torque=23.7, wear=61 | label=Normal"
+tab:example,07 Jul 2016 06:27 group C,,"torque=49.9, wear=55 | label=Normal"
+tab:example,05 Nov 2016 02:54 group C,,"torque=32.9, wear=69 | label=Normal"
+tab:example,05 Nov 2016 13:25 group B,,"rpm=1374, torque=48.2 | label=HDF"
+tab:example text,fault probability current / AMA,0.20 / 0.94,0.18 / 0.93
+tab:example text,true temperatures on failure day,303.0 / 311.2,303.0 / 311.2
+tab:complete AI4I-PMDI,complete / +last / change,,0.778 / 0.766 / -0.011
+tab:complete C-MAPSS FD001,complete / +last / change,,0.947 / 0.952 / +0.004
+tab:complete C-MAPSS FD002,complete / +last / change,,0.938 / 0.946 / +0.008
+tab:forward 50% current,PR-AUC / hidden recall / FA per 100,,0.331 / 13% / 0.6
+tab:forward 50% cur_last,PR-AUC / hidden recall / FA per 100,,0.399 / 28% / 1.1
+tab:forward 70% current,PR-AUC / hidden recall / FA per 100,,0.372 / 10% / 0.6
+tab:forward 70% cur_last,PR-AUC / hidden recall / FA per 100,,0.411 / 22% / 1.1
+tab:cmapss FD001 Current,PR / ROC / recall / precision / FA,,0.910 / 0.980 / 0.82 / 0.82 / 3.2
+tab:cmapss FD001 AMA,PR / ROC / recall / precision / FA,,0.936 / 0.986 / 0.84 / 0.86 / 2.5
+tab:cmapss FD001 Window,PR / ROC / recall / precision / FA,,0.943 / 0.988 / 0.84 / 0.86 / 2.4
+tab:cmapss FD001 Complete,PR / ROC / recall / precision / FA,,0.947 / 0.989 / 0.84 / 0.88 / 2.1
+tab:cmapss FD002 Current,PR / ROC / recall / precision / FA,,0.845 / 0.959 / 0.74 / 0.76 / 4.0
+tab:cmapss FD002 AMA,PR / ROC / recall / precision / FA,,0.926 / 0.984 / 0.85 / 0.83 / 3.0
+tab:cmapss FD002 Window,PR / ROC / recall / precision / FA,,0.930 / 0.985 / 0.85 / 0.84 / 2.9
+tab:cmapss FD002 Complete,PR / ROC / recall / precision / FA,,0.938 / 0.987 / 0.85 / 0.85 / 2.7
+methodology text (fig:rocpr),"ROC-AUC current / AMA, seed 0",0.85 / 0.93,0.85 / 0.93

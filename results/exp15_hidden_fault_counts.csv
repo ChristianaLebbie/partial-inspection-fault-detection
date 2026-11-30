@@ -1,0 +1,6 @@
+seed,normal,all_faults,hidden,visible,random_failures,hidden_HDF,hidden_PWF,hidden_OSF,hidden_TWF,visible_HDF,visible_PWF,visible_OSF,visible_TWF
+0,9652,348,217,112,19,75,50,65,27,31,33,33,15
+1,9652,348,217,112,19,66,55,65,31,40,28,33,11
+2,9652,348,213,116,19,67,55,62,29,39,28,36,13
+3,9652,348,217,112,19,74,50,64,29,32,33,34,13
+4,9652,348,225,104,19,74,56,65,30,32,27,33,12

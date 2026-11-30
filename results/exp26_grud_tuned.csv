@@ -1,0 +1,4 @@
+dataset,model,seed,minutes,PR_AUC,ROC_AUC,PR_AUC_hidden,chosen
+AI4I-PMDI,GRU-D tuned,0,30.6,0.38193399267079936,0.8732190576903841,0.29359874543041714,"{'hidden': 32, 'lr': 0.005, 'batch': 8} | {'hidden': 32, 'lr': 0.005, 'batch': 8} | {'hidden': 32, 'lr': 0.005, 'batch': 8} | {'hidden': 64, 'lr': 0.005, 'batch': 8} | {'hidden': 32, 'lr': 0.005, 'batch': 8}"
+AI4I-PMDI,GRU-D tuned,1,26.0,0.3680380973333502,0.8815125565066617,0.29058259739133835,"{'hidden': 64, 'lr': 0.005, 'batch': 8} | {'hidden': 32, 'lr': 0.005, 'batch': 8} | {'hidden': 64, 'lr': 0.005, 'batch': 32} | {'hidden': 32, 'lr': 0.005, 'batch': 8} | {'hidden': 64, 'lr': 0.005, 'batch': 32}"
+AI4I-PMDI,GRU-D tuned,2,43.4,0.40858223719275044,0.8871397030452863,0.3085971615474771,"{'hidden': 32, 'lr': 0.005, 'batch': 8} | {'hidden': 32, 'lr': 0.005, 'batch': 8} | {'hidden': 32, 'lr': 0.005, 'batch': 8} | {'hidden': 32, 'lr': 0.005, 'batch': 8} | {'hidden': 32, 'lr': 0.005, 'batch': 8}"

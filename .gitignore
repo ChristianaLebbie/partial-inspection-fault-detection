@@ -1,0 +1,33 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+
+# large or third-party raw data (download instructions in README.md)
+data/cmapss/
+data/scania/
+data/metropt_raw/
+data/care*
+data/*.pkl
+data/*.zip
+
+# bulky intermediate outputs (predictions, logs); CSV/JSON/TXT results are kept
+results/**/*.npz
+results/**/*.npy
+results/**/*.zip
+results/**/*.done
+results/logs/
+results/*.out
+
+# backups, private notes and drafts that are not part of the public code
+results_backup_*/
+results_for_supervisor/
+results_for_supervisor.zip
+*.zip
+paper_inputs.txt
+report/
+analysis/supervisor-feedback-*.md
+make_diagrams_backup_*.py
+demo/*.pkl
+demo/*.log
+results/*_backup/

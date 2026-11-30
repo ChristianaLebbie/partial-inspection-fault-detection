@@ -1,0 +1,13 @@
+Diagnostic,AI4I flags,Machine failure,records
+Heat Dissipation Failure,HDF,1,106
+No failure,none,1,9
+Overstrain Failure,HDF+OSF,1,6
+Overstrain Failure,OSF,1,78
+Overstrain Failure,PWF+OSF,1,11
+Overstrain Failure,TWF+OSF,1,2
+Overstrain Failure,TWF+PWF+OSF,1,1
+Power Failure,HDF+PWF,1,3
+Power Failure,PWF,1,80
+Random Failures,RNF,0,18
+Random Failures,TWF+RNF,1,1
+Tool Wear Failure,TWF,1,42

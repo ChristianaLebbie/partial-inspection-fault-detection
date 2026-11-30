@@ -1,0 +1,114 @@
+{
+ "pairs": [
+  {
+   "baseline": "current",
+   "compared": "locf",
+   "seeds_improved": 3,
+   "diff": -0.0053,
+   "lo": -0.0486,
+   "hi": 0.0328,
+   "p": 0.752,
+   "p_holm": 1.0
+  },
+  {
+   "baseline": "current",
+   "compared": "locf_ind",
+   "seeds_improved": 5,
+   "diff": 0.1219,
+   "lo": 0.0811,
+   "hi": 0.1563,
+   "p": 0.001,
+   "p_holm": 0.011
+  },
+  {
+   "baseline": "locf",
+   "compared": "locf_ind",
+   "seeds_improved": 5,
+   "diff": 0.1272,
+   "lo": 0.1036,
+   "hi": 0.1471,
+   "p": 0.001,
+   "p_holm": 0.011
+  },
+  {
+   "baseline": "current",
+   "compared": "cur_last",
+   "seeds_improved": 5,
+   "diff": 0.1295,
+   "lo": 0.0871,
+   "hi": 0.1648,
+   "p": 0.001,
+   "p_holm": 0.011
+  },
+  {
+   "baseline": "locf_ind_age",
+   "compared": "cur_last",
+   "seeds_improved": 4,
+   "diff": 0.013,
+   "lo": -0.0023,
+   "hi": 0.0268,
+   "p": 0.118,
+   "p_holm": 0.59
+  },
+  {
+   "baseline": "locf_ind_age",
+   "compared": "trend_impute",
+   "seeds_improved": 3,
+   "diff": 0.0034,
+   "lo": -0.0096,
+   "hi": 0.0155,
+   "p": 0.592,
+   "p_holm": 1.0
+  },
+  {
+   "baseline": "cur_last",
+   "compared": "cur_last_age",
+   "seeds_improved": 4,
+   "diff": 0.0042,
+   "lo": -0.0014,
+   "hi": 0.01,
+   "p": 0.144,
+   "p_holm": 0.59
+  },
+  {
+   "baseline": "cur_last",
+   "compared": "cur_lags",
+   "seeds_improved": 0,
+   "diff": -0.0328,
+   "lo": -0.0485,
+   "hi": -0.0167,
+   "p": 0.001,
+   "p_holm": 0.011
+  },
+  {
+   "baseline": "cur_last",
+   "compared": "cur_window",
+   "seeds_improved": 0,
+   "diff": -0.0397,
+   "lo": -0.0548,
+   "hi": -0.0232,
+   "p": 0.001,
+   "p_holm": 0.011
+  },
+  {
+   "baseline": "cur_last",
+   "compared": "cur_ewma",
+   "seeds_improved": 2,
+   "diff": 0.0014,
+   "lo": -0.0125,
+   "hi": 0.0156,
+   "p": 0.824,
+   "p_holm": 1.0
+  },
+  {
+   "baseline": "cur_last",
+   "compared": "gated",
+   "seeds_improved": 4,
+   "diff": 0.0112,
+   "lo": -0.0003,
+   "hi": 0.0226,
+   "p": 0.058,
+   "p_holm": 0.348
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "positives": 348,
+ "multi_mode_records": 24,
+ "order": {
+  "machines": 120,
+  "records_per_machine_median": 84.0,
+  "spearman_median": 0.9981540956978535,
+  "spearman_min": 0.8000000000000002,
+  "share_udi_increasing_median": 0.6748493975903614,
+  "tied_total": 3,
+  "global_spearman": -0.01529828403362537,
+  "median_gap_hours": 42.77083333333333
+ }
+}

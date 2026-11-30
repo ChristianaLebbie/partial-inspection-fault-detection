@@ -1,0 +1,163 @@
+seed,method,recording,turbine,fault,detected,delay_h,flagged
+0,current,0,0,Generator bearing failure,1,3.0,0.014970059880239521
+0,current,10,10,Gearbox failure,1,3.0,0.11042944785276074
+0,current,22,21,Hydraulic group,1,88.0,0.029940119760479042
+0,current,26,0,Hydraulic group,1,165.0,0.017857142857142856
+0,current,40,10,Generator bearing failure,1,492.0,0.022556390977443608
+0,current,42,10,Hydraulic group,1,21.0,0.21428571428571427
+0,current,68,11,Transformer failure,1,136.0,0.011904761904761904
+0,current,72,21,Gearbox failure,0,,0.0
+0,current,73,0,Hydraulic group,1,87.0,0.03571428571428571
+0,locf_ind,0,0,Generator bearing failure,1,5.0,0.029940119760479042
+0,locf_ind,10,10,Gearbox failure,1,14.0,0.25766871165644173
+0,locf_ind,22,21,Hydraulic group,1,131.0,0.017964071856287425
+0,locf_ind,26,0,Hydraulic group,1,104.0,0.005952380952380952
+0,locf_ind,40,10,Generator bearing failure,0,,0.0
+0,locf_ind,42,10,Hydraulic group,1,21.0,0.4166666666666667
+0,locf_ind,68,11,Transformer failure,1,40.0,0.07738095238095238
+0,locf_ind,72,21,Gearbox failure,1,155.0,0.017857142857142856
+0,locf_ind,73,0,Hydraulic group,1,135.0,0.047619047619047616
+0,AMA,0,0,Generator bearing failure,1,6.0,0.038922155688622756
+0,AMA,10,10,Gearbox failure,1,7.0,0.27607361963190186
+0,AMA,22,21,Hydraulic group,1,130.0,0.029940119760479042
+0,AMA,26,0,Hydraulic group,1,105.0,0.005952380952380952
+0,AMA,40,10,Generator bearing failure,0,,0.0
+0,AMA,42,10,Hydraulic group,1,22.0,0.4523809523809524
+0,AMA,68,11,Transformer failure,1,41.0,0.08630952380952381
+0,AMA,72,21,Gearbox failure,1,158.0,0.011904761904761904
+0,AMA,73,0,Hydraulic group,1,136.0,0.047619047619047616
+0,ev_gate,0,0,Generator bearing failure,1,6.0,0.038922155688622756
+0,ev_gate,10,10,Gearbox failure,1,7.0,0.27607361963190186
+0,ev_gate,22,21,Hydraulic group,1,130.0,0.029940119760479042
+0,ev_gate,26,0,Hydraulic group,1,105.0,0.005952380952380952
+0,ev_gate,40,10,Generator bearing failure,0,,0.0
+0,ev_gate,42,10,Hydraulic group,1,22.0,0.4523809523809524
+0,ev_gate,68,11,Transformer failure,1,41.0,0.08630952380952381
+0,ev_gate,72,21,Gearbox failure,1,158.0,0.011904761904761904
+0,ev_gate,73,0,Hydraulic group,1,136.0,0.047619047619047616
+0,complete,0,0,Generator bearing failure,1,6.0,0.03293413173652695
+0,complete,10,10,Gearbox failure,1,12.0,0.17177914110429449
+0,complete,22,21,Hydraulic group,1,130.0,0.005988023952095809
+0,complete,26,0,Hydraulic group,1,165.0,0.011904761904761904
+0,complete,40,10,Generator bearing failure,1,424.0,0.0015037593984962407
+0,complete,42,10,Hydraulic group,1,19.0,0.3630952380952381
+0,complete,68,11,Transformer failure,1,152.0,0.03273809523809524
+0,complete,72,21,Gearbox failure,1,58.0,0.005952380952380952
+0,complete,73,0,Hydraulic group,1,127.0,0.023809523809523808
+0,split 90/10 (current + AMA),0,0,Generator bearing failure,1,3.0,0.014970059880239521
+0,split 90/10 (current + AMA),10,10,Gearbox failure,1,3.0,0.1411042944785276
+0,split 90/10 (current + AMA),22,21,Hydraulic group,1,88.0,0.03592814371257485
+0,split 90/10 (current + AMA),26,0,Hydraulic group,1,165.0,0.011904761904761904
+0,split 90/10 (current + AMA),40,10,Generator bearing failure,1,492.0,0.022556390977443608
+0,split 90/10 (current + AMA),42,10,Hydraulic group,1,21.0,0.30357142857142855
+0,split 90/10 (current + AMA),68,11,Transformer failure,1,136.0,0.011904761904761904
+0,split 90/10 (current + AMA),72,21,Gearbox failure,0,,0.0
+0,split 90/10 (current + AMA),73,0,Hydraulic group,1,87.0,0.03571428571428571
+1,current,0,0,Generator bearing failure,1,6.0,0.014970059880239521
+1,current,10,10,Gearbox failure,1,13.0,0.06748466257668712
+1,current,22,21,Hydraulic group,1,89.0,0.017964071856287425
+1,current,26,0,Hydraulic group,1,167.0,0.005952380952380952
+1,current,40,10,Generator bearing failure,1,460.0,0.015037593984962405
+1,current,42,10,Hydraulic group,1,8.0,0.19642857142857142
+1,current,68,11,Transformer failure,1,114.0,0.017857142857142856
+1,current,72,21,Gearbox failure,0,,0.0
+1,current,73,0,Hydraulic group,1,89.0,0.047619047619047616
+1,locf_ind,0,0,Generator bearing failure,1,7.0,0.0658682634730539
+1,locf_ind,10,10,Gearbox failure,1,13.0,0.1656441717791411
+1,locf_ind,22,21,Hydraulic group,0,,0.0
+1,locf_ind,26,0,Hydraulic group,0,,0.0
+1,locf_ind,40,10,Generator bearing failure,0,,0.0
+1,locf_ind,42,10,Hydraulic group,1,8.0,0.4583333333333333
+1,locf_ind,68,11,Transformer failure,1,59.0,0.01488095238095238
+1,locf_ind,72,21,Gearbox failure,1,157.0,0.005952380952380952
+1,locf_ind,73,0,Hydraulic group,1,110.0,0.041666666666666664
+1,AMA,0,0,Generator bearing failure,1,7.0,0.0718562874251497
+1,AMA,10,10,Gearbox failure,1,17.0,0.10429447852760736
+1,AMA,22,21,Hydraulic group,0,,0.0
+1,AMA,26,0,Hydraulic group,0,,0.0
+1,AMA,40,10,Generator bearing failure,0,,0.0
+1,AMA,42,10,Hydraulic group,1,21.0,0.4166666666666667
+1,AMA,68,11,Transformer failure,1,62.0,0.017857142857142856
+1,AMA,72,21,Gearbox failure,0,,0.0
+1,AMA,73,0,Hydraulic group,1,111.0,0.041666666666666664
+1,ev_gate,0,0,Generator bearing failure,1,7.0,0.0718562874251497
+1,ev_gate,10,10,Gearbox failure,1,17.0,0.10429447852760736
+1,ev_gate,22,21,Hydraulic group,0,,0.0
+1,ev_gate,26,0,Hydraulic group,0,,0.0
+1,ev_gate,40,10,Generator bearing failure,0,,0.0
+1,ev_gate,42,10,Hydraulic group,1,21.0,0.4166666666666667
+1,ev_gate,68,11,Transformer failure,1,62.0,0.017857142857142856
+1,ev_gate,72,21,Gearbox failure,0,,0.0
+1,ev_gate,73,0,Hydraulic group,1,111.0,0.041666666666666664
+1,complete,0,0,Generator bearing failure,1,13.0,0.02694610778443114
+1,complete,10,10,Gearbox failure,1,13.0,0.12269938650306748
+1,complete,22,21,Hydraulic group,1,130.0,0.011976047904191617
+1,complete,26,0,Hydraulic group,1,165.0,0.011904761904761904
+1,complete,40,10,Generator bearing failure,1,424.0,0.0015037593984962407
+1,complete,42,10,Hydraulic group,1,19.0,0.36904761904761907
+1,complete,68,11,Transformer failure,1,152.0,0.011904761904761904
+1,complete,72,21,Gearbox failure,0,,0.0
+1,complete,73,0,Hydraulic group,1,127.0,0.023809523809523808
+1,split 90/10 (current + AMA),0,0,Generator bearing failure,1,6.0,0.014970059880239521
+1,split 90/10 (current + AMA),10,10,Gearbox failure,1,13.0,0.0736196319018405
+1,split 90/10 (current + AMA),22,21,Hydraulic group,1,89.0,0.011976047904191617
+1,split 90/10 (current + AMA),26,0,Hydraulic group,1,167.0,0.005952380952380952
+1,split 90/10 (current + AMA),40,10,Generator bearing failure,1,460.0,0.015037593984962405
+1,split 90/10 (current + AMA),42,10,Hydraulic group,1,8.0,0.31547619047619047
+1,split 90/10 (current + AMA),68,11,Transformer failure,1,114.0,0.017857142857142856
+1,split 90/10 (current + AMA),72,21,Gearbox failure,0,,0.0
+1,split 90/10 (current + AMA),73,0,Hydraulic group,1,89.0,0.047619047619047616
+2,current,0,0,Generator bearing failure,1,0.0,0.029940119760479042
+2,current,10,10,Gearbox failure,1,14.0,0.1165644171779141
+2,current,22,21,Hydraulic group,1,88.0,0.017964071856287425
+2,current,26,0,Hydraulic group,1,166.0,0.011904761904761904
+2,current,40,10,Generator bearing failure,1,424.0,0.013533834586466165
+2,current,42,10,Hydraulic group,1,21.0,0.21428571428571427
+2,current,68,11,Transformer failure,1,87.0,0.044642857142857144
+2,current,72,21,Gearbox failure,0,,0.0
+2,current,73,0,Hydraulic group,1,89.0,0.05952380952380952
+2,locf_ind,0,0,Generator bearing failure,1,14.0,0.02694610778443114
+2,locf_ind,10,10,Gearbox failure,1,1.0,0.3312883435582822
+2,locf_ind,22,21,Hydraulic group,0,,0.0
+2,locf_ind,26,0,Hydraulic group,1,11.0,0.011904761904761904
+2,locf_ind,40,10,Generator bearing failure,1,424.0,0.006015037593984963
+2,locf_ind,42,10,Hydraulic group,1,18.0,0.5357142857142857
+2,locf_ind,68,11,Transformer failure,1,94.0,0.03571428571428571
+2,locf_ind,72,21,Gearbox failure,1,11.0,0.017857142857142856
+2,locf_ind,73,0,Hydraulic group,1,120.0,0.041666666666666664
+2,AMA,0,0,Generator bearing failure,1,14.0,0.05089820359281437
+2,AMA,10,10,Gearbox failure,1,2.0,0.3312883435582822
+2,AMA,22,21,Hydraulic group,0,,0.0
+2,AMA,26,0,Hydraulic group,1,12.0,0.011904761904761904
+2,AMA,40,10,Generator bearing failure,1,425.0,0.007518796992481203
+2,AMA,42,10,Hydraulic group,1,8.0,0.5535714285714286
+2,AMA,68,11,Transformer failure,1,46.0,0.05357142857142857
+2,AMA,72,21,Gearbox failure,1,12.0,0.011904761904761904
+2,AMA,73,0,Hydraulic group,1,121.0,0.07142857142857142
+2,ev_gate,0,0,Generator bearing failure,1,14.0,0.05089820359281437
+2,ev_gate,10,10,Gearbox failure,1,2.0,0.3312883435582822
+2,ev_gate,22,21,Hydraulic group,0,,0.0
+2,ev_gate,26,0,Hydraulic group,1,12.0,0.011904761904761904
+2,ev_gate,40,10,Generator bearing failure,1,425.0,0.007518796992481203
+2,ev_gate,42,10,Hydraulic group,1,8.0,0.5535714285714286
+2,ev_gate,68,11,Transformer failure,1,46.0,0.05357142857142857
+2,ev_gate,72,21,Gearbox failure,1,12.0,0.011904761904761904
+2,ev_gate,73,0,Hydraulic group,1,121.0,0.07142857142857142
+2,complete,0,0,Generator bearing failure,1,13.0,0.017964071856287425
+2,complete,10,10,Gearbox failure,1,13.0,0.1165644171779141
+2,complete,22,21,Hydraulic group,1,130.0,0.011976047904191617
+2,complete,26,0,Hydraulic group,1,165.0,0.011904761904761904
+2,complete,40,10,Generator bearing failure,1,424.0,0.0015037593984962407
+2,complete,42,10,Hydraulic group,1,19.0,0.3392857142857143
+2,complete,68,11,Transformer failure,1,152.0,0.01488095238095238
+2,complete,72,21,Gearbox failure,1,58.0,0.005952380952380952
+2,complete,73,0,Hydraulic group,1,127.0,0.023809523809523808
+2,split 90/10 (current + AMA),0,0,Generator bearing failure,1,0.0,0.029940119760479042
+2,split 90/10 (current + AMA),10,10,Gearbox failure,1,14.0,0.12883435582822086
+2,split 90/10 (current + AMA),22,21,Hydraulic group,1,88.0,0.017964071856287425
+2,split 90/10 (current + AMA),26,0,Hydraulic group,1,166.0,0.011904761904761904
+2,split 90/10 (current + AMA),40,10,Generator bearing failure,1,424.0,0.015037593984962405
+2,split 90/10 (current + AMA),42,10,Hydraulic group,1,20.0,0.34523809523809523
+2,split 90/10 (current + AMA),68,11,Transformer failure,1,87.0,0.041666666666666664
+2,split 90/10 (current + AMA),72,21,Gearbox failure,0,,0.0
+2,split 90/10 (current + AMA),73,0,Hydraulic group,1,89.0,0.06547619047619048

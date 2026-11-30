@@ -1,0 +1,61 @@
+seed,fault,group_measured,missing,status,n,recall_current,recall_locf_ind,recall_cur_last
+0,HDF,A,"torque, tool wear missing",visible,31,0.8064516129032258,0.7096774193548387,0.7419354838709677
+0,HDF,B,"air temp., process temp., tool wear missing",hidden,29,0.06896551724137931,0.5862068965517241,0.4827586206896552
+0,HDF,C,"air temp., process temp., speed missing",hidden,46,0.08695652173913043,0.2608695652173913,0.2608695652173913
+0,PWF,A,"torque, tool wear missing",hidden,22,0.22727272727272727,0.09090909090909091,0.09090909090909091
+0,PWF,B,"air temp., process temp., tool wear missing",visible,33,0.9696969696969697,0.7878787878787878,0.8181818181818182
+0,PWF,C,"air temp., process temp., speed missing",hidden,28,0.6071428571428571,0.5714285714285714,0.6785714285714286
+0,OSF,A,"torque, tool wear missing",hidden,33,0.06060606060606061,0.36363636363636365,0.36363636363636365
+0,OSF,B,"air temp., process temp., tool wear missing",hidden,32,0.21875,0.75,0.84375
+0,OSF,C,"air temp., process temp., speed missing",visible,33,0.9090909090909091,0.7878787878787878,0.7878787878787878
+0,TWF,A,"torque, tool wear missing",hidden,9,0.0,0.0,0.0
+0,TWF,B,"air temp., process temp., tool wear missing",hidden,18,0.0,0.05555555555555555,0.05555555555555555
+0,TWF,C,"air temp., process temp., speed missing",visible,15,0.06666666666666667,0.06666666666666667,0.0
+1,HDF,A,"torque, tool wear missing",visible,40,0.925,0.8,0.7
+1,HDF,B,"air temp., process temp., tool wear missing",hidden,37,0.08108108108108109,0.7297297297297297,0.7837837837837838
+1,HDF,C,"air temp., process temp., speed missing",hidden,29,0.0,0.2413793103448276,0.1724137931034483
+1,PWF,A,"torque, tool wear missing",hidden,23,0.4782608695652174,0.391304347826087,0.4782608695652174
+1,PWF,B,"air temp., process temp., tool wear missing",visible,28,0.8214285714285714,0.5714285714285714,0.5357142857142857
+1,PWF,C,"air temp., process temp., speed missing",hidden,32,0.8125,0.65625,0.65625
+1,OSF,A,"torque, tool wear missing",hidden,34,0.058823529411764705,0.3235294117647059,0.4117647058823529
+1,OSF,B,"air temp., process temp., tool wear missing",hidden,31,0.1935483870967742,0.8387096774193549,0.7419354838709677
+1,OSF,C,"air temp., process temp., speed missing",visible,33,0.9696969696969697,0.9696969696969697,0.9090909090909091
+1,TWF,A,"torque, tool wear missing",hidden,18,0.0,0.0,0.0
+1,TWF,B,"air temp., process temp., tool wear missing",hidden,13,0.0,0.15384615384615385,0.07692307692307693
+1,TWF,C,"air temp., process temp., speed missing",visible,11,0.09090909090909091,0.0,0.0
+2,HDF,A,"torque, tool wear missing",visible,39,0.8974358974358975,0.8974358974358975,0.7948717948717948
+2,HDF,B,"air temp., process temp., tool wear missing",hidden,36,0.08333333333333333,0.7777777777777778,0.6944444444444444
+2,HDF,C,"air temp., process temp., speed missing",hidden,31,0.06451612903225806,0.1935483870967742,0.2903225806451613
+2,PWF,A,"torque, tool wear missing",hidden,28,0.32142857142857145,0.21428571428571427,0.2857142857142857
+2,PWF,B,"air temp., process temp., tool wear missing",visible,28,1.0,0.7142857142857143,0.6785714285714286
+2,PWF,C,"air temp., process temp., speed missing",hidden,27,0.7037037037037037,0.5185185185185185,0.6296296296296297
+2,OSF,A,"torque, tool wear missing",hidden,31,0.03225806451612903,0.25806451612903225,0.2903225806451613
+2,OSF,B,"air temp., process temp., tool wear missing",hidden,31,0.3548387096774194,0.8709677419354839,0.8064516129032258
+2,OSF,C,"air temp., process temp., speed missing",visible,36,0.9722222222222222,0.9444444444444444,0.9166666666666666
+2,TWF,A,"torque, tool wear missing",hidden,16,0.0,0.0,0.0
+2,TWF,B,"air temp., process temp., tool wear missing",hidden,13,0.0,0.15384615384615385,0.07692307692307693
+2,TWF,C,"air temp., process temp., speed missing",visible,13,0.07692307692307693,0.0,0.15384615384615385
+3,HDF,A,"torque, tool wear missing",visible,32,0.84375,0.78125,0.8125
+3,HDF,B,"air temp., process temp., tool wear missing",hidden,42,0.07142857142857142,0.7619047619047619,0.7380952380952381
+3,HDF,C,"air temp., process temp., speed missing",hidden,32,0.0,0.25,0.3125
+3,PWF,A,"torque, tool wear missing",hidden,29,0.3448275862068966,0.2413793103448276,0.3448275862068966
+3,PWF,B,"air temp., process temp., tool wear missing",visible,33,0.8787878787878788,0.696969696969697,0.7878787878787878
+3,PWF,C,"air temp., process temp., speed missing",hidden,21,0.5714285714285714,0.42857142857142855,0.5714285714285714
+3,OSF,A,"torque, tool wear missing",hidden,37,0.13513513513513514,0.4864864864864865,0.5135135135135135
+3,OSF,B,"air temp., process temp., tool wear missing",hidden,27,0.2222222222222222,0.6666666666666666,0.7777777777777778
+3,OSF,C,"air temp., process temp., speed missing",visible,34,0.9411764705882353,0.8529411764705882,0.8235294117647058
+3,TWF,A,"torque, tool wear missing",hidden,16,0.0,0.0625,0.0
+3,TWF,B,"air temp., process temp., tool wear missing",hidden,13,0.0,0.0,0.0
+3,TWF,C,"air temp., process temp., speed missing",visible,13,0.15384615384615385,0.0,0.07692307692307693
+4,HDF,A,"torque, tool wear missing",visible,32,0.78125,0.65625,0.59375
+4,HDF,B,"air temp., process temp., tool wear missing",hidden,40,0.175,0.675,0.6
+4,HDF,C,"air temp., process temp., speed missing",hidden,34,0.058823529411764705,0.3235294117647059,0.3235294117647059
+4,PWF,A,"torque, tool wear missing",hidden,25,0.28,0.24,0.24
+4,PWF,B,"air temp., process temp., tool wear missing",visible,27,0.8888888888888888,0.7777777777777778,0.6666666666666666
+4,PWF,C,"air temp., process temp., speed missing",hidden,31,0.6774193548387096,0.5483870967741935,0.5483870967741935
+4,OSF,A,"torque, tool wear missing",hidden,33,0.09090909090909091,0.3939393939393939,0.5151515151515151
+4,OSF,B,"air temp., process temp., tool wear missing",hidden,32,0.34375,0.8125,0.8125
+4,OSF,C,"air temp., process temp., speed missing",visible,33,0.9090909090909091,0.8484848484848485,0.8484848484848485
+4,TWF,A,"torque, tool wear missing",hidden,11,0.0,0.0,0.0
+4,TWF,B,"air temp., process temp., tool wear missing",hidden,19,0.0,0.05263157894736842,0.0
+4,TWF,C,"air temp., process temp., speed missing",visible,12,0.16666666666666666,0.0,0.0

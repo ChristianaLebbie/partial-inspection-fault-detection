@@ -1,0 +1,13 @@
+{
+ "cells": 25,
+ "cells_gain_vs_current_positive": 25,
+ "gain_vs_current_min": 0.06177396728269988,
+ "gain_vs_current_max": 0.16242899860404847,
+ "gain_vs_current_mean": 0.11664882558675034,
+ "cells_gain_vs_locf_positive": 22,
+ "gain_vs_locf_mean": 0.01787367554248476,
+ "gain_vs_locf_min": -0.009619035704965992,
+ "gain_vs_locf_max": 0.05957290664703937,
+ "same_schedule_gain": 0.12564781153017002,
+ "changed_schedule_gain": 0.11439907910089545
+}

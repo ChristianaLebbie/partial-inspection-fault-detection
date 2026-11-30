@@ -1,0 +1,61 @@
+event,seed,method,setting,n_train,days_removed,PR_AUC
+F2,0,current,Table 3 setting (exp10): all training windows,11686,0.0,0.327892447214032
+F2,0,current,Table 7 setting (exp16): latest 20% of training normals held out,9377,22.069444444444443,0.252463376861104
+F2,0,cur_last,Table 3 setting (exp10): all training windows,11686,0.0,0.7276365067642322
+F2,0,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,9377,22.069444444444443,0.6064485380299098
+F3,0,current,Table 3 setting (exp10): all training windows,14436,0.0,0.8148405412730689
+F3,0,current,Table 7 setting (exp16): latest 20% of training normals held out,11585,24.916666666666668,0.9533353714116974
+F3,0,cur_last,Table 3 setting (exp10): all training windows,14436,0.0,0.9682033972770443
+F3,0,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,11585,24.916666666666668,0.9716434134187912
+F4,0,current,Table 3 setting (exp10): all training windows,17506,0.0,0.38781624158331934
+F4,0,current,Table 7 setting (exp16): latest 20% of training normals held out,14098,29.208333333333332,0.3243207520483132
+F4,0,cur_last,Table 3 setting (exp10): all training windows,17506,0.0,0.6436804540213027
+F4,0,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,14098,29.208333333333332,0.4044096468486885
+F2,1,current,Table 3 setting (exp10): all training windows,11686,0.0,0.21472838699840768
+F2,1,current,Table 7 setting (exp16): latest 20% of training normals held out,9377,22.069444444444443,0.2598865632666641
+F2,1,cur_last,Table 3 setting (exp10): all training windows,11686,0.0,0.38061247105566726
+F2,1,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,9377,22.069444444444443,0.26996655966038624
+F3,1,current,Table 3 setting (exp10): all training windows,14436,0.0,0.5726968977938849
+F3,1,current,Table 7 setting (exp16): latest 20% of training normals held out,11585,24.916666666666668,0.9776516441254699
+F3,1,cur_last,Table 3 setting (exp10): all training windows,14436,0.0,0.905041959444899
+F3,1,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,11585,24.916666666666668,0.9895251513698207
+F4,1,current,Table 3 setting (exp10): all training windows,17506,0.0,0.3165889383655351
+F4,1,current,Table 7 setting (exp16): latest 20% of training normals held out,14098,29.208333333333332,0.292155027130727
+F4,1,cur_last,Table 3 setting (exp10): all training windows,17506,0.0,0.3392337223082951
+F4,1,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,14098,29.208333333333332,0.31057741991934595
+F2,2,current,Table 3 setting (exp10): all training windows,11686,0.0,0.20869353330664467
+F2,2,current,Table 7 setting (exp16): latest 20% of training normals held out,9377,22.069444444444443,0.2613511465106639
+F2,2,cur_last,Table 3 setting (exp10): all training windows,11686,0.0,0.17328880830771898
+F2,2,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,9377,22.069444444444443,0.10529466445100433
+F3,2,current,Table 3 setting (exp10): all training windows,14436,0.0,0.48113961439234454
+F3,2,current,Table 7 setting (exp16): latest 20% of training normals held out,11585,24.916666666666668,0.7057342320862037
+F3,2,cur_last,Table 3 setting (exp10): all training windows,14436,0.0,0.8604669548081558
+F3,2,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,11585,24.916666666666668,0.9877866986888425
+F4,2,current,Table 3 setting (exp10): all training windows,17506,0.0,0.4929541698535232
+F4,2,current,Table 7 setting (exp16): latest 20% of training normals held out,14098,29.208333333333332,0.44970364020506
+F4,2,cur_last,Table 3 setting (exp10): all training windows,17506,0.0,0.3807874070245962
+F4,2,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,14098,29.208333333333332,0.3915633150907189
+F2,3,current,Table 3 setting (exp10): all training windows,11686,0.0,0.2404901274111592
+F2,3,current,Table 7 setting (exp16): latest 20% of training normals held out,9377,22.069444444444443,0.2386558566570619
+F2,3,cur_last,Table 3 setting (exp10): all training windows,11686,0.0,0.3186861359595876
+F2,3,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,9377,22.069444444444443,0.1753111873734464
+F3,3,current,Table 3 setting (exp10): all training windows,14436,0.0,0.7679945918375254
+F3,3,current,Table 7 setting (exp16): latest 20% of training normals held out,11585,24.916666666666668,0.942881293377414
+F3,3,cur_last,Table 3 setting (exp10): all training windows,14436,0.0,0.7950050528565732
+F3,3,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,11585,24.916666666666668,0.9839938871267291
+F4,3,current,Table 3 setting (exp10): all training windows,17506,0.0,0.3628658538465434
+F4,3,current,Table 7 setting (exp16): latest 20% of training normals held out,14098,29.208333333333332,0.3544680884179965
+F4,3,cur_last,Table 3 setting (exp10): all training windows,17506,0.0,0.7845055821353817
+F4,3,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,14098,29.208333333333332,0.6377981852249979
+F2,4,current,Table 3 setting (exp10): all training windows,11686,0.0,0.23649327985189766
+F2,4,current,Table 7 setting (exp16): latest 20% of training normals held out,9377,22.069444444444443,0.1784955548737193
+F2,4,cur_last,Table 3 setting (exp10): all training windows,11686,0.0,0.2997488889207828
+F2,4,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,9377,22.069444444444443,0.11743728462109107
+F3,4,current,Table 3 setting (exp10): all training windows,14436,0.0,0.6994653119420011
+F3,4,current,Table 7 setting (exp16): latest 20% of training normals held out,11585,24.916666666666668,0.9516475043320316
+F3,4,cur_last,Table 3 setting (exp10): all training windows,14436,0.0,0.9482578290774106
+F3,4,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,11585,24.916666666666668,0.9822452203148451
+F4,4,current,Table 3 setting (exp10): all training windows,17506,0.0,0.23796654123653477
+F4,4,current,Table 7 setting (exp16): latest 20% of training normals held out,14098,29.208333333333332,0.22938673265505138
+F4,4,cur_last,Table 3 setting (exp10): all training windows,17506,0.0,0.2551481532997291
+F4,4,cur_last,Table 7 setting (exp16): latest 20% of training normals held out,14098,29.208333333333332,0.17183485843072244
