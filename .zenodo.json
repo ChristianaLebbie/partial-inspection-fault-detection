@@ -1,0 +1,14 @@
+{
+  "title": "Code and results for: Poor estimates, good evidence - when can a machine's history be trusted for fault identification under partial inspections?",
+  "upload_type": "software",
+  "description": "Code, experiment scripts and result tables for fault identification when inspections measure only some sensors: the AMA history representation, the evidence-gated history, reliability (R-squared) and evidence-kept analyses, robustness tests, and an interactive MetroPT-3 replay demo. Third-party datasets keep their own licenses (see README.md).",
+  "creators": [
+    {
+      "name": "Lebbie, Christiana",
+      "affiliation": "School of Electronic Information and Communications, Huazhong University of Science and Technology"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["fault identification", "missing sensor data", "machine history", "predictive maintenance", "data reliability", "partial inspection"],
+  "language": "eng"
+}
