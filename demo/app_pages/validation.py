@@ -29,13 +29,13 @@ st.dataframe(pd.DataFrame([
 
 st.subheader("All datasets", anchor=False)
 st.dataframe(pd.DataFrame([
-    {"Dataset": "AI4I-PMDI", "Type": "synthetic factory", "Result": "Evidence gate 0.588 vs current readings 0.454 (PR-AUC)",
+    {"Dataset": "AI4I-PMDI", "Type": "synthetic factory", "Result": "AMA 0.577 vs current readings 0.454 (PR-AUC, 10 schedules); evidence gate 0.588",
      "Verdict": "clear gain"},
     {"Dataset": "C-MAPSS FD001", "Type": "simulated jet engines", "Result": "AMA 0.937 vs current 0.910; complete data 0.947",
      "Verdict": "closes 70% of the gap"},
     {"Dataset": "C-MAPSS FD002", "Type": "simulated engines, 6 conditions", "Result": "AMA 0.926 vs current 0.844; complete data 0.938",
      "Verdict": "closes 87% of the gap"},
-    {"Dataset": "MetroPT-3", "Type": "real metro compressor", "Result": "Ranking: AMA 0.598 vs current 0.424 · Alarms: split rule = current only (31 min, 3 leaks × 5 schedules)",
+    {"Dataset": "MetroPT-3", "Type": "real metro compressor", "Result": "Ranking: AMA 0.593 vs current 0.422 · Alarms: split rule = current only (31 min, 3 leaks × 5 schedules)",
      "Verdict": "better ranking, no faster alarms"},
     {"Dataset": "SCANIA", "Type": "real truck fleet, 23,550 trucks", "Result": "AMA minus current +0.0034 (p = 0.001), equal to complete data",
      "Verdict": "small but significant"},

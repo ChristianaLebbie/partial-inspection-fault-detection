@@ -205,7 +205,7 @@ box(ax, 0.15, 1.75, 4.25, 2.6, "RQ1   Can a machine's own earlier readings ident
 box(ax, 4.6, 1.75, 4.25, 2.6, "RQ2  When can that history be trusted?", rq2, fs=9.2, hh=0.42, align="left")
 practice = ("• Keep the last reading of every sensor for every machine and give it to the model next to the current readings.\n"
             "• Do not fill gaps silently: the model must know which values are fresh.\n"
-            "• Normalise within operating mode, and use history mainly for slowly changing quantities.\n"
+            "• Normalize within operating mode, and use history mainly for slowly changing quantities.\n"
             "• Check reliability offline on a short period of complete measurements before relying on history.")
 box(ax, 0.15, 0.1, 8.7, 1.35, "In practice", practice, fs=9.2, hh=0.36, align="left", fill=SOFT)
 arrow(ax, (2.275, 1.75), (2.275, 1.45)); arrow(ax, (6.725, 1.75), (6.725, 1.45))
@@ -248,8 +248,8 @@ fig, ax = canvas(10.0, 6.4)
 PY, PH = 1.35, 4.85
 panel(ax, 0.15, PY, 2.85, PH, "Inspection records")
 panel(ax, 3.2, PY, 2.95, PH, "Proposed representation (AMA)")
-panel(ax, 6.35, 3.85, 3.5, 2.35, "RQ1  |  Chapter 4")
-panel(ax, 6.35, PY, 3.5, 2.35, "RQ2  |  Chapter 5")
+panel(ax, 6.35, 3.85, 3.5, 2.35, "RQ1, RQ2  |  Chapter 4")
+panel(ax, 6.35, PY, 3.5, 2.35, "RQ3  |  Chapter 5")
 
 # inspection records: which sensor groups each inspection measured
 rows = [("T", "100100"), ("S", "110110"), ("L", "011011"), ("W", "001001")]
@@ -274,27 +274,27 @@ box(ax, 4.85, 4.5, 1.15, 1.25, "History", "last earlier\nreading of each\nsensor
 ax.text(4.675, 4.95, "+", ha="center", va="center", fontsize=16, weight="bold")
 box(ax, 3.35, 3.55, 2.65, 0.7, "AMA input vector", "both kept as separate inputs", fs=8.2, hh=0.3)
 arrow(ax, (3.925, 4.5), (3.925, 4.25)); arrow(ax, (5.425, 4.5), (5.425, 4.25))
-box(ax, 3.35, 2.55, 2.65, 0.7, "Condition normalisation", "within operating condition (FD002)", fs=8.2, hh=0.3)
+box(ax, 3.35, 2.55, 2.65, 0.7, "Condition normalization", "within operating condition (FD002)", fs=8.2, hh=0.3)
 arrow(ax, (4.675, 3.55), (4.675, 3.25))
 box(ax, 3.35, 1.5, 2.65, 0.8, "Any classifier", "XGBoost and four others;\nGRU-D and TabPFN comparisons", fs=8.2, hh=0.3)
 arrow(ax, (4.675, 2.55), (4.675, 2.3))
 elbow(ax, [(2.8, 1.97), (3.08, 1.97), (3.08, 5.0), (3.35, 5.0)])
 
 # RQ1 and RQ2
-box(ax, 6.5, 4.85, 1.6, 0.9, "Hidden faults", "recall at 1 false\nalarm per 100", fs=8.2, hh=0.3)
-box(ax, 8.15, 4.85, 1.55, 0.9, "Comparisons", "imputation, LOCF,\nindicators, GRU-D", fs=8.2, hh=0.3)
-box(ax, 6.5, 3.95, 3.2, 0.75, "Three kinds of data", "synthetic, simulated and real (compressor, truck fleet)",
+box(ax, 6.5, 4.85, 1.6, 0.9, "RQ1: evaluation", "schedule changed,\nrecords fixed", fs=8.2, hh=0.3)
+box(ax, 8.15, 4.85, 1.55, 0.9, "RQ2: value", "history vs LOCF,\nindicators, GRU-D", fs=8.2, hh=0.3)
+box(ax, 6.5, 3.95, 3.2, 0.75, "Gains, costs, three kinds of data", "hidden vs visible faults; alarms; real compressor, fleet",
     fs=8.2, hh=0.3)
-box(ax, 6.5, 2.4, 1.6, 0.9, "Reliability", "R² and horizons\nby sensor and age", fs=8.2, hh=0.3)
-box(ax, 8.15, 2.4, 1.55, 0.9, "Evidence kept", "fault separation\nof old readings", fs=8.2, hh=0.3)
-box(ax, 6.5, 1.45, 3.2, 0.8, "Stress tests", "shuffled history, outages, schedule\nand condition changes", fs=8.2, hh=0.3)
+box(ax, 6.5, 2.4, 1.6, 0.9, "Reconstruction", "R² by sensor\nand age", fs=8.2, hh=0.3)
+box(ax, 8.15, 2.4, 1.55, 0.9, "Diagnostic value", "evidence kept\nby old readings", fs=8.2, hh=0.3)
+box(ax, 6.5, 1.45, 3.2, 0.8, "Selection rule and stress tests", "evidence gate fixed on training data;\noutages, schedule and condition changes", fs=8.2, hh=0.3)
 ax.plot([6.0, 6.24, 6.24], [1.9, 1.9, 5.0], color=INK, lw=LW, zorder=5, solid_capstyle="butt")
 arrow(ax, (6.24, 5.0), (6.35, 5.0)); arrow(ax, (6.24, 2.6), (6.35, 2.6))
 
 # evaluation protocol and outcome
 box(ax, 0.15, 0.45, 6.0, 0.65, "Evaluation protocol: 5-fold CV grouped by machine  ·  PR-AUC and recall at a fixed\n"
     "false-alarm rate  ·  thresholds fixed on training data  ·  paired bootstrap", None, fs=8.2, fill=SOFT)
-box(ax, 6.35, 0.45, 3.5, 0.65, "Outcome: when and how a machine's\nhistory can cover for missing readings", None, fs=8.5,
+box(ax, 6.35, 0.45, 3.5, 0.65, "Outcome: value and limits of history;\na rule for which history to keep", None, fs=8.5,
     fill=HEAD)
 elbow(ax, [(3.15, 1.35), (3.15, 1.1)], dashed=True)
 arrow(ax, (8.1, 1.35), (8.1, 1.1))
@@ -314,12 +314,12 @@ chapters = [
                            "Missing channels in\nfault diagnosis", "Sequence models\nand benchmarks"], "bus"),
     ("Research Methodology", ["Datasets: AI4I-PMDI,\nC-MAPSS, MetroPT-3,\nSCANIA", "Simulated\ninspection schedules",
                               "History\nrepresentations (AMA)", "Classifiers and\nevaluation protocol"], "chain"),
-    ("History-Informed Fault Identification (RQ1)", ["Benchmark hides\nthe problem", "Standard missing-\nvalue methods",
-                                                     "AMA and\nhidden faults", "Classifier checks\nand GRU-D",
-                                                     "C-MAPSS, MetroPT-3\nand SCANIA"], "bus"),
-    ("Reliability Assessment of Historical Information (RQ2)", ["Reliability by\nsensor and age", "Estimate vs\nevidence",
-                                                                "Machine's own\nhistory", "Outages and\nschedule changes",
-                                                                "Operating\nconditions"], "bus"),
+    ("History-Informed Fault Identification (RQ1, RQ2)", ["RQ1: benchmark\nhides the problem", "Standard missing-\nvalue methods",
+                                                     "RQ2: value of\nhistory and costs", "History or\nrepresentation?",
+                                                     "C-MAPSS, MetroPT-3,\nSCANIA, CARE"], "bus"),
+    ("Reliability Assessment of Historical Information (RQ3)", ["Reconstruction\ncriterion (R²)", "Diagnostic value\n(evidence kept)",
+                                                                "Own and recent\nhistory", "Outages, schedules,\nconditions",
+                                                                "Selection rule\n(evidence gate)"], "bus"),
     ("Conclusion", ["Answers to the\nresearch questions", "Contributions\nand implications", "Limitations and\nfuture directions"], "bus"),
 ]
 CW, CH = 9.6, 10.8

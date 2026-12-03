@@ -4,9 +4,13 @@ Code, results and an interactive demo for the master's thesis of Christiana Lebb
 Science and Technology, supervisor Assoc. Prof. Jing Xu).
 
 When an inspection measures only some of a machine's sensors, a fault that shows up in an unmeasured sensor is
-invisible in the current record. The thesis shows that adding each sensor's last earlier reading (AMA) recovers
-much of that lost evidence, and that keeping only the history that still carries evidence (the evidence gate)
-does better still. Every number and figure in the thesis is produced by the scripts here.
+invisible in the current record. The thesis investigates how incomplete inspections affect fault identification
+and quantifies the value and limitations of a machine's own history: it shows that a benchmark with missing values
+need not represent this difficulty, that each sensor's last earlier reading (AMA) recovers much of the lost
+evidence (the gain comes from the history itself, not from AMA's form), and that history should be judged by the
+diagnostic evidence it keeps rather than by how well it reconstructs the current value. As a further contribution,
+a static evidence gate fixed on training data keeps only histories that retain their evidence. Every number and
+figure in the thesis is produced by the scripts here.
 
 ## Interactive demo
 
