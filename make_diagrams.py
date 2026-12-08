@@ -153,7 +153,7 @@ for i, ((t, d, e), x) in enumerate(zip(fam, xs)):
     ax.text(x + W / 2, y + H - hh - 0.3, d, ha="center", va="center", fontsize=9, zorder=4, linespacing=1.25)
     ax.plot([x + 0.15, x + W - 0.15], [y + 0.88, y + 0.88], color=PANEL, lw=0.8, ls=(0, (3, 2)), zorder=4)
     ax.text(x + W / 2, y + 0.45, e, ha="center", va="center", fontsize=8.5, style="italic", zorder=4, linespacing=1.25)
-ax.text(xs[-1] + W / 2, 0.36, "this thesis (AMA)", ha="center", va="center", fontsize=9.5, weight="bold", color=INK)
+ax.text(xs[-1] + W / 2, 0.36, "this thesis", ha="center", va="center", fontsize=9.5, weight="bold", color=INK)
 save(fig, "f25_taxonomy")
 
 # ---------------------------------------------------------------- f31: research design
@@ -163,10 +163,10 @@ xs = [0.2, 3.2, 6.2]
 yt, yb = 2.75, 0.3
 Hb = 1.75
 box(ax, xs[0], yt, W, H, "Problem", "inspections measure only some\nsensors and may miss the\nevidence of a fault", fs=9.3)
-box(ax, xs[1], yt, W, H, "RQ1  (Chapter 4)", "can a machine's earlier readings\nidentify faults the current\ninspection cannot see?", fs=9.3)
-box(ax, xs[2], yt, W, H, "RQ2  (Chapter 5)", "when can that history\nbe trusted?", fs=9.3)
+box(ax, xs[1], yt, W, H, "RQ1, RQ2  (Chapter 4)", "does evaluation capture the\ndifficulty? how much does\nhistory compensate, and why?", fs=9.3)
+box(ax, xs[2], yt, W, H, "RQ3  (Chapter 5)", "which historical readings\nshould be retained, and\non what basis?", fs=9.3)
 box(ax, xs[0], yb, W, Hb, "Data", "AI4I 2020 / AI4I-PMDI (synthetic)\nC-MAPSS FD001, FD002 (simulated)\nMetroPT-3 (real compressor)\nSCANIA Component X (real fleet)", fs=9.3)
-box(ax, xs[1], yb, W, Hb, "Method", "simulated inspection schedules\nAMA: current readings +\nlast earlier readings\nfive classifiers, GRU-D", fs=9.3)
+box(ax, xs[1], yb, W, Hb, "Method", "simulated inspection schedules\nLOCF, indicators, AMA\nfive classifiers, GRU-D,\nTransformer, evidence gate", fs=9.3)
 box(ax, xs[2], yb, W, Hb, "Evaluation", "cross-validation grouped by machine\nPR-AUC, recall at a fixed\nfalse-alarm rate\npaired bootstrap, stress tests", fs=9.3)
 for row_y, hgt in ((yt, H), (yb, Hb)):
     for a, b in zip(xs[:-1], xs[1:]):
@@ -188,33 +188,34 @@ arrow(ax, (5.4, 1.33), (6.0, 1.33)); arrow(ax, (7.6, 1.33), (8.0, 1.33))
 save(fig, "f41_ama")
 
 # ---------------------------------------------------------------- f63: answers to the research questions
-fig, ax = canvas(9.0, 4.45)
-rq1 = ("• Yes, for faults in slowly changing quantities,\n  and only when the model is told which\n  readings are old.\n"
-       "• AI4I-PMDI: hidden faults caught 19.9% to 44.9%\n  at 1 false alarm per 100; PR-AUC 0.452 to 0.582.\n"
-       "• Holds for five classifiers, tuned settings\n  and C-MAPSS.\n"
-       "• No clear advantage over LOCF with indicators:\n  the value lies in the history, not in AMA's form.\n"
-       "• Real data: alarms later on MetroPT-3; no\n  significant gain on the truck fleet.")
-rq2 = ("• When it is the machine's own: other machines'\n  history did not help in any test.\n"
-       "• When it is recent and the quantity changes\n  slowly (temperatures, wear; not speed or torque).\n"
-       "• When readings are compared within the same\n  operating condition.\n"
-       "• Judge an old reading by the fault evidence it\n  keeps, not by R² (FD002: R² about 0.18,\n  95–99% of evidence kept).\n"
-       "• This check is offline, one sensor at a time.")
-box(ax, 0.15, 1.75, 4.25, 2.6, "RQ1   Can a machine's own earlier readings identify hidden faults?".replace("   ", "  ").replace(
-    "Can a machine's own earlier readings identify hidden faults?", "Can earlier readings identify hidden faults?"), rq1,
-    fs=9.2, hh=0.42, align="left")
-box(ax, 4.6, 1.75, 4.25, 2.6, "RQ2  When can that history be trusted?", rq2, fs=9.2, hh=0.42, align="left")
-practice = ("• Keep the last reading of every sensor for every machine and give it to the model next to the current readings.\n"
-            "• Do not fill gaps silently: the model must know which values are fresh.\n"
-            "• Normalize within operating mode, and use history mainly for slowly changing quantities.\n"
-            "• Check reliability offline on a short period of complete measurements before relying on history.")
-box(ax, 0.15, 0.1, 8.7, 1.35, "In practice", practice, fs=9.2, hh=0.36, align="left", fill=SOFT)
-arrow(ax, (2.275, 1.75), (2.275, 1.45)); arrow(ax, (6.725, 1.75), (6.725, 1.45))
+fig, ax = canvas(9.0, 4.6)
+rq1 = ("• Not for AI4I-PMDI: every rule-\n  based failure is recorded under\n  the group that measures it.\n"
+       "• Same records, new schedule:\n  PR-AUC 0.878 to 0.452.\n"
+       "• Imputation and indicators\n  stay at 0.42 to 0.45.\n"
+       "• Specific to this benchmark\n  and the settings studied.")
+rq2 = ("• Hidden faults caught 19.9% to\n  44.9% (fully hidden 4.3% to\n  24.8%) at 1 false alarm per 100.\n"
+       "• From the history itself: AMA ≈\n  LOCF with indicators.\n"
+       "• Costs: visible faults 81% to\n  68%; later alarms on MetroPT-3.\n"
+       "• Own, recent history only.")
+rq3 = ("• By evidence kept, not by R²\n  (FD002: R² about 0.18, yet\n  95–99% of evidence kept).\n"
+       "• Depends on sensor, age and\n  operating condition.\n"
+       "• Further contribution: static\n  evidence gate (0.915 vs 0.831\n  on raw FD002; +0.011 on AI4I;\n  no gain on real data).")
+W3 = 2.83
+for i, (t, b) in enumerate([("RQ1  Evaluation", rq1), ("RQ2  Value of history", rq2), ("RQ3  Which history", rq3)]):
+    box(ax, 0.15 + i * (W3 + 0.1), 1.75, W3, 2.75, t, b, fs=8.6, hh=0.42, align="left")
+practice = ("• Test methods under schedules that can leave out a fault's evidence; report hidden and visible faults separately.\n"
+            "• Keep the last reading of every sensor and give it to the model next to the current readings, not in place of them.\n"
+            "• Normalize within operating mode; keep history only where it keeps its fault evidence (checked offline first).")
+box(ax, 0.15, 0.1, 8.7, 1.35, "In practice", practice, fs=8.8, hh=0.36, align="left", fill=SOFT)
+for i in range(3):
+    cx = 0.15 + i * (W3 + 0.1) + W3 / 2
+    arrow(ax, (cx, 1.75), (cx, 1.45))
 save(fig, "f63_answers")
 
 # ---------------------------------------------------------------- f64: directions for future work
 fig, ax = canvas(9.0, 4.6)
 cx, cy, cw, chh = 3.35, 1.95, 2.3, 0.8
-box(ax, cx, cy, cw, chh, "This thesis:\nAMA + reliability assessment", None, fs=10, fill=HEAD, lw=2.0)
+box(ax, cx, cy, cw, chh, "This thesis:\nvalue and limits of history", None, fs=10, fill=HEAD, lw=2.0)
 W, H = 2.75, 1.25
 dirs = [("Real inspection rounds", "does the gain hold when the\nschedule depends on the\nmachine's state?", (0.15, 3.2)),
         ("High-rate signals", "vibration features from portable\ninstruments treated as\ninspection readings", (3.125, 3.2)),

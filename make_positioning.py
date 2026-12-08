@@ -37,7 +37,7 @@ for name, x, y, (dx, dy), ha in works:
     va = "bottom" if dy > 0 else ("top" if dy < 0 else "center")
     ax.annotate(name, (x, y), xytext=(dx, dy), textcoords="offset points", ha=ha, va=va, fontsize=10)
 ax.scatter([0.745], [0.860], s=110, color=ORANGE, zorder=3)
-ax.annotate("This thesis (AMA)", (0.745, 0.860), xytext=(9, 6), textcoords="offset points", ha="left", va="bottom",
+ax.annotate("This thesis", (0.745, 0.860), xytext=(9, 6), textcoords="offset points", ha="left", va="bottom",
             fontsize=10.5, color=ORANGE, weight="bold")
 ax.set_xlim(0, 1); ax.set_ylim(0, 1)
 ax.set_xticks([]); ax.set_yticks([])
