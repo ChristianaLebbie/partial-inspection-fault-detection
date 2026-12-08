@@ -87,8 +87,10 @@ def build_features(method, Xobs, H, static, tr=None, tau=0.5, hz=None):
     elif method == "cur_last":
         F = [Xobs, _cols(H, "last", s)]
     elif method in ("cur_last_age", "ama"):
-        # AMA (Age- and Missingness-Aware history): current readings (missing left missing, so the model
-        # knows what was not measured) + last earlier reading of every sensor + its age in inspections.
+        # "AMA + age" in the thesis: current readings (missing left missing, so the model knows what was not
+        # measured) + last earlier reading of every sensor + its age in inspections. The key "ama" is kept for
+        # older scripts (exp13, exp19, exp21). AMA as defined in the thesis (Absent-Measurement-Aware history)
+        # has no age: use "cur_last".
         # With several operating conditions, Xobs/H are passed already normalised within condition.
         F = [Xobs, _cols(H, "last", s), _cols(H, "stale", s)]
     elif method == "cur_lags":

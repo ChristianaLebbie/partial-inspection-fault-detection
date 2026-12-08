@@ -35,7 +35,7 @@ from pfi.runner import append, log
 ds = load_metropt(); start = ds.meta["start"]; F = [(pd.Timestamp(a), pd.Timestamp(b)) for a, b in ds.meta["failures"]]
 mids = [F[k][1] + (F[k + 1][0] - F[k][1]) / 2 for k in range(3)]
 blocks = {"F2": (mids[0], mids[1], F[1]), "F3": (mids[1], mids[2], F[2]), "F4": (mids[2], start.max() + pd.Timedelta("1h"), F[3])}
-METHODS = {"current": "Current readings only", "cur_last": "AMA without age", "cur_last_age": "AMA"}
+METHODS = {"current": "Current readings only", "cur_last": "AMA without age", "cur_last_age": "AMA"}  # thesis AMA = "AMA without age" (cur_last); "AMA" here = thesis "AMA + age"
 TARGETS = [1.0, 5.0]   # false alarms per day on the calibration normals
 WIN = pd.Timedelta("10min")
 SEEDS = [0, 1, 2, 3, 4]

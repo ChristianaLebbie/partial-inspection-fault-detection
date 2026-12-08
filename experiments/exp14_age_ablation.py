@@ -5,6 +5,11 @@ no age), with the same five classifiers, datasets, seeds, schedules and folds as
 The summary script (session7_summary.py) compares it with "current" and "AMA" from exp13_model_comparison.csv,
 so exp13 does not need to be run again.
 
+NOTE (naming): in this script "AMA" means the thesis's "AMA + age". The thesis reports AMA without age
+(current readings + last reading), whose values come from exp14 ("AMA_no_age"); the thesis's AMA is the
+method key "cur_last". Age changed PR-AUC by at most a few thousandths (thesis Chapter 4, section "Does the age of the
+reading help?").
+
 Original exp13 description follows.
 Chapter 1: does history help whatever the classifier? Five models, with and without AMA history.
 

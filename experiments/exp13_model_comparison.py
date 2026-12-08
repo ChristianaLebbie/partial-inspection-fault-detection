@@ -1,5 +1,10 @@
 """Chapter 1: does history help whatever the classifier? Five models, with and without AMA history.
 
+NOTE (naming): in this script "AMA" means the thesis's "AMA + age". The thesis reports AMA without age
+(current readings + last reading), whose values come from exp14 ("AMA_no_age"); the thesis's AMA is the
+method key "cur_last". Age changed PR-AUC by at most a few thousandths (thesis Chapter 4, section "Does the age of the
+reading help?").
+
 AMA (Age- and Missingness-Aware history framework) gives the classifier:
   * the current readings, with unmeasured sensors left missing (the model knows what was not measured),
   * the last earlier reading of every sensor and how many inspections old it is (strictly past only),

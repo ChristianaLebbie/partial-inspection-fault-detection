@@ -32,7 +32,7 @@ from pfi.runner import run, append, log, PRED, RES
 
 SEEDS = [0, 1, 2, 3, 4]
 METHODS = {"current": "Current readings only", "locf_ind_age": "LOCF + flags + age",
-           "cur_last": "AMA without age", "cur_last_age": "AMA"}
+           "cur_last": "AMA without age", "cur_last_age": "AMA"}  # thesis AMA = "AMA without age" (cur_last); "AMA" here = thesis "AMA + age"
 TARGETS = [0.5, 1.0, 2.0]   # false alarms per 100 normal records
 
 ds = load_ai4i(); rows = []; counts = []
