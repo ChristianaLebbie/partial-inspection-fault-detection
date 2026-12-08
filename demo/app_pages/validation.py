@@ -3,7 +3,7 @@ import pandas as pd
 import streamlit as st
 
 
-st.subheader("Does the benchmark capture the problem? (RQ1)", anchor=False)
+st.subheader("RQ1: Does the existing evaluation adequately capture the diagnostic difficulties caused by incomplete inspections?", anchor=False)
 st.dataframe(pd.DataFrame([
     {"Schedule (same records)": "Published AI4I-PMDI schedule", "PR-AUC, current readings": 0.878, "Hidden faults": "none"},
     {"Schedule (same records)": "Complete data", "PR-AUC, current readings": 0.778, "Hidden faults": "none"},
@@ -13,7 +13,8 @@ st.dataframe(pd.DataFrame([
 st.caption("In the published file every rule-based failure sits under the inspection group that measures its causal "
            "sensors. Changing only the schedule makes the difficulty measurable; imputation and indicators stay at 0.42 to 0.45.")
 
-st.subheader("How much does history recover? (RQ2) · AI4I-PMDI, 10 inspection schedules", anchor=False)
+st.subheader("RQ2: How much can machine history compensate for missing observations, and where do the gains come from?", anchor=False)
+st.caption("AI4I-PMDI, 10 inspection schedules")
 ai = pd.DataFrame({
     "Input": ["Current readings only", "LOCF with indicators", "AMA (current + last readings)", "Evidence-gated history"],
     "All faults": [0.454, 0.568, 0.577, 0.588],
@@ -27,7 +28,7 @@ st.altair_chart(alt.Chart(long).mark_bar().encode(
     yOffset="Faults:N", tooltip=["Input", "Faults", alt.Tooltip("PR-AUC:Q", format=".3f")]).properties(height=260),
     alt="PR-AUC of four inputs on AI4I-PMDI, for all faults and for faults visible only in unmeasured sensors")
 st.caption("The gain comes from the history itself: AMA and LOCF with indicators are close (AMA − LOCF +0.008 in the "
-           "main 5-schedule study, interval includes zero). The evidence gate (RQ3, a further refinement) adds a little: "
+           "main 5-schedule study, interval includes zero). The evidence gate (a further refinement under RQ3) adds a little: "
            "+0.011 over AMA (p = 0.045), +0.021 over LOCF (p = 0.002) · paired bootstrap over machines")
 
 st.dataframe(pd.DataFrame([
