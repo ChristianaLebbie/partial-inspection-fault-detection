@@ -52,26 +52,35 @@ Results are written to `results/` (CSV).
   `exp29`/`exp32` (MetroPT-3) train only on data recorded before the test period.
 * Labels are never an input to any feature.
 
-## Map from questions to scripts
+## Map from research questions to scripts
 
-| Question | Script |
+**RQ1: Does the existing evaluation adequately capture the diagnostic difficulties caused by incomplete inspections?** (thesis Chapter 4)
+
+| Sub-question | Script |
 |---|---|
-| Compare with LOCF and simple trend/window methods | `exp1_history_methods.py` |
-| Which historical information remains reliable? | `exp8_reliability.py`, `exp1` (gate), `analysis/study1_stats.py` |
-| Shuffled historical associations | `exp2_shuffled_history.py`, `exp12_metropt_stress.py` |
-| Consecutive missing observations | `exp3_consecutive_missing.py` |
-| Changes in acquisition schedule | `exp4_schedule_change.py`, `exp1` (scenario S2) |
-| Different operating conditions | `exp5_operating_conditions.py` (C-MAPSS FD001-FD004) |
-| Strictly no future observations | `tests/`, `exp9_forward_in_time.py`, `exp1` (audit row) |
-| Real (non-synthetic) data | `exp10_metropt.py`, `exp12_metropt_stress.py`, `exp16_metropt_events.py` |
-| History when nothing is missing (why it helps) | `exp11_complete_with_history.py` |
-| Probability calibration | `exp6_calibration.py` |
-| Referral strategies under the same review budget | `exp7_referral.py` |
-| Full SCANIA fleet (23,550 trucks) | `exp22_scania_full.py` |
-| Evidence-gated history (10 schedules) | `exp23`, `exp25`, `exp31`; finer gate by sensor and age: `exp35` |
-| Tuned GRU-D and causal Transformer | `exp26`, `exp34`; hybrid with the evidence gate: `exp36` |
-| Earlier alarms on the real compressor | `exp24`, `exp27`, `exp28`, `exp29`, `exp32` |
-| Second real dataset (CARE wind farm A) | `exp30`, `exp33` |
+| Does the published AI4I-PMDI schedule ever leave a fault's own sensors unmeasured? | `exp1_history_methods.py` (audit row) |
+| How much does performance change when only the inspection schedule changes and the records stay fixed? | `exp1` (scenarios S0, S1, S2, REF) |
+| Do standard methods for missing values recover the loss? | `exp1` (imputation, indicators, per-group models, augmentation) |
+
+**RQ2: How much can machine history compensate for missing observations, and where do the gains come from?** (thesis Chapters 4 and 5)
+
+| Sub-question | Script |
+|---|---|
+| How much of the loss does the machine's history recover, for partly and fully hidden faults? | `exp1_history_methods.py`, `exp11_complete_with_history.py` |
+| Does the gain come from the history itself or from a particular representation or model? | `exp1` (LOCF with indicators), `exp26`, `exp34` (tuned GRU-D, causal Transformer), `exp2_shuffled_history.py` (another machine's history) |
+| What does history cost: recall on visible faults and alarm timing on real equipment? | `exp1`, `exp6_calibration.py`, `exp7_referral.py`, `exp24`, `exp27`, `exp28`, `exp29`, `exp32` |
+| Does the gain hold on simulated engines and on real equipment? | `exp5_operating_conditions.py` (C-MAPSS), `exp10_metropt.py`, `exp12_metropt_stress.py`, `exp16_metropt_events.py`, `exp22_scania_full.py`, `exp30`, `exp33` (CARE) |
+
+**RQ3: Which historical readings should be retained, and on what basis?** (thesis Chapter 5)
+
+| Sub-question | Script |
+|---|---|
+| Is closeness of an old reading to the current value (R2) a sound criterion for keeping it? | `exp8_reliability.py`, `exp1` (R2 gate), `analysis/study1_stats.py` |
+| How much fault evidence does an old reading keep, by sensor, age and operating condition, and is it the machine's own recent history that carries it? | `exp8_reliability.py`, `exp2_shuffled_history.py`, `exp12_metropt_stress.py` |
+| Does history stay useful under outages, schedule changes and different operating conditions? | `exp3_consecutive_missing.py`, `exp4_schedule_change.py`, `exp5_operating_conditions.py` |
+| Can a selection rule fixed from training data be derived from the evidence, and what are its benefits and limits? | `exp23`, `exp25`, `exp31` (evidence gate, 10 schedules), `exp35` (finer gate by sensor and age), `exp36` (gate with a sequence model), `exp40_online_gate.py` (fixed against re-estimated gate) |
+
+Checks that no future information is used: `tests/`, `exp9_forward_in_time.py`, `exp1` (audit row).
 
 ## Data
 
