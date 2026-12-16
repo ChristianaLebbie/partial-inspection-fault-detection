@@ -2,8 +2,9 @@
 \centering
 \caption{Systematic grid of consecutive missing observations: outages cover 30\% of inspections, with the given mean length (3 seeds). Age: mean age, in inspections, of the last readings; $E$: evidence retention of the slow sensors (AI4I-PMDI: temperatures and tool wear) or median over sensors (C-MAPSS); gains with 95\% paired bootstrap intervals over machines}\label{tab:grid}
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}
-\begin{tabular}{>{\revc\centering\arraybackslash}p{0.09\linewidth-10pt}>{\revc\centering\arraybackslash}p{0.1\linewidth-10pt}>{\revc\centering\arraybackslash}p{0.1\linewidth-10pt}>{\revc\centering\arraybackslash}p{0.09\linewidth-10pt}>{\revc\centering\arraybackslash}p{0.09\linewidth-10pt}>{\revc\centering\arraybackslash}p{0.27\linewidth-10pt}>{\revc\centering\arraybackslash}p{0.26\linewidth-10pt}}
+\begin{tabular}{>{\revc\centering\arraybackslash}p{0.09\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.1\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.1\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.09\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.09\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.27\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.26\linewidth-6pt}}
 \toprule
 \textbf{Mean outage length} & \textbf{Age} & \textbf{$E$} & \textbf{PR-AUC current} & \textbf{PR-AUC AMA} & \textbf{Gain of AMA over current} & \textbf{Gain of gate over AMA} \\
 \midrule
@@ -43,8 +44,9 @@ none & 3.0 & 0.97 & 0.844 & 0.926 & +0.082 (+0.075 to +0.088) & +0.000 (+0.000 t
 \centering
 \caption{PR-AUC gain of AMA over current readings by the mean age (inspections) of the readings that stand in for the missing ones, all grid cells pooled (3 seeds). $^\dagger$: the 95\% bootstrap interval includes zero; --: fewer than 20 faults in the band}\label{tab:gainage}
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}
-\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.16\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}}
+\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.16\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-6pt}}
 \toprule
 \textbf{Dataset} & \textbf{1-1} & \textbf{2-3} & \textbf{4-6} & \textbf{7-10} & \textbf{11-20} & \textbf{21-40} & \textbf{41-80} & \textbf{81-160} & \textbf{>160} \\
 \midrule
@@ -60,8 +62,9 @@ FD002 (normalized) & -- & +0.167 & +0.130 & +0.123 & +0.104 & +0.075 & +0.053 & 
 \centering
 \caption{Change of inspection schedule between training and test machines (every ordered pair of schedules, 3 seeds). PR-AUC as current / AMA}\label{tab:schedgrid}
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}
-\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.15\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.09\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.15\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.15\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.16\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.12\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-8pt}}
+\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.15\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.09\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.15\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.15\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.16\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.12\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-6pt}}
 \toprule
 \textbf{Dataset} & \textbf{Changed pairs} & \textbf{Same schedule} & \textbf{Changed schedule} & \textbf{Gain of AMA, range} & \textbf{Pairs with a gain} & \textbf{Gain of gate over AMA, range} \\
 \midrule

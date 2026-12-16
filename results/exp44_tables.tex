@@ -2,10 +2,11 @@
 \centering
 \caption{Strong baselines on AI4I-PMDI: for every input, six classifier families (XGBoost, LightGBM, random forest, histogram gradient boosting, logistic regression, MLP) are tuned inside each training fold and the family with the best inner cross-validated PR-AUC is used; the sequence models are tuned on validation machines (realistic schedule, 10 seeds; 95\% bootstrap intervals over machines in brackets; recall at the threshold set for one false alarm per 100 normal records)}\label{tab:strongai4i}
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}
-\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.28\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.16\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.09\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.16\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.09\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.16\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.08\linewidth-12pt}}
+\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.25\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.16\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.1\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.15\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.1\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.15\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.09\linewidth-6pt}}
 \toprule
-\textbf{Input} & \textbf{PR-AUC} & \textbf{PR-AUC, hidden} & \textbf{Recall, hidden (\%)} & \textbf{Recall, fully hidden (\%)} & \textbf{Recall, visible (\%)} & \textbf{False alarms per 100} \\
+\textbf{Input} & \textbf{PR-AUC} & \textbf{PR-AUC (hidden faults)} & \textbf{Recall, hidden (\%)} & \textbf{Recall, fully hidden (\%)} & \textbf{Recall, visible (\%)} & \textbf{False alarms per 100} \\
 \midrule
 \multicolumn{7}{l}{\textit{Current readings only}} \\
 Current readings, native missing-value handling & 0.447 (0.397--0.493) & 0.207 & 20.7 (17.3--24.8) & 5.0 & 79.8 (75.3--83.6) & 0.98 \\
@@ -35,8 +36,9 @@ Complete data (not available in practice) & 0.773 (0.710--0.826) & 0.760 & 77.1 
 \centering
 \caption{PR-AUC on AI4I-PMDI of every input with every tuned classifier family (mean over 10 seeds)}\label{tab:strongfam}
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}
-\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.32\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-12pt}}
+\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.32\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-6pt}}
 \toprule
 \textbf{Input} & \textbf{XGB} & \textbf{LGBM} & \textbf{RF} & \textbf{HGB} & \textbf{LR} & \textbf{MLP} \\
 \midrule
@@ -60,8 +62,9 @@ Complete data (not available in practice) & 0.773 & 0.775 & 0.761 & 0.773 & 0.44
 \centering
 \caption{Each strong baseline minus AMA on AI4I-PMDI, both with the tuned best classifier family: difference (95\% paired bootstrap interval over machines), Holm-adjusted $p$-value $p_H$. Recall in percentage points}\label{tab:strongdiff}
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}
-\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.26\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-12pt}}
+\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.26\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-6pt}}
 \toprule
 \textbf{Input} & \textbf{PR-AUC} & \textbf{PR-AUC, hidden faults} & \textbf{Recall, hidden faults} & \textbf{Recall, visible faults} \\
 \midrule
@@ -86,8 +89,9 @@ Complete data (not available in practice) & +0.200 (+0.170 to +0.230), $p_H$ = 0
 \centering
 \caption{Strong baselines on C-MAPSS (uniform schedule, 3 seeds; FD002 normalized within operating condition with training statistics; tuned best classifier family per fold; recall of faulty records at one false alarm per 100)}\label{tab:strongcmapss}
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}
-\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.3\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.17\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.1\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.17\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.1\linewidth-12pt}}
+\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.3\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.17\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.1\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.17\linewidth-6pt}>{\revc\centering\arraybackslash}p{0.1\linewidth-6pt}}
 \toprule
 \textbf{Input} & \textbf{FD001 PR-AUC} & \textbf{FD001 recall (\%)} & \textbf{FD002 PR-AUC} & \textbf{FD002 recall (\%)} \\
 \midrule
@@ -104,7 +108,7 @@ LOCF + indicators + temporal features & 0.938 (0.927--0.949) & 75.6 & 0.920 (0.9
 History window (last three readings + ages) & 0.933 (0.921--0.946) & 75.5 & 0.916 (0.905--0.927) & 71.2 \\
 \multicolumn{5}{l}{\textit{Sequence models (tuned)}} \\
 GRU (carried values, mask, time gaps) & 0.965 (0.958--0.971) & 80.7 & 0.967 (0.963--0.971) & 83.1 \\
-GRU-D & 0.952 (0.944--0.961) & 75.0 & -- & -- \\
+GRU-D & 0.952 (0.944--0.961) & 75.0 & 0.958 (0.953--0.963) & 79.4 \\
 \multicolumn{5}{l}{\textit{AMA and gate}} \\
 AMA & 0.940 (0.928--0.951) & 74.9 & 0.922 (0.913--0.931) & 71.7 \\
 Static evidence gate & 0.940 (0.928--0.951) & 74.9 & 0.922 (0.913--0.931) & 71.7 \\

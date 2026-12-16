@@ -55,12 +55,12 @@ def pfmt(p):
 
 
 def colspec(widths, first=0.30):
-    c = f">{{\\revc\\raggedright\\arraybackslash}}p{{{first}\\linewidth-12pt}}"
-    return c + "".join(f">{{\\revc\\centering\\arraybackslash}}p{{{w}\\linewidth-12pt}}" for w in widths)
+    c = f">{{\\revc\\raggedright\\arraybackslash}}p{{{first}\\linewidth-6pt}}"
+    return c + "".join(f">{{\\revc\\centering\\arraybackslash}}p{{{w}\\linewidth-6pt}}" for w in widths)
 
 
 def table(label, caption, spec, head, body):
-    return "\n".join([r"\begin{table}[tbp]", r"\centering", rf"\caption{{{caption}}}\label{{{label}}}", r"\footnotesize",
+    return "\n".join([r"\begin{table}[tbp]", r"\centering", rf"\caption{{{caption}}}\label{{{label}}}", r"\footnotesize", r"\setlength{\tabcolsep}{3pt}",
                       r"\begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}",
                       rf"\begin{{tabular}}{{{spec}}}", r"\toprule", head + r" \\", r"\midrule"] + body +
                      [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}", ""])
@@ -88,8 +88,8 @@ if "ai4i" in S:
                      "histogram gradient boosting, logistic regression, MLP) are tuned inside each training fold and the family with "
                      "the best inner cross-validated PR-AUC is used; the sequence models are tuned on validation machines (realistic schedule, 10 seeds; 95\\% bootstrap intervals over "
                      "machines in brackets; recall at the threshold set for one false alarm per 100 normal records)",
-                     colspec([0.16, 0.09, 0.16, 0.09, 0.16, 0.08], 0.28),
-                     r"\textbf{Input} & \textbf{PR-AUC} & \textbf{PR-AUC, hidden} & \textbf{Recall, hidden (\%)} & "
+                     colspec([0.16, 0.10, 0.15, 0.10, 0.15, 0.09], 0.25),
+                     r"\textbf{Input} & \textbf{PR-AUC} & \textbf{PR-AUC (hidden faults)} & \textbf{Recall, hidden (\%)} & "
                      r"\textbf{Recall, fully hidden (\%)} & \textbf{Recall, visible (\%)} & \textbf{False alarms per 100}", body))
 
     # per-family PR-AUC (all tuned)
