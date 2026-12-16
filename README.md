@@ -67,7 +67,7 @@ Results are written to `results/` (CSV).
 | Sub-question | Script |
 |---|---|
 | How much of the loss does the machine's history recover, for partly and fully hidden faults? | `exp1_history_methods.py`, `exp11_complete_with_history.py` |
-| Does the gain come from the history itself or from a particular representation or model? | `exp1` (LOCF with indicators), `exp26`, `exp34` (tuned GRU-D, causal Transformer), `exp2_shuffled_history.py` (another machine's history) |
+| Does the gain come from the history itself or from a particular representation or model? | `exp41_unified_baselines.py` + `exp41_summary.py` (all baselines under one protocol: XGBoost/LightGBM native missing handling, mean/median/k-NN imputation + indicators, LOCF + indicators + temporal features, simple GRU, GRU-D; recall of hidden/fully hidden/visible faults at 1 false alarm per 100 with bootstrap intervals), `exp1` (LOCF with indicators), `exp26`, `exp34` (tuned GRU-D, causal Transformer), `exp2_shuffled_history.py` (another machine's history) |
 | What does history cost: recall on visible faults and alarm timing on real equipment? | `exp1`, `exp6_calibration.py`, `exp7_referral.py`, `exp24`, `exp27`, `exp28`, `exp29`, `exp32` |
 | Does the gain hold on simulated engines and on real equipment? | `exp5_operating_conditions.py` (C-MAPSS), `exp10_metropt.py`, `exp12_metropt_stress.py`, `exp16_metropt_events.py`, `exp22_scania_full.py`, `exp30`, `exp33` (CARE) |
 
@@ -76,9 +76,11 @@ Results are written to `results/` (CSV).
 | Sub-question | Script |
 |---|---|
 | Is closeness of an old reading to the current value (R2) a sound criterion for keeping it? | `exp8_reliability.py`, `exp1` (R2 gate), `analysis/study1_stats.py` |
-| How much fault evidence does an old reading keep, by sensor, age and operating condition, and is it the machine's own recent history that carries it? | `exp8_reliability.py`, `exp2_shuffled_history.py`, `exp12_metropt_stress.py` |
+| How much fault evidence does an old reading keep, by sensor, age and operating condition, and is it the machine's own recent history that carries it? | `exp42_evidence_mechanism.py` (evidence retention by sensor/group, fault type x inspection group, hidden/partly/fully hidden/visible, outage length, age and elapsed days, condition change; relation to R2 and MAE; failure thresholds; figures via `fig_exp42.py`), `exp8_reliability.py`, `exp2_shuffled_history.py`, `exp12_metropt_stress.py` |
 | Does history stay useful under outages, schedule changes and different operating conditions? | `exp3_consecutive_missing.py`, `exp4_schedule_change.py`, `exp5_operating_conditions.py` |
-| Can a selection rule fixed from training data be derived from the evidence, and what are its benefits and limits? | `exp23`, `exp25`, `exp31` (evidence gate, 10 schedules), `exp35` (finer gate by sensor and age), `exp36` (gate with a sequence model), `exp40_online_gate.py` (fixed against re-estimated gate) |
+| Can a selection rule fixed from training data be derived from the evidence, and what are its benefits and limits? | `exp23`, `exp25`, `exp31` (evidence gate, 10 schedules), `exp35` (finer gate by sensor and age), `exp36` (gate with a sequence model), `exp40_online_gate.py` (fixed against re-estimated gate), `exp43_gate_ablation.py` (no gate / R2 gate / static evidence gate / Oracle gate on AI4I-PMDI and FD002 raw and normalized, with bootstrap intervals; estimated evidence on MetroPT-3 and CARE) |
+
+Tables for the revision of 16 Dec 2026 are generated from the result files by `experiments/tables_rev16dec.py`. Note: the number of processor threads given to XGBoost (`NJOBS`) changes the order of floating-point sums and can move a PR-AUC by up to about 0.003; `exp31` and `exp41` used 10 threads.
 
 Checks that no future information is used: `tests/`, `exp9_forward_in_time.py`, `exp1` (audit row).
 
