@@ -1,0 +1,44 @@
+dataset,kind,threshold
+ai4i,gain of history (PR-AUC) by age of the replaced reading,41-80
+fd001,gain of history (PR-AUC) by age of the replaced reading,none up to 81-160
+fd002,gain of history (PR-AUC) by age of the replaced reading,none up to 81-160
+ai4i,"schedule A-heavy, outage rate 0.3: E of slow sensors < 0.5",none up to L=160
+ai4i,"schedule A-heavy, outage rate 0.3: gain interval includes 0",none up to L=160
+ai4i,"schedule C-heavy, outage rate 0.3: E of slow sensors < 0.5",none up to L=160
+ai4i,"schedule C-heavy, outage rate 0.3: gain interval includes 0",none up to L=160
+ai4i,"schedule rare-C, outage rate 0.3: E of slow sensors < 0.5",none up to L=160
+ai4i,"schedule rare-C, outage rate 0.3: gain interval includes 0",none up to L=160
+ai4i,"schedule realistic, outage rate 0.1: E of slow sensors < 0.5",none up to L=160
+ai4i,"schedule realistic, outage rate 0.1: gain interval includes 0",none up to L=160
+ai4i,"schedule realistic, outage rate 0.3: E of slow sensors < 0.5",none up to L=160
+ai4i,"schedule realistic, outage rate 0.3: gain interval includes 0",none up to L=160
+ai4i,"schedule realistic, outage rate 0.5: E of slow sensors < 0.5",none up to L=160
+ai4i,"schedule realistic, outage rate 0.5: gain interval includes 0",none up to L=160
+ai4i,"schedule round-robin, outage rate 0.3: E of slow sensors < 0.5",none up to L=160
+ai4i,"schedule round-robin, outage rate 0.3: gain interval includes 0",none up to L=160
+ai4i,"schedule uniform, outage rate 0.3: E of slow sensors < 0.5",none up to L=160
+ai4i,"schedule uniform, outage rate 0.3: gain interval includes 0",none up to L=160
+fd001,"schedule A-heavy, outage rate 0.3: E of slow sensors < 0.5",none up to L=160
+fd001,"schedule A-heavy, outage rate 0.3: gain interval includes 0",none up to L=160
+fd001,"schedule C-heavy, outage rate 0.3: E of slow sensors < 0.5",none up to L=160
+fd001,"schedule C-heavy, outage rate 0.3: gain interval includes 0",none up to L=160
+fd001,"schedule round-robin, outage rate 0.3: E of slow sensors < 0.5",none up to L=160
+fd001,"schedule round-robin, outage rate 0.3: gain interval includes 0",none up to L=160
+fd001,"schedule uniform, outage rate 0.1: E of slow sensors < 0.5",none up to L=160
+fd001,"schedule uniform, outage rate 0.1: gain interval includes 0",none up to L=160
+fd001,"schedule uniform, outage rate 0.3: E of slow sensors < 0.5",none up to L=160
+fd001,"schedule uniform, outage rate 0.3: gain interval includes 0",none up to L=160
+fd001,"schedule uniform, outage rate 0.5: E of slow sensors < 0.5",none up to L=160
+fd001,"schedule uniform, outage rate 0.5: gain interval includes 0",none up to L=160
+fd002,"schedule A-heavy, outage rate 0.3: E of slow sensors < 0.5",none up to L=160
+fd002,"schedule A-heavy, outage rate 0.3: gain interval includes 0",none up to L=160
+fd002,"schedule C-heavy, outage rate 0.3: E of slow sensors < 0.5",none up to L=160
+fd002,"schedule C-heavy, outage rate 0.3: gain interval includes 0",none up to L=160
+fd002,"schedule round-robin, outage rate 0.3: E of slow sensors < 0.5",none up to L=160
+fd002,"schedule round-robin, outage rate 0.3: gain interval includes 0",none up to L=160
+fd002,"schedule uniform, outage rate 0.1: E of slow sensors < 0.5",none up to L=160
+fd002,"schedule uniform, outage rate 0.1: gain interval includes 0",none up to L=160
+fd002,"schedule uniform, outage rate 0.3: E of slow sensors < 0.5",none up to L=160
+fd002,"schedule uniform, outage rate 0.3: gain interval includes 0",none up to L=160
+fd002,"schedule uniform, outage rate 0.5: E of slow sensors < 0.5",none up to L=160
+fd002,"schedule uniform, outage rate 0.5: gain interval includes 0",none up to L=160

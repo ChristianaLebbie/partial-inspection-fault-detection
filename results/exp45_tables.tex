@@ -1,0 +1,74 @@
+\begin{table}[tbp]
+\centering
+\caption{Systematic grid of consecutive missing observations: outages cover 30\% of inspections, with the given mean length (3 seeds). Age: mean age, in inspections, of the last readings; $E$: evidence retention of the slow sensors (AI4I-PMDI: temperatures and tool wear) or median over sensors (C-MAPSS); gains with 95\% paired bootstrap intervals over machines}\label{tab:grid}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}
+\begin{tabular}{>{\revc\centering\arraybackslash}p{0.09\linewidth-10pt}>{\revc\centering\arraybackslash}p{0.1\linewidth-10pt}>{\revc\centering\arraybackslash}p{0.1\linewidth-10pt}>{\revc\centering\arraybackslash}p{0.09\linewidth-10pt}>{\revc\centering\arraybackslash}p{0.09\linewidth-10pt}>{\revc\centering\arraybackslash}p{0.27\linewidth-10pt}>{\revc\centering\arraybackslash}p{0.26\linewidth-10pt}}
+\toprule
+\textbf{Mean outage length} & \textbf{Age} & \textbf{$E$} & \textbf{PR-AUC current} & \textbf{PR-AUC AMA} & \textbf{Gain of AMA over current} & \textbf{Gain of gate over AMA} \\
+\midrule
+\multicolumn{7}{l}{\textit{AI4I-PMDI, realistic schedule}} \\
+none & 2.3 & 1.00 & 0.461 & 0.582 & +0.121 (+0.075 to +0.161) & +0.011 ($-$0.001 to +0.024) \\
+2 & 3.7 & 0.99 & 0.309 & 0.436 & +0.127 (+0.084 to +0.171) & +0.020 (+0.010 to +0.031) \\
+5 & 4.9 & 1.00 & 0.318 & 0.461 & +0.143 (+0.102 to +0.184) & +0.004 ($-$0.007 to +0.013) \\
+10 & 6.5 & 1.00 & 0.326 & 0.450 & +0.124 (+0.084 to +0.159) & +0.009 ($-$0.000 to +0.020) \\
+20 & 8.5 & 1.00 & 0.345 & 0.447 & +0.102 (+0.063 to +0.140) & +0.002 ($-$0.009 to +0.014) \\
+40 & 9.2 & 1.00 & 0.361 & 0.468 & +0.107 (+0.072 to +0.138) & +0.015 (+0.002 to +0.025) \\
+80 & 8.6 & 0.97 & 0.373 & 0.475 & +0.102 (+0.061 to +0.133) & +0.015 (+0.004 to +0.026) \\
+160 & 6.1 & 1.01 & 0.406 & 0.515 & +0.108 (+0.065 to +0.154) & +0.017 (+0.004 to +0.030) \\
+\multicolumn{7}{l}{\textit{FD001, uniform schedule}} \\
+none & 3.0 & 0.97 & 0.910 & 0.937 & +0.027 (+0.020 to +0.035) & +0.000 (+0.000 to +0.000) \\
+2 & 4.6 & 0.97 & 0.871 & 0.930 & +0.059 (+0.048 to +0.070) & +0.000 (+0.000 to +0.000) \\
+5 & 5.7 & 0.95 & 0.870 & 0.922 & +0.052 (+0.043 to +0.063) & +0.000 (+0.000 to +0.000) \\
+10 & 7.4 & 0.93 & 0.865 & 0.916 & +0.051 (+0.040 to +0.065) & +0.000 (+0.000 to +0.000) \\
+20 & 10.4 & 0.89 & 0.862 & 0.917 & +0.055 (+0.043 to +0.068) & +0.000 (+0.000 to +0.000) \\
+40 & 14.3 & 0.82 & 0.867 & 0.925 & +0.058 (+0.047 to +0.069) & +0.000 (+0.000 to +0.000) \\
+80 & 17.8 & 0.75 & 0.873 & 0.919 & +0.046 (+0.036 to +0.056) & +0.000 (+0.000 to +0.000) \\
+160 & 17.4 & 0.74 & 0.884 & 0.928 & +0.044 (+0.035 to +0.053) & +0.000 (+0.000 to +0.000) \\
+\multicolumn{7}{l}{\textit{FD002 (normalized), uniform schedule}} \\
+none & 3.0 & 0.97 & 0.844 & 0.926 & +0.082 (+0.075 to +0.088) & +0.000 (+0.000 to +0.000) \\
+2 & 4.6 & 0.96 & 0.788 & 0.918 & +0.130 (+0.122 to +0.137) & +0.000 (+0.000 to +0.000) \\
+5 & 5.7 & 0.96 & 0.786 & 0.915 & +0.129 (+0.120 to +0.137) & +0.000 (+0.000 to +0.000) \\
+10 & 7.4 & 0.93 & 0.788 & 0.911 & +0.123 (+0.114 to +0.131) & +0.000 (+0.000 to +0.000) \\
+20 & 10.4 & 0.89 & 0.786 & 0.904 & +0.118 (+0.109 to +0.128) & +0.000 (+0.000 to +0.000) \\
+40 & 14.4 & 0.83 & 0.788 & 0.905 & +0.117 (+0.109 to +0.125) & +0.000 (+0.000 to +0.000) \\
+80 & 17.2 & 0.75 & 0.796 & 0.906 & +0.110 (+0.102 to +0.117) & +0.000 (+0.000 to +0.000) \\
+160 & 16.6 & 0.75 & 0.807 & 0.906 & +0.099 (+0.092 to +0.106) & +0.000 (+0.000 to +0.000) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{PR-AUC gain of AMA over current readings by the mean age (inspections) of the readings that stand in for the missing ones, all grid cells pooled (3 seeds). $^\dagger$: the 95\% bootstrap interval includes zero; --: fewer than 20 faults in the band}\label{tab:gainage}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}
+\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.16\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.093\linewidth-8pt}}
+\toprule
+\textbf{Dataset} & \textbf{1-1} & \textbf{2-3} & \textbf{4-6} & \textbf{7-10} & \textbf{11-20} & \textbf{21-40} & \textbf{41-80} & \textbf{81-160} & \textbf{>160} \\
+\midrule
+AI4I-PMDI & +0.054$^\dagger$ & +0.124 & +0.131 & +0.117 & +0.098 & +0.048 & $-$0.008$^\dagger$ & -- & -- \\
+FD001 & -- & +0.049 & +0.050 & +0.056 & +0.047 & +0.033 & +0.035 & +0.049 & -- \\
+FD002 (normalized) & -- & +0.167 & +0.130 & +0.123 & +0.104 & +0.075 & +0.053 & +0.044 & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{Change of inspection schedule between training and test machines (every ordered pair of schedules, 3 seeds). PR-AUC as current / AMA}\label{tab:schedgrid}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}
+\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.15\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.09\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.15\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.15\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.16\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.12\linewidth-8pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-8pt}}
+\toprule
+\textbf{Dataset} & \textbf{Changed pairs} & \textbf{Same schedule} & \textbf{Changed schedule} & \textbf{Gain of AMA, range} & \textbf{Pairs with a gain} & \textbf{Gain of gate over AMA, range} \\
+\midrule
+AI4I-PMDI & 30 & 0.458 / 0.577 & 0.451 / 0.568 & +0.054 to +0.156 & 30 of 30 & +0.006 to +0.025 \\
+FD001 & 12 & 0.910 / 0.939 & 0.910 / 0.937 & +0.024 to +0.031 & 12 of 12 & +0.000 to +0.000 \\
+FD002 (normalized) & 12 & 0.853 / 0.929 & 0.851 / 0.928 & +0.060 to +0.091 & 12 of 12 & +0.000 to +0.000 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

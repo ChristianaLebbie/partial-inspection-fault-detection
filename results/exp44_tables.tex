@@ -1,0 +1,116 @@
+\begin{table}[tbp]
+\centering
+\caption{Strong baselines on AI4I-PMDI: for every input, six classifier families (XGBoost, LightGBM, random forest, histogram gradient boosting, logistic regression, MLP) are tuned inside each training fold and the family with the best inner cross-validated PR-AUC is used; the sequence models are tuned on validation machines (realistic schedule, 10 seeds; 95\% bootstrap intervals over machines in brackets; recall at the threshold set for one false alarm per 100 normal records)}\label{tab:strongai4i}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}
+\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.28\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.16\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.09\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.16\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.09\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.16\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.08\linewidth-12pt}}
+\toprule
+\textbf{Input} & \textbf{PR-AUC} & \textbf{PR-AUC, hidden} & \textbf{Recall, hidden (\%)} & \textbf{Recall, fully hidden (\%)} & \textbf{Recall, visible (\%)} & \textbf{False alarms per 100} \\
+\midrule
+\multicolumn{7}{l}{\textit{Current readings only}} \\
+Current readings, native missing-value handling & 0.447 (0.397--0.493) & 0.207 & 20.7 (17.3--24.8) & 5.0 & 79.8 (75.3--83.6) & 0.98 \\
+\multicolumn{7}{l}{\textit{Imputation + indicators (no history)}} \\
+Mean imputation + indicators & 0.440 (0.391--0.487) & 0.205 & 20.7 (17.4--24.7) & 5.2 & 77.5 (72.7--81.4) & 0.98 \\
+Median imputation + indicators & 0.440 (0.391--0.486) & 0.205 & 20.4 (17.0--24.5) & 4.7 & 77.8 (73.0--81.7) & 1.01 \\
+$k$-NN imputation + indicators & 0.435 (0.385--0.482) & 0.218 & 21.4 (17.7--25.8) & 4.3 & 76.8 (72.4--80.5) & 0.99 \\
+\multicolumn{7}{l}{\textit{Carry-forward and richer history}} \\
+LOCF & 0.436 (0.386--0.485) & 0.301 & 31.2 (26.9--35.5) & 12.3 & 51.1 (45.1--57.1) & 1.07 \\
+LOCF + indicators & 0.575 (0.508--0.633) & 0.438 & 43.6 (39.0--48.0) & 21.9 & 69.5 (64.0--74.1) & 1.00 \\
+LOCF + indicators + temporal features & 0.543 (0.475--0.605) & 0.407 & 41.7 (37.3--45.8) & 21.4 & 68.2 (62.5--73.1) & 1.03 \\
+History window (last three readings + ages) & 0.538 (0.468--0.599) & 0.403 & 42.2 (37.7--46.7) & 22.5 & 67.3 (61.2--72.6) & 1.10 \\
+\multicolumn{7}{l}{\textit{Sequence models (tuned)}} \\
+GRU (carried values, mask, time gaps) & 0.416 (0.369--0.461) & 0.315 & 33.8 (30.1--37.2) & 22.8 & 44.8 (39.5--50.5) & 1.33 \\
+GRU-D & 0.363 (0.319--0.408) & 0.277 & 28.1 (24.4--31.4) & 19.9 & 35.8 (31.3--40.5) & 1.28 \\
+\multicolumn{7}{l}{\textit{AMA and gate}} \\
+AMA & 0.573 (0.508--0.633) & 0.434 & 44.6 (39.9--49.0) & 23.8 & 71.6 (65.9--76.4) & 1.05 \\
+Static evidence gate & 0.583 (0.518--0.642) & 0.439 & 45.2 (40.9--49.5) & 23.7 & 73.9 (67.9--78.7) & 1.03 \\
+\multicolumn{7}{l}{\textit{Reference}} \\
+Complete data (not available in practice) & 0.773 (0.710--0.826) & 0.760 & 77.1 (71.8--81.9) & 65.2 & 78.5 (73.2--83.1) & 0.95 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{PR-AUC on AI4I-PMDI of every input with every tuned classifier family (mean over 10 seeds)}\label{tab:strongfam}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}
+\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.32\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.11\linewidth-12pt}}
+\toprule
+\textbf{Input} & \textbf{XGB} & \textbf{LGBM} & \textbf{RF} & \textbf{HGB} & \textbf{LR} & \textbf{MLP} \\
+\midrule
+Current readings, native missing-value handling & 0.450 & 0.442 & 0.437 & 0.440 & 0.269 & 0.358 \\
+Mean imputation + indicators & 0.430 & 0.444 & 0.437 & 0.416 & 0.269 & 0.360 \\
+Median imputation + indicators & 0.430 & 0.443 & 0.437 & 0.416 & 0.269 & 0.352 \\
+$k$-NN imputation + indicators & 0.423 & 0.425 & 0.437 & 0.424 & 0.376 & 0.370 \\
+LOCF & 0.403 & 0.416 & 0.449 & 0.425 & 0.211 & 0.192 \\
+LOCF + indicators & 0.550 & 0.556 & 0.579 & 0.548 & 0.211 & 0.307 \\
+LOCF + indicators + temporal features & 0.528 & 0.550 & 0.544 & 0.536 & 0.231 & 0.287 \\
+History window (last three readings + ages) & 0.514 & 0.559 & 0.558 & 0.541 & 0.286 & 0.249 \\
+AMA & 0.553 & 0.580 & 0.568 & 0.566 & 0.299 & 0.335 \\
+Static evidence gate & 0.579 & 0.589 & 0.589 & 0.576 & 0.301 & 0.351 \\
+Complete data (not available in practice) & 0.773 & 0.775 & 0.761 & 0.773 & 0.449 & 0.592 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{Each strong baseline minus AMA on AI4I-PMDI, both with the tuned best classifier family: difference (95\% paired bootstrap interval over machines), Holm-adjusted $p$-value $p_H$. Recall in percentage points}\label{tab:strongdiff}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}
+\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.26\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.18\linewidth-12pt}}
+\toprule
+\textbf{Input} & \textbf{PR-AUC} & \textbf{PR-AUC, hidden faults} & \textbf{Recall, hidden faults} & \textbf{Recall, visible faults} \\
+\midrule
+Current readings, native missing-value handling & $-$0.126 ($-$0.158 to $-$0.092), $p_H$ = 0.006 & $-$0.227 ($-$0.277 to $-$0.173), $p_H$ = 0.006 & $-$23.9 ($-$29.7 to $-$17.8), $p_H$ = 0.006 & +8.3 (+5.5 to +11.5), $p_H$ = 0.006 \\
+Mean imputation + indicators & $-$0.133 ($-$0.164 to $-$0.099), $p_H$ = 0.006 & $-$0.229 ($-$0.281 to $-$0.175), $p_H$ = 0.006 & $-$23.9 ($-$29.7 to $-$17.8), $p_H$ = 0.006 & +5.9 (+3.3 to +9.1), $p_H$ = 0.006 \\
+Median imputation + indicators & $-$0.133 ($-$0.165 to $-$0.099), $p_H$ = 0.006 & $-$0.229 ($-$0.281 to $-$0.174), $p_H$ = 0.006 & $-$24.2 ($-$30.0 to $-$18.0), $p_H$ = 0.006 & +6.3 (+3.7 to +9.4), $p_H$ = 0.006 \\
+$k$-NN imputation + indicators & $-$0.139 ($-$0.173 to $-$0.101), $p_H$ = 0.006 & $-$0.215 ($-$0.270 to $-$0.156), $p_H$ = 0.006 & $-$23.2 ($-$29.2 to $-$16.6), $p_H$ = 0.006 & +5.2 (+2.1 to +8.7), $p_H$ = 0.006 \\
+LOCF & $-$0.137 ($-$0.164 to $-$0.104), $p_H$ = 0.006 & $-$0.133 ($-$0.167 to $-$0.097), $p_H$ = 0.006 & $-$13.4 ($-$16.3 to $-$10.8), $p_H$ = 0.006 & $-$20.4 ($-$26.6 to $-$14.0), $p_H$ = 0.006 \\
+LOCF + indicators & +0.002 ($-$0.013 to +0.016), $p_H$ = 0.807 & +0.004 ($-$0.014 to +0.019), $p_H$ = 0.854 & $-$1.0 ($-$3.0 to +1.0), $p_H$ = 0.564 & $-$2.1 ($-$4.7 to +0.9), $p_H$ = 0.178 \\
+LOCF + indicators + temporal features & $-$0.030 ($-$0.045 to $-$0.014), $p_H$ = 0.006 & $-$0.026 ($-$0.048 to $-$0.007), $p_H$ = 0.024 & $-$2.9 ($-$5.0 to $-$1.0), $p_H$ = 0.008 & $-$3.3 ($-$6.0 to $-$0.5), $p_H$ = 0.036 \\
+History window (last three readings + ages) & $-$0.036 ($-$0.048 to $-$0.023), $p_H$ = 0.006 & $-$0.031 ($-$0.048 to $-$0.016), $p_H$ = 0.006 & $-$2.4 ($-$4.1 to $-$0.7), $p_H$ = 0.012 & $-$4.2 ($-$6.7 to $-$1.7), $p_H$ = 0.008 \\
+GRU (carried values, mask, time gaps) & $-$0.157 ($-$0.186 to $-$0.123), $p_H$ = 0.006 & $-$0.119 ($-$0.156 to $-$0.081), $p_H$ = 0.006 & $-$10.8 ($-$14.2 to $-$7.0), $p_H$ = 0.006 & $-$26.7 ($-$32.6 to $-$20.2), $p_H$ = 0.006 \\
+GRU-D & $-$0.210 ($-$0.245 to $-$0.170), $p_H$ = 0.006 & $-$0.157 ($-$0.201 to $-$0.111), $p_H$ = 0.006 & $-$16.5 ($-$20.7 to $-$12.0), $p_H$ = 0.006 & $-$35.7 ($-$41.2 to $-$29.4), $p_H$ = 0.006 \\
+Static evidence gate & +0.010 ($-$0.001 to +0.021), $p_H$ = 0.132 & +0.005 ($-$0.008 to +0.018), $p_H$ = 0.854 & +0.6 ($-$1.5 to +2.6), $p_H$ = 0.564 & +2.3 (+0.7 to +4.1), $p_H$ = 0.015 \\
+Complete data (not available in practice) & +0.200 (+0.170 to +0.230), $p_H$ = 0.006 & +0.326 (+0.284 to +0.362), $p_H$ = 0.006 & +32.5 (+28.7 to +35.7), $p_H$ = 0.006 & +7.0 (+3.3 to +11.1), $p_H$ = 0.006 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{Strong baselines on C-MAPSS (uniform schedule, 3 seeds; FD002 normalized within operating condition with training statistics; tuned best classifier family per fold; recall of faulty records at one false alarm per 100)}\label{tab:strongcmapss}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.8\textheight}
+\begin{tabular}{>{\revc\raggedright\arraybackslash}p{0.3\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.17\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.1\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.17\linewidth-12pt}>{\revc\centering\arraybackslash}p{0.1\linewidth-12pt}}
+\toprule
+\textbf{Input} & \textbf{FD001 PR-AUC} & \textbf{FD001 recall (\%)} & \textbf{FD002 PR-AUC} & \textbf{FD002 recall (\%)} \\
+\midrule
+\multicolumn{5}{l}{\textit{Current readings only}} \\
+Current readings, native missing-value handling & 0.915 (0.906--0.926) & 67.2 & 0.863 (0.855--0.871) & 55.7 \\
+\multicolumn{5}{l}{\textit{Imputation + indicators (no history)}} \\
+Mean imputation + indicators & 0.916 (0.906--0.927) & 67.1 & 0.865 (0.858--0.874) & 56.5 \\
+Median imputation + indicators & 0.916 (0.907--0.927) & 67.2 & 0.864 (0.857--0.873) & 56.1 \\
+$k$-NN imputation + indicators & 0.916 (0.906--0.927) & 67.1 & 0.865 (0.857--0.873) & 56.2 \\
+\multicolumn{5}{l}{\textit{Carry-forward and richer history}} \\
+LOCF & 0.938 (0.927--0.949) & 74.6 & 0.920 (0.911--0.929) & 69.6 \\
+LOCF + indicators & 0.940 (0.929--0.951) & 75.2 & 0.913 (0.904--0.923) & 70.9 \\
+LOCF + indicators + temporal features & 0.938 (0.927--0.949) & 75.6 & 0.920 (0.912--0.929) & 70.4 \\
+History window (last three readings + ages) & 0.933 (0.921--0.946) & 75.5 & 0.916 (0.905--0.927) & 71.2 \\
+\multicolumn{5}{l}{\textit{Sequence models (tuned)}} \\
+GRU (carried values, mask, time gaps) & 0.965 (0.958--0.971) & 80.7 & 0.967 (0.963--0.971) & 83.1 \\
+GRU-D & 0.952 (0.944--0.961) & 75.0 & -- & -- \\
+\multicolumn{5}{l}{\textit{AMA and gate}} \\
+AMA & 0.940 (0.928--0.951) & 74.9 & 0.922 (0.913--0.931) & 71.7 \\
+Static evidence gate & 0.940 (0.928--0.951) & 74.9 & 0.922 (0.913--0.931) & 71.7 \\
+\multicolumn{5}{l}{\textit{Reference}} \\
+Complete data (not available in practice) & 0.947 (0.938--0.957) & 77.5 & 0.936 (0.928--0.943) & 74.7 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
