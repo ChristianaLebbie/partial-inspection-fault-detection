@@ -143,7 +143,7 @@ if cm:
             body.append(" & ".join(cells) + r" \\")
     head = r"\textbf{Input} & " + " & ".join(rf"\textbf{{{d.upper()} PR-AUC}} & \textbf{{{d.upper()} recall (\%)}}" for d in cm)
     out.append(table("tab:strongcmapss",
-                     "Strong baselines on C-MAPSS (uniform schedule, 3 seeds; FD002 normalized within operating condition with "
+                     "Strong baselines on C-MAPSS (uniform schedule, 3 seeds; FD002 normalised within operating condition with "
                      "training statistics; tuned best classifier family per fold; recall of faulty records at one false alarm per 100)",
                      colspec([0.17, 0.10] * len(cm), 0.30), head, body))
 

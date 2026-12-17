@@ -11,7 +11,7 @@ from pfi.runner import RES
 
 G = pd.read_csv(RES / "exp45_grid_summary.csv"); GA = pd.read_csv(RES / "exp45_gain_by_age.csv")
 SC = pd.read_csv(RES / "exp45_schedule_change.csv") if (RES / "exp45_schedule_change.csv").exists() else None
-NAME = {"ai4i": "AI4I-PMDI", "fd001": "FD001", "fd002": "FD002 (normalized)"}
+NAME = {"ai4i": "AI4I-PMDI", "fd001": "FD001", "fd002": "FD002 (normalised)"}
 MAIN = {"ai4i": "realistic", "fd001": "uniform", "fd002": "uniform"}
 m = lambda v: f"{v:.3f}".replace("-", "$-$")
 sg = lambda v: ("+" if v >= 0 else "$-$") + f"{abs(v):.3f}"
