@@ -15,7 +15,7 @@ ORDER = ["1-1", "2-3", "4-6", "7-10", "11-20", "21-40", "41-80", "81-160"]   # >
 SETS = [("AI4I-PMDI", "raw", "AI4I-PMDI, temperatures and tool wear", "#1f6fb2", ["air", "proc", "wear"]),
         ("AI4I-PMDI", "raw", "AI4I-PMDI, speed and torque", "#c8553d", ["rpm", "torque"]),
         ("C-MAPSS FD001", "raw", "C-MAPSS FD001", "#2a9d5c", None),
-        ("C-MAPSS FD002", "normalised", "C-MAPSS FD002, normalized", "#7a4fb0", None)]
+        ("C-MAPSS FD002", "normalised", "C-MAPSS FD002, normalised", "#7a4fb0", None)]
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
 
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
@@ -54,7 +54,7 @@ st = pd.read_csv(RES / "exp42_evidence_vs_reconstruction_stats.csv").iloc[0]
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.8), sharey=True)
 cols = {"AI4I-PMDI": "#c8553d", "C-MAPSS FD001": "#2a9d5c", "C-MAPSS FD002": "#7a4fb0"}
 for (d, h), g in C.groupby(["dataset", "history"]):
-    lab = f"{d} ({'normalized' if h == 'normalised' else h})"
+    lab = f"{d} ({'normalised' if h == 'normalised' else h})"
     mk = "s" if h == "raw" and d == "C-MAPSS FD002" else "o"
     ax[0].scatter(g.R2.clip(-2, 1), g.E.clip(0, 2), s=9, alpha=0.55, color=cols[d], marker=mk, label=lab)
     ax[1].scatter(g.nMAE.clip(0, 2), g.E.clip(0, 2), s=9, alpha=0.55, color=cols[d], marker=mk)
@@ -62,7 +62,7 @@ for a in ax:
     a.axhline(0.5, color="k", ls="--", lw=0.8)
 ax[0].axvline(0.5, color="grey", ls=":", lw=0.8)
 ax[0].set_xlabel("Reconstruction R$^2$ of the last reading (clipped at -2)"); ax[0].set_ylabel("Evidence retention rate E (clipped at 2)")
-ax[1].set_xlabel("Normalized MAE of the last reading (MAE / standard deviation)")
+ax[1].set_xlabel("Normalised MAE of the last reading (MAE / standard deviation)")
 ax[0].set_title(f"(a) Spearman correlation {st.spearman_E_R2:.2f}", fontsize=8.5)
 ax[1].set_title(f"(b) Spearman correlation {st.spearman_E_nMAE:.2f}", fontsize=8.5)
 fig.legend(*ax[0].get_legend_handles_labels(), fontsize=7.5, frameon=False, loc="lower center", ncol=4)

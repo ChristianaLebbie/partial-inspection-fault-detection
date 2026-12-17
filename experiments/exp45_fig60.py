@@ -6,7 +6,7 @@ import numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[1]; G = pd.read_csv(ROOT / "results" / "exp45_grid_summary.csv")
 FIG = ROOT.parent / "overleaf_git" / "figures" / "f60_missing_grid.png"
-NAMES = {"ai4i": "AI4I-PMDI", "fd001": "C-MAPSS FD001", "fd002": "C-MAPSS FD002 (normalized)"}
+NAMES = {"ai4i": "AI4I-PMDI", "fd001": "C-MAPSS FD001", "fd002": "C-MAPSS FD002 (normalised)"}
 MAIN = {"ai4i": "realistic", "fd001": "uniform", "fd002": "uniform"}
 COL = {"main": "k", "uniform": "tab:gray", "A-heavy": "tab:blue", "C-heavy": "tab:orange", "rare-C": "tab:green", "round-robin": "tab:purple"}
 LS = {0.3: "-", 0.1: ":", 0.5: "--"}

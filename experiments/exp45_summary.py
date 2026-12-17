@@ -28,7 +28,7 @@ FIGDIR = Path(__file__).resolve().parents[2] / "overleaf_git" / "figures"
 SLOW = {"ai4i": ["air", "proc", "wear"]}; FAST = {"ai4i": ["rpm", "torque"]}
 AGE_BINS = [(1, 1), (2, 3), (4, 6), (7, 10), (11, 20), (21, 40), (41, 80), (81, 160), (161, 10**9)]
 LAB = lambda lo, hi: f"{lo}-{hi}" if hi < 10**8 else f">{lo - 1}"
-NAMES = {"ai4i": "AI4I-PMDI", "fd001": "C-MAPSS FD001", "fd002": "C-MAPSS FD002 (normalized)"}
+NAMES = {"ai4i": "AI4I-PMDI", "fd001": "C-MAPSS FD001", "fd002": "C-MAPSS FD002 (normalised)"}
 DS = {}
 
 
