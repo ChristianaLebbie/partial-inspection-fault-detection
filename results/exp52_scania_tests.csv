@@ -1,0 +1,11 @@
+data,kind,method,versus,method_PRAUC,versus_PRAUC,diff,ci_lo,ci_hi,p,better,p_holm
+scania,primary,SELECT,AMA (xgb),0.038,0.0367,0.0013,-0.0024,0.0048,0.454,2/3,1.0
+scania,primary,SELECT,ev_gate (xgb),0.038,0.0365,0.0014,-0.0023,0.0047,0.39,3/3,1.0
+scania,primary,SELECT,locf_ind (xgb),0.038,0.0388,-0.0008,-0.0062,0.0032,0.654,1/3,1.0
+scania,primary,SELECT,GRU expert,0.038,0.0301,0.0079,0.0005,0.0167,0.028,3/3,0.112
+scania,ablation,SELECT,STACK (no inspection terms),0.038,0.0382,-0.0002,-0.0019,0.0019,0.668,2/3,
+scania,ablation,SELECT,AVG,0.038,0.0383,-0.0004,-0.0042,0.0036,0.802,1/3,
+scania,ablation,SELECT,expert C (current),0.038,0.0326,0.0053,0.0012,0.0116,0.008,3/3,
+scania,ablation,IA_CHS,STACK (no inspection terms),0.0379,0.0382,-0.0002,-0.0009,0.0002,0.25,0/3,
+scania,ablation,IA_CHS,AVG,0.0379,0.0383,-0.0004,-0.0031,0.0024,0.756,1/3,
+scania,ablation,IA_CHS,expert C (current),0.0379,0.0326,0.0053,0.0013,0.0112,0.004,3/3,

@@ -1,0 +1,7 @@
+data,GRU_PRAUC,diff,ci90_lo,ci90_hi,delta_0.5%,equivalent_0.5%,delta_1.0%,equivalent_1.0%,delta_2.0%,equivalent_2.0%
+fd003,0.9674,-0.0023,-0.0061,0.0015,0.0048,False,0.0097,True,0.0193,True
+fd004,0.9542,-0.0,-0.002,0.002,0.0048,True,0.0095,True,0.0191,True
+fd001,0.9649,0.0056,0.003,0.0081,0.0048,False,0.0096,True,0.0193,True
+fd002,0.9671,0.0012,0.0,0.0024,0.0048,True,0.0097,True,0.0193,True
+ai4i,0.4158,0.1796,0.1486,0.2021,0.0021,False,0.0042,False,0.0083,False
+scania,0.0301,0.0079,0.0018,0.0152,0.0002,False,0.0003,False,0.0006,False

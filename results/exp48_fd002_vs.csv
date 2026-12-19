@@ -1,0 +1,7 @@
+method,versus,dPRAUC,ci_lo,ci_hi,p,better
+router_CHS,tuned GRU,0.0042,0.0019,0.0066,0.001,2/3
+router_CHS,tuned GRU-D,0.0131,0.01,0.0165,0.001,3/3
+router_CHS,AMA,0.0451,0.0382,0.0513,0.001,3/3
+router_CH,tuned GRU,-0.0412,-0.0476,-0.034,0.001,0/3
+router_CH,tuned GRU-D,-0.0323,-0.0381,-0.0256,0.001,0/3
+router_CH,AMA,-0.0003,-0.0018,0.0012,0.714,1/3
