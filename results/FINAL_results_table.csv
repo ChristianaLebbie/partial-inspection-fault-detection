@@ -81,17 +81,24 @@ C. SCANIA full fleet (exp50),"SCANIA (23,550 trucks)",additional,additional,rout
 C. SCANIA full fleet (exp50),"SCANIA (23,550 trucks)",additional,additional,router_CH,expert C (same run),0.0508,0.0465,0.0043,0.0031,0.006,0.001,,3/3,paired bootstrap over trucks
 C. SCANIA full fleet (exp50),"SCANIA (23,550 trucks)",additional,additional,router_CH,expert H (same run),0.0508,0.0498,0.001,-0.0001,0.0019,0.07,,3/3,paired bootstrap over trucks
 C. SCANIA full fleet (exp50),"SCANIA (23,550 trucks)",additional,additional,router_CH,GRU (exp55),0.0508,0.0422,0.0086,0.0047,0.0119,0.001,,3/3,paired bootstrap over trucks
-D. MetroPT-3 (exp50/exp51),MetroPT-3 (inner folds by hour),additional,additional,router_CH,ev_gate,0.5886,0.5468,0.0418,,,0.0084,,13/15,Wilcoxon over event x schedule
-D. MetroPT-3 (exp50/exp51),MetroPT-3 (inner folds by hour),additional,additional,router_CH,AMA,0.5886,0.5468,0.0418,,,0.0084,,13/15,Wilcoxon over event x schedule
-D. MetroPT-3 (exp50/exp51),MetroPT-3 (inner folds by hour),additional,additional,router_CH,locf_ind,0.5886,0.5296,0.059,,,0.0125,,11/15,Wilcoxon over event x schedule
-D. MetroPT-3 (exp50/exp51),MetroPT-3 (inner folds by hour),additional,additional,router_CH,current,0.5886,0.5073,0.0813,,,0.0637,,12/15,Wilcoxon over event x schedule
-D. MetroPT-3 (exp50/exp51),MetroPT-3 (inner folds by day),additional,additional,router_CH,ev_gate,0.5651,0.5447,0.0204,,,0.4887,,7/15,Wilcoxon over event x schedule
-D. MetroPT-3 (exp50/exp51),MetroPT-3 (inner folds by day),additional,additional,router_CH,AMA,0.5651,0.5447,0.0204,,,0.4887,,7/15,Wilcoxon over event x schedule
-D. MetroPT-3 (exp50/exp51),MetroPT-3 (inner folds by day),additional,additional,router_CH,locf_ind,0.5651,0.5213,0.0437,,,0.3591,,8/15,Wilcoxon over event x schedule
-D. MetroPT-3 (exp50/exp51),MetroPT-3 (inner folds by day),additional,additional,router_CH,current,0.5651,0.5013,0.0638,,,0.0833,,11/15,Wilcoxon over event x schedule
-D. MetroPT-3 (exp50/exp51),MetroPT-3 (inner folds by day),additional,additional,router_CH,GRU_days,0.5651,0.5194,0.0457,,,0.2078,,10/15,Wilcoxon over event x schedule
-D. MetroPT-3 (exp50/exp51),MetroPT-3 (inner folds by day),additional,additional,router_CHS,ev_gate,0.5491,0.5447,0.0044,,,0.978,,7/15,Wilcoxon over event x schedule
-D. MetroPT-3 (exp50/exp51),MetroPT-3 (inner folds by day),additional,additional,router_CHS,AMA,0.5491,0.5447,0.0044,,,0.978,,7/15,Wilcoxon over event x schedule
-D. MetroPT-3 (exp50/exp51),MetroPT-3 (inner folds by day),additional,additional,router_CHS,locf_ind,0.5491,0.5213,0.0278,,,0.8904,,7/15,Wilcoxon over event x schedule
-D. MetroPT-3 (exp50/exp51),MetroPT-3 (inner folds by day),additional,additional,router_CHS,current,0.5491,0.5013,0.0478,,,0.4212,,9/15,Wilcoxon over event x schedule
-D. MetroPT-3 (exp50/exp51),MetroPT-3 (inner folds by day),additional,additional,router_CHS,GRU_days,0.5491,0.5194,0.0297,,,0.3894,,8/15,Wilcoxon over event x schedule
+"F. SCANIA full fleet, validation-selected GRU (exp56, Addendum 2)","SCANIA (23,550 trucks)",additional,additional,router_CH,validation-selected GRU (exp56),0.05078586470292432,0.042025548676294794,0.008760316026629529,0.0055579322761769336,0.011845963953741396,0.001,,3/3,paired bootstrap over trucks; GRU selected by validation PR-AUC per outer fold
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by hour),additional,additional,router_CH,ev_gate,0.5886,0.5468,0.0418,,,0.0084,,13/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by hour),additional,additional,router_CH,AMA,0.5886,0.5468,0.0418,,,0.0084,,13/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by hour),additional,additional,router_CH,locf_ind,0.5886,0.5296,0.059,,,0.0125,,11/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by hour),additional,additional,router_CH,current,0.5886,0.5073,0.0813,,,0.0637,,12/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by hour),additional,additional,router_CH,GRU_days,0.5886,0.5194,0.0692,,,0.0833,,11/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by hour),additional,additional,router_CHS,ev_gate,0.6163,0.5468,0.0695,,,0.0353,,10/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by hour),additional,additional,router_CHS,AMA,0.6163,0.5468,0.0695,,,0.0353,,10/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by hour),additional,additional,router_CHS,locf_ind,0.6163,0.5296,0.0867,,,0.0125,,11/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by hour),additional,additional,router_CHS,current,0.6163,0.5073,0.109,,,0.0353,,12/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by hour),additional,additional,router_CHS,GRU_days,0.6163,0.5194,0.0969,,,0.0151,,12/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by day),additional,additional,router_CH,ev_gate,0.5716,0.5468,0.0247,,,0.7197,,7/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by day),additional,additional,router_CH,AMA,0.5716,0.5468,0.0247,,,0.7197,,7/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by day),additional,additional,router_CH,locf_ind,0.5716,0.5296,0.042,,,0.3028,,7/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by day),additional,additional,router_CH,current,0.5716,0.5073,0.0643,,,0.0833,,11/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by day),additional,additional,router_CH,GRU_days,0.5716,0.5194,0.0522,,,0.1354,,10/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by day),additional,additional,router_CHS,ev_gate,0.5538,0.5468,0.007,,,0.8904,,7/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by day),additional,additional,router_CHS,AMA,0.5538,0.5468,0.007,,,0.8904,,7/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by day),additional,additional,router_CHS,locf_ind,0.5538,0.5296,0.0242,,,0.978,,6/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by day),additional,additional,router_CHS,current,0.5538,0.5073,0.0466,,,0.5614,,8/15,Wilcoxon over event x schedule
+"D. MetroPT-3 (exp51, same code for both groupings)",MetroPT-3 (inner folds by day),additional,additional,router_CHS,GRU_days,0.5538,0.5194,0.0344,,,0.4212,,8/15,Wilcoxon over event x schedule

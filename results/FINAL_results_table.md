@@ -99,7 +99,13 @@ PR-AUC of the method against each reference; diff = method minus reference; p tw
 | SCANIA (23,550 trucks) | additional | additional | router_CH | expert H (same run) | 0.0508 | 0.0498 | +0.0010 | [-0.0001, +0.0019] | 0.070 |  | 3/3 |
 | SCANIA (23,550 trucks) | additional | additional | router_CH | GRU (exp55) | 0.0508 | 0.0422 | +0.0086 | [+0.0047, +0.0119] | 0.001 |  | 3/3 |
 
-## D. MetroPT-3 (exp50/exp51)
+## F. SCANIA full fleet, validation-selected GRU (exp56, Addendum 2)
+
+| Dataset | Role | Kind | Method | vs | Method PR-AUC | vs PR-AUC | Diff | 95% CI | p | Holm p | Better |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| SCANIA (23,550 trucks) | additional | additional | router_CH | validation-selected GRU (exp56) | 0.0508 | 0.0420 | +0.0088 | [+0.0056, +0.0118] | 0.001 |  | 3/3 |
+
+## D. MetroPT-3 (exp51, same code for both groupings)
 
 | Dataset | Role | Kind | Method | vs | Method PR-AUC | vs PR-AUC | Diff | 95% CI | p | Holm p | Better |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -107,16 +113,22 @@ PR-AUC of the method against each reference; diff = method minus reference; p tw
 | MetroPT-3 (inner folds by hour) | additional | additional | router_CH | AMA | 0.5886 | 0.5468 | +0.0418 |  | 0.008 |  | 13/15 |
 | MetroPT-3 (inner folds by hour) | additional | additional | router_CH | locf_ind | 0.5886 | 0.5296 | +0.0590 |  | 0.013 |  | 11/15 |
 | MetroPT-3 (inner folds by hour) | additional | additional | router_CH | current | 0.5886 | 0.5073 | +0.0813 |  | 0.064 |  | 12/15 |
-| MetroPT-3 (inner folds by day) | additional | additional | router_CH | ev_gate | 0.5651 | 0.5447 | +0.0204 |  | 0.489 |  | 7/15 |
-| MetroPT-3 (inner folds by day) | additional | additional | router_CH | AMA | 0.5651 | 0.5447 | +0.0204 |  | 0.489 |  | 7/15 |
-| MetroPT-3 (inner folds by day) | additional | additional | router_CH | locf_ind | 0.5651 | 0.5213 | +0.0437 |  | 0.359 |  | 8/15 |
-| MetroPT-3 (inner folds by day) | additional | additional | router_CH | current | 0.5651 | 0.5013 | +0.0638 |  | 0.083 |  | 11/15 |
-| MetroPT-3 (inner folds by day) | additional | additional | router_CH | GRU_days | 0.5651 | 0.5194 | +0.0457 |  | 0.208 |  | 10/15 |
-| MetroPT-3 (inner folds by day) | additional | additional | router_CHS | ev_gate | 0.5491 | 0.5447 | +0.0044 |  | 0.978 |  | 7/15 |
-| MetroPT-3 (inner folds by day) | additional | additional | router_CHS | AMA | 0.5491 | 0.5447 | +0.0044 |  | 0.978 |  | 7/15 |
-| MetroPT-3 (inner folds by day) | additional | additional | router_CHS | locf_ind | 0.5491 | 0.5213 | +0.0278 |  | 0.890 |  | 7/15 |
-| MetroPT-3 (inner folds by day) | additional | additional | router_CHS | current | 0.5491 | 0.5013 | +0.0478 |  | 0.421 |  | 9/15 |
-| MetroPT-3 (inner folds by day) | additional | additional | router_CHS | GRU_days | 0.5491 | 0.5194 | +0.0297 |  | 0.389 |  | 8/15 |
+| MetroPT-3 (inner folds by hour) | additional | additional | router_CH | GRU_days | 0.5886 | 0.5194 | +0.0692 |  | 0.083 |  | 11/15 |
+| MetroPT-3 (inner folds by hour) | additional | additional | router_CHS | ev_gate | 0.6163 | 0.5468 | +0.0695 |  | 0.035 |  | 10/15 |
+| MetroPT-3 (inner folds by hour) | additional | additional | router_CHS | AMA | 0.6163 | 0.5468 | +0.0695 |  | 0.035 |  | 10/15 |
+| MetroPT-3 (inner folds by hour) | additional | additional | router_CHS | locf_ind | 0.6163 | 0.5296 | +0.0867 |  | 0.013 |  | 11/15 |
+| MetroPT-3 (inner folds by hour) | additional | additional | router_CHS | current | 0.6163 | 0.5073 | +0.1090 |  | 0.035 |  | 12/15 |
+| MetroPT-3 (inner folds by hour) | additional | additional | router_CHS | GRU_days | 0.6163 | 0.5194 | +0.0969 |  | 0.015 |  | 12/15 |
+| MetroPT-3 (inner folds by day) | additional | additional | router_CH | ev_gate | 0.5716 | 0.5468 | +0.0247 |  | 0.720 |  | 7/15 |
+| MetroPT-3 (inner folds by day) | additional | additional | router_CH | AMA | 0.5716 | 0.5468 | +0.0247 |  | 0.720 |  | 7/15 |
+| MetroPT-3 (inner folds by day) | additional | additional | router_CH | locf_ind | 0.5716 | 0.5296 | +0.0420 |  | 0.303 |  | 7/15 |
+| MetroPT-3 (inner folds by day) | additional | additional | router_CH | current | 0.5716 | 0.5073 | +0.0643 |  | 0.083 |  | 11/15 |
+| MetroPT-3 (inner folds by day) | additional | additional | router_CH | GRU_days | 0.5716 | 0.5194 | +0.0522 |  | 0.135 |  | 10/15 |
+| MetroPT-3 (inner folds by day) | additional | additional | router_CHS | ev_gate | 0.5538 | 0.5468 | +0.0070 |  | 0.890 |  | 7/15 |
+| MetroPT-3 (inner folds by day) | additional | additional | router_CHS | AMA | 0.5538 | 0.5468 | +0.0070 |  | 0.890 |  | 7/15 |
+| MetroPT-3 (inner folds by day) | additional | additional | router_CHS | locf_ind | 0.5538 | 0.5296 | +0.0242 |  | 0.978 |  | 6/15 |
+| MetroPT-3 (inner folds by day) | additional | additional | router_CHS | current | 0.5538 | 0.5073 | +0.0466 |  | 0.561 |  | 8/15 |
+| MetroPT-3 (inner folds by day) | additional | additional | router_CHS | GRU_days | 0.5538 | 0.5194 | +0.0344 |  | 0.421 |  | 8/15 |
 
 ## Summary: pre-registered primary tests passed (Holm p < 0.05, SELECT better)
 

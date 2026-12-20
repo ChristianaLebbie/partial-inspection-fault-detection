@@ -45,14 +45,26 @@ rows.append(dict(block="C. SCANIA full fleet (exp50)", dataset="SCANIA (23,550 t
                  diff=G["diff"], ci_lo=G["ci95_lo"], ci_hi=G["ci95_hi"], p=G["p"], p_holm=None, better=G["better"],
                  test="paired bootstrap over trucks"))
 
-# 4. MetroPT-3, both inner-fold groupings
-for f, grp, me, refs in [("exp50_metropt_v5.csv", "hour", "router_CH", ["ev_gate", "AMA", "locf_ind", "current"]),
-                         ("exp51_metropt.csv", "day", "router_CH", ["ev_gate", "AMA", "locf_ind", "current", "GRU_days"]),
-                         ("exp51_metropt.csv", "day", "router_CHS", ["ev_gate", "AMA", "locf_ind", "current", "GRU_days"])]:
+# 4. validation-selected GRU on the full SCANIA fleet (exp56, Addendum 2)
+T = pd.read_csv(RES / "exp56_scania_full_vs_tuned.csv").iloc[0]
+S = pd.read_csv(RES / "exp56_scores.csv")
+rows.append(dict(block="F. SCANIA full fleet, validation-selected GRU (exp56, Addendum 2)",
+                 dataset="SCANIA (23,550 trucks)", role="additional", kind="additional",
+                 method="router_CH", versus="validation-selected GRU (exp56)", method_PRAUC=T["router_CH"],
+                 versus_PRAUC=T["tuned_GRU"], diff=T["diff"], ci_lo=T["ci95_lo"], ci_hi=T["ci95_hi"],
+                 p=T["p"], p_holm=None, better=f"{int((S.router_CH > S.tuned).sum())}/{len(S)}",
+                 test="paired bootstrap over trucks; GRU selected by validation PR-AUC per outer fold"))
+
+# 5. MetroPT-3, both inner-fold groupings
+# exp51 hour and day_rerun come from the same code (19 Dec 2026) and give identical baselines; the first exp51 day run
+# (00:13, results/exp51_metropt.csv) had different baseline scores from an earlier version of the script and is not used.
+R5 = ["ev_gate", "AMA", "locf_ind", "current", "GRU_days"]
+for f, grp, me, refs in [("exp51_metropt_hour.csv", "hour", "router_CH", R5), ("exp51_metropt_hour.csv", "hour", "router_CHS", R5),
+                         ("exp51_metropt_day_rerun.csv", "day", "router_CH", R5), ("exp51_metropt_day_rerun.csv", "day", "router_CHS", R5)]:
     D = pd.read_csv(RES / f); D = D[D.FA_target_per_day == 1.0].pivot_table(index=["event", "seed"], columns="method", values="PR_AUC")
     for v in refs:
         diff = D[me] - D[v]
-        rows.append(dict(block="D. MetroPT-3 (exp50/exp51)", dataset=f"MetroPT-3 (inner folds by {grp})", role="additional",
+        rows.append(dict(block="D. MetroPT-3 (exp51, same code for both groupings)", dataset=f"MetroPT-3 (inner folds by {grp})", role="additional",
                          kind="additional", method=me, versus=v, method_PRAUC=round(D[me].mean(), 4), versus_PRAUC=round(D[v].mean(), 4),
                          diff=round(diff.mean(), 4), ci_lo=None, ci_hi=None, p=round(wilcoxon(D[me], D[v]).pvalue, 4), p_holm=None,
                          better=f"{int((diff > 0).sum())}/{len(diff)}", test="Wilcoxon over event x schedule"))
