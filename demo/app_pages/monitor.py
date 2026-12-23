@@ -3,9 +3,9 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 import core
-from studies import overview
+from study_results import overview
 
-from spotlight import show
+from sensor_comparison import show
 
 ctx = st.session_state["ctx"]
 st.html(f"""
@@ -112,3 +112,4 @@ with operations:
     for i, (col, label) in enumerate(zip(st.columns(4), core.JUMPS), 1):
         col.button(f"{i}. {label}", width="stretch", key=f"guide_{i}",
                    on_click=st.session_state.update, kwargs={"guided_jump": label})
+
