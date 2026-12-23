@@ -11,6 +11,14 @@ def verify():
     print("PASS", (app.title or app.subheader)[0].value, flush=True)
 
 verify()
+for mode, expected in [("Original inspection", 1), ("Add pressures", 3), ("Read all groups", 2)]:
+    app.segmented_control(key="evidence_mode").set_value(mode)
+    verify()
+    hits = sum("Leak detected" in el.proto.body for el in app.get("html"))
+    assert hits == expected, (mode, hits)
+app.button(key="explain_replay").click()
+verify()
+assert app.table
 for study in ["Engine tests", "Truck fleet", "Compressor", "Hidden faults"]:
     app.segmented_control(key="study_view").set_value(study)
     verify()

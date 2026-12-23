@@ -4,6 +4,16 @@ Open https://partial-inspection-demo.streamlit.app in a fresh browser window. Wa
 
 ## Tasks
 
+Start with the recorded leak at 21:00. Predict which alarm will change before each click. Keep the time fixed. Record the decisions, open Explain the decisions and compare the scores to the thresholds.
+
+| Sensor selection | Current only | Current + history | Split rule |
+|---|---|---|---|
+| Original inspection | Miss | Detect | Miss |
+| Add pressures | Detect | Detect | Detect |
+| Read all groups | Detect | Miss | Detect |
+
+The table is the observer's answer key. Let the tester try the controls before revealing it. A disagreement with this table is a functional issue to investigate. A missed leak matching the table is a model limitation.
+
 First open Engine tests on Dashboard. Verify that the selected stack averages 0.9651 on FD003 and 0.9542 on FD004. Choose one seed, download the table and compare the first row. Explain why visible-fault recall matters alongside hidden-fault recall. Return to Hidden faults.
 
 Use Guided replay on Dashboard. Return to Dashboard between steps.

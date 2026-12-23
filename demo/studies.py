@@ -57,19 +57,15 @@ STUDIES = {
 def overview():
     st.html("""
     <style>
-    .pfi-hero{background:linear-gradient(115deg,#102741,#12475b);color:white;border-radius:16px;padding:23px 28px}
-    .pfi-hero small{color:#90efdb;letter-spacing:2px;font-weight:700}
-    .pfi-hero h1{color:white!important;font-size:clamp(25px,3vw,38px);line-height:1.14;padding:10px 0}
-    .pfi-hero p{color:#e0edf6;margin:0;max-width:85ch}
     .pfi-chart{display:grid;grid-template-columns:minmax(72px,1fr) 3fr;gap:13px;align-items:center;font-size:14px}
     .pfi-line{display:grid;grid-template-columns:1fr 62px;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
     .pfi-track{background:#8cabc42b;border-radius:4px}
     .pfi-track i{display:block;height:11px;border-radius:4px}
     </style>
-    <div class="pfi-hero"><small>FAULT IDENTIFICATION &nbsp; / &nbsp; PARTIAL INSPECTIONS</small>
-    <h1>When should we trust sensor history?</h1>
-    <p>Inspections leave gaps. A previous reading can reveal a hidden fault or obscure new evidence. Explore the studies, then replay an air leak on a metro compressor.</p></div>""")
-    st.space("small")
+""")
+    from spotlight import show
+    show()
+    st.subheader("Does the pattern hold across machines?", anchor=False)
     key = st.segmented_control("Explore the evidence", list(STUDIES), default="Hidden faults",
                                selection_mode="single", width="stretch", key="study_view") or "Hidden faults"
     source, metric, scale, rows, first, second, result, note = STUDIES[key]
