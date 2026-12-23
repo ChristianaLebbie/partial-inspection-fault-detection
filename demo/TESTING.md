@@ -4,7 +4,11 @@ Open https://partial-inspection-demo.streamlit.app in a fresh browser window. Wa
 
 ## Tasks
 
-Start with the recorded leak at 21:00. Predict which alarm will change before each click. Keep the time fixed. Record the decisions, open Explain the decisions and compare the scores to the thresholds.
+Give the tester the public app link and the following task. Keep the answer key below for the observer.
+
+Open Dashboard → Sensor comparison → Independent system test. For each of the three settings, enter the decisions displayed on the three cards and press Record observation. Complete all three settings, download the CSV and send it back with the browser name, time taken and any confusing step. No login, personal data or installation is required. A complete record contains nine rows. Investigate any row marked Check before using the system in the presentation.
+
+Open Sensor comparison and start with the recorded leak at 21:00. Predict which alarm will change before each click. Keep the time fixed. Record the decisions, open Score details and compare the scores to the thresholds.
 
 | Sensor selection | Current only | Current + history | Split rule |
 |---|---|---|---|
@@ -14,9 +18,9 @@ Start with the recorded leak at 21:00. Predict which alarm will change before ea
 
 The table is the observer's answer key. Let the tester try the controls before revealing it. A disagreement with this table is a functional issue to investigate. A missed leak matching the table is a model limitation.
 
-First open Engine tests on Dashboard. Verify that the selected stack averages 0.9651 on FD003 and 0.9542 on FD004. Choose one seed, download the table and compare the first row. Explain why visible-fault recall matters alongside hidden-fault recall. Return to Hidden faults.
+Open Study results and select Engine tests. Verify that the selected stack averages 0.9651 on FD003 and 0.9542 on FD004. Choose one seed, download the table and compare the first row. Explain why visible-fault recall matters alongside hidden-fault recall. Return to Hidden faults.
 
-Use Guided replay on Dashboard. Return to Dashboard between steps.
+Use Replay presets below the trend on Machine overview. Return to Dashboard between steps.
 
 1. Choose Before the leak. Read the system clock and describe the current status.
 2. Choose Alarm fires. Explain what the alert means. Check the Alarm log for the event.

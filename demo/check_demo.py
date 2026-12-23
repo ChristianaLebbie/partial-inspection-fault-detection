@@ -16,6 +16,12 @@ for mode, expected in [("Original inspection", 1), ("Add pressures", 3), ("Read 
     verify()
     hits = sum("Leak detected" in el.proto.body for el in app.get("html"))
     assert hits == expected, (mode, hits)
+    for radio, decision in zip(app.radio, {"Original inspection":[1,0,1], "Add pressures":[0,0,0], "Read all groups":[0,1,0]}[mode]):
+        radio.set_value(["Detected", "Missed"][decision])
+    next(b for b in app.button if b.label == "Record observation").click()
+    verify()
+assert len(app.session_state["case_log"]) == 3
+assert all(row["Result"] == "Pass" for rows in app.session_state["case_log"].values() for row in rows)
 app.button(key="explain_replay").click()
 verify()
 assert app.table
@@ -23,10 +29,10 @@ for study in ["Engine tests", "Truck fleet", "Compressor", "Hidden faults"]:
     app.segmented_control(key="study_view").set_value(study)
     verify()
     if study == "Engine tests":
-        assert abs(app.dataframe[0].value.iloc[0, 0] - 0.965124) < 1e-6
-        app.radio[0].set_value("FD004")
+        assert abs(next(x.value for x in app.dataframe if "PR-AUC" in x.value.columns).iloc[0, 0] - 0.965124) < 1e-6
+        next(r for r in app.radio if r.label == "Held-out engines").set_value("FD004")
         verify()
-        assert abs(app.dataframe[0].value.iloc[0, 0] - 0.954166) < 1e-6
+        assert abs(next(x.value for x in app.dataframe if "PR-AUC" in x.value.columns).iloc[0, 0] - 0.954166) < 1e-6
 import core
 for name, (event, seed, clock) in core.scenarios().items():
     data, info = core.run(event, seed, 1.0)

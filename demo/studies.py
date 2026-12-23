@@ -5,7 +5,7 @@ import pandas as pd
 
 
 def engine_results():
-    st.subheader("Does learning the combination help?", anchor=False)
+    st.subheader("Model comparison", anchor=False)
     left, right = st.columns(2)
     dataset = left.radio("Held-out engines", ["FD003", "FD004"], horizontal=True)
     seed = right.selectbox("Inspection schedule", ["Mean of three", "Seed 0", "Seed 1", "Seed 2"])
@@ -63,9 +63,7 @@ def overview():
     .pfi-track i{display:block;height:11px;border-radius:4px}
     </style>
 """)
-    from spotlight import show
-    show()
-    st.subheader("Does the pattern hold across machines?", anchor=False)
+    st.subheader("Study results", anchor=False)
     key = st.segmented_control("Explore the evidence", list(STUDIES), default="Hidden faults",
                                selection_mode="single", width="stretch", key="study_view") or "Hidden faults"
     source, metric, scale, rows, first, second, result, note = STUDIES[key]
@@ -83,7 +81,7 @@ def overview():
                 bars += f'<div class="pfi-line" aria-label="{method} {v}"><div class="pfi-track"><i style="width:{float(value)*100/scale}%;background:{color}"></i></div><strong>{v}</strong></div>'
             bars += "</div>"
         graph.html(f'<div style="font-size:14px;margin-bottom:12px">{legend}</div><div class="pfi-chart">{bars}</div>')
-        story.markdown("**What changes?**")
+        story.markdown("**Finding**")
         story.write(result)
         story.caption(note)
     if key == "Engine tests":
