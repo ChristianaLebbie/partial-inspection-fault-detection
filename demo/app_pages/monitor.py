@@ -3,6 +3,10 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 import core
+from studies import overview
+
+overview()
+st.subheader("MetroPT-3 · Compressor replay", anchor=False)
 
 with st.expander("Guided replay · 3 minutes", expanded=True):
     st.write("Can a previous inspection reveal a leak when the relevant sensors are missing?")

@@ -6,11 +6,19 @@ app = AppTest.from_file(str(Path(__file__).with_name("app.py")), default_timeout
 def verify():
     app.run()
     errors = [e.message for e in app.exception] + [e.value for e in app.error]
-    if errors or not app.title:
+    if errors or not (app.title or app.subheader):
         raise RuntimeError(errors or "No page title")
-    print("PASS", app.title[0].value, flush=True)
+    print("PASS", (app.title or app.subheader)[0].value, flush=True)
 
 verify()
+for study in ["Engine tests", "Truck fleet", "Compressor", "Hidden faults"]:
+    app.segmented_control(key="study_view").set_value(study)
+    verify()
+    if study == "Engine tests":
+        assert abs(app.dataframe[0].value.iloc[0, 0] - 0.965124) < 1e-6
+        app.radio[0].set_value("FD004")
+        verify()
+        assert abs(app.dataframe[0].value.iloc[0, 0] - 0.954166) < 1e-6
 import core
 for name, (event, seed, clock) in core.scenarios().items():
     data, info = core.run(event, seed, 1.0)

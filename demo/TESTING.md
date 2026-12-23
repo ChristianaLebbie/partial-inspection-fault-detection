@@ -4,6 +4,8 @@ Open https://partial-inspection-demo.streamlit.app in a fresh browser window. Wa
 
 ## Tasks
 
+First open Engine tests on Dashboard. Verify that the selected stack averages 0.9651 on FD003 and 0.9542 on FD004. Choose one seed, download the table and compare the first row. Explain why visible-fault recall matters alongside hidden-fault recall. Return to Hidden faults.
+
 Use Guided replay on Dashboard. Return to Dashboard between steps.
 
 1. Choose Before the leak. Read the system clock and describe the current status.

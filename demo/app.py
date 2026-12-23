@@ -73,5 +73,6 @@ page = st.navigation(
 ctx = core.sidebar()
 st.session_state["ctx"] = ctx
 core.player(ctx)
-st.title(page.title, anchor=False)
+if page.title != "Dashboard":
+    st.title(page.title, anchor=False)
 page.run()
