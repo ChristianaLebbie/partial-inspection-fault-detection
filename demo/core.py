@@ -203,8 +203,11 @@ def sidebar():
     with sb.container(horizontal=True, vertical_alignment="center"):
         st.markdown("**APU-01** · air compressor")
         jump = st.menu_button("Jump to", list(JUMPS), key="jump", icon=":material/bolt:", type="tertiary")
-    if jump:                                       # before the widgets below are drawn, so their state can change
+    jump = st.session_state.pop("guided_jump", None) or jump
+    if jump:
         ev, sd, t = scenarios()[JUMPS[jump][0]]
+        st.session_state.update(method="combined", fa=1.0)
+        st.session_state.pop(f"insp_{ev}_{sd}_{t:%Y%m%d%H%M}", None)
         set_scenario(ev, sd, t)
         st.switch_page(JUMPS[jump][1])
     status_slot, clock_slot = sb.container(), sb.container()

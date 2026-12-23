@@ -4,6 +4,14 @@ import pandas as pd
 import streamlit as st
 import core
 
+with st.expander("Guided replay · 3 minutes", expanded=True):
+    st.write("Can a previous inspection reveal a leak when the relevant sensors are missing?")
+    st.caption("Recorded MetroPT-3 data · Each step pauses playback and restores the combined rule at one allowed false alarm per day.")
+    for i, (col, label) in enumerate(zip(st.columns(4), core.JUMPS), 1):
+        col.button(f"{i}. {label}", width="stretch", key=f"guide_{i}",
+                   on_click=st.session_state.update, kwargs={"guided_jump": label})
+    st.caption("Return to Dashboard between steps. Compare the current-only and history alarms on the same inspection. One replay illustrates the mechanism. Use Performance to assess generalisation.")
+
 ctx = st.session_state["ctx"]; d, info, clock, m = ctx["d"], ctx["info"], ctx["clock"], ctx["method"]
 now = d[d.time <= clock]
 if now.empty:
@@ -37,8 +45,9 @@ with st.container(horizontal=True):
     st.metric("Sensors read now", f"{fresh} / {len(sens)}", border=True, height="stretch")
 
 if state == "Alarm":
-    st.error(f"Alarm since {active.start.iloc[0]:%H:%M} · check air system for leaks" if len(active) else "Alarm",
-             icon=":material/error:")
+    onset = f" since {active.start.iloc[0]:%H:%M}" if len(active) else ""
+    st.warning(f"Replay alarm{onset} · The model signals a possible air leak in the recorded compressor data.",
+               icon=":material/notification_important:")
 
 with st.container(border=True):
     with st.container(horizontal=True, vertical_alignment="center"):
