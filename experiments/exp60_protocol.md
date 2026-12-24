@@ -1,0 +1,14 @@
+# Experiment 60 | 23 December 2026 | Exploratory protocol fixed before scoring
+
+## Rationale and scope
+Experiment 59's AI4I stack improved hidden recall versus current only (19.91% to 45.46%) while reducing visible recall (78.22% to 73.05%). A learned sensor list usually matched the fixed one. Test a decision rule protecting visible recall instead of tuning the list again.
+
+Rate constraints are established in [Cotter et al.](https://proceedings.mlr.press/v98/cotter19a.html) and [NP-EO](https://arxiv.org/abs/2310.01009). [GRU-D](https://arxiv.org/abs/1606.01865) models missingness using masks and time intervals. Our test uses a visible-recall floor relative to a current-only detector, with no population guarantees. The specific application may be useful but a focused literature check cannot establish novelty.
+
+Only AI4I-PMDI supplies rule-based visibility labels in the current pipeline. Use 10 seeds 6000–6009 and reassignment seeds 6100–6109. Same 120 machine IDs as before, no new independent sample. Outer training sets contain 153–188 hidden and 76–106 visible faults. Test folds contain 13–31 visible faults. The one-point margin is often smaller than one event. Pool held-out records per seed before comparing. Exclude non-rule faults only from the two subgroup recalls. Schedules are simulated conditional on fault status, so this does not show operational performance.
+
+## Design
+Five grouped outer folds and four grouped inner folds. Fit current and evidence-gated XGBoost experts separately within each training split. Use inner out-of-fold scores to compare raw probability mixtures with history weights 0, .05, ..., 1. Use strict greater-than thresholds at the 99th percentile of inner normal scores (higher order statistic). Maximise hidden recall subject to visible recall at least current-only minus .01 and at most one false alarm per 100 normal records. Break ties by higher visible recall, lower false alarm rate, then lower history weight. Current only is always feasible. Compare against the same search without the visibility constraint, current only, gated history alone and the Experiment 59 logistic stacking procedure refitted on matching splits. No visibility label enters prediction. Selection uses only training folds. Log all candidates and retain held-out scores and alarms.
+
+## Interpretation
+Primary contrast is mean hidden recall minus that of the matched logistic stack. Require positive improvement, mean visible recall within one point of current only or better, and mean false alarms at most one per 100 normals. Report violations by seed, PR-AUC (average precision), overall recall, selected weights, and paired 95% bootstrap intervals over 1000 machine draws shared across seeds (RNG 6001, fixed predictions). Report uncertainty even if thresholds pass. No retuning after evaluation. An interval spanning zero cannot establish superiority. Failure is informative. No claim of external validation.
