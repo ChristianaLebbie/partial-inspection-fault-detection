@@ -17,7 +17,7 @@ for seed in range(6700,6705):
         stem=f'exp67_{schedule}_{seed}'
         dest=Path('results')/(stem+'.csv')
         if dest.exists():continue
-        while min(memory())<2048:
+        while min(memory())<1536:
             print('Waiting',stem,memory(),flush=True)
             time.sleep(20)
         print('Starting',stem,memory(),flush=True)
@@ -29,6 +29,6 @@ for seed in range(6700,6705):
                     job.kill()
                     job.wait()
                     raise RuntimeError('Memory reserve reached')
-                time.sleep(1)
+                time.sleep(.5)
             if job.returncode or not dest.exists():raise RuntimeError('Check '+stem+'.log')
         print('Completed',stem,memory(),flush=True)
