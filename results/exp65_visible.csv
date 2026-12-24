@@ -1,0 +1,11 @@
+schedule,seed,visible,lost,recovered
+random,6500,115,0,5
+random,6501,105,4,1
+random,6502,113,3,1
+random,6503,122,0,3
+random,6504,108,1,1
+rotating,6500,125,0,3
+rotating,6501,116,2,3
+rotating,6502,95,2,10
+rotating,6503,103,2,3
+rotating,6504,95,0,3
