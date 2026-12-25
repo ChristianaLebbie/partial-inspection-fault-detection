@@ -1,0 +1,11 @@
+schedule,seed,rows,triggered,switched,lost_visible,added_visible
+random,6700,10000,412,87,3,3
+random,6701,10000,446,114,2,0
+random,6702,10000,390,82,2,2
+random,6703,10000,413,101,3,3
+random,6704,10000,439,147,0,7
+rotating,6700,10000,421,69,2,1
+rotating,6701,10000,419,89,3,0
+rotating,6702,10000,394,91,3,5
+rotating,6703,10000,424,113,0,4
+rotating,6704,10000,433,71,4,2
