@@ -1,0 +1,10 @@
+model,reference,scope,metric,candidate_only,reference_only,both,neither,p,holm
+complete,exp80,either,early,1,19,12,632,4.00543212890625e-05,0.0003604888916015625
+complete_joint,exp80,either,early,1,18,13,632,7.62939453125e-05,0.0006103515625
+weighted,exp80,either,early,1,15,16,632,0.000518798828125,0.003631591796875
+weighted_joint,exp80,either,early,1,15,16,632,0.000518798828125,0.003631591796875
+complete_mix,exp80,either,early,1,11,20,632,0.00634765625,0.03173828125
+joint,exp80,either,early,0,8,23,633,0.0078125,0.03173828125
+blend,exp80,either,early,0,7,24,633,0.015625,0.046875
+add_complete,exp80,either,early,1,4,27,632,0.375,0.75
+add_weighted,exp80,either,early,1,2,29,632,1.0,1.0
