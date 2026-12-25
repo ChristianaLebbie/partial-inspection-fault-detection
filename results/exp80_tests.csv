@@ -1,0 +1,16 @@
+candidate,reference,scope,metric,candidate_only,reference_only,both,neither,p_two_sided,holm
+union_score,current,either,early,22,9,3,630,0.029449373483657837,0.44174060225486755
+mix,current,either,early,23,10,2,629,0.03508203336969018,0.4911484671756625
+dynamics,current,either,early,20,11,1,632,0.14961278438568115,1.0
+context,current,either,early,18,10,2,634,0.1849333420395851,1.0
+combined,current,either,early,19,11,1,633,0.20048842206597334,1.0
+context,exp79,either,early,5,11,15,633,0.210113525390625,1.0
+combined,exp79,either,early,8,14,12,630,0.28627872467041016,1.0
+dynamics,exp79,either,early,6,11,15,632,0.332305908203125,1.0
+context,history,either,early,5,8,15,636,0.5810546875,1.0
+combined,history,either,early,8,11,12,633,0.6476058959960938,1.0
+mix,history,either,early,6,4,19,635,0.75390625,1.0
+dynamics,history,either,early,6,8,15,635,0.79052734375,1.0
+union_score,history,either,early,9,7,16,632,0.803619384765625,1.0
+mix,exp79,either,early,5,6,20,633,1.0,1.0
+union_score,exp79,either,early,7,8,18,631,1.0,1.0
