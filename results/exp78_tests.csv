@@ -1,0 +1,8 @@
+reference,scope,metric,candidate_only,reference_only,both,neither,p_two_sided,holm
+hard_history,either,early,5,14,8,637,0.063568115234375,0.444976806640625
+smooth_hard_history,either,early,5,11,8,640,0.210113525390625,1.0
+hard_current,either,early,11,7,2,644,0.480682373046875,1.0
+smooth_hard_current,either,early,10,7,3,644,0.629058837890625,1.0
+smooth_balanced_current,either,early,12,10,1,641,0.8318119049072266,1.0
+balanced_current,either,early,12,10,1,641,0.8318119049072266,1.0
+balanced_history,either,early,2,1,11,650,1.0,1.0
