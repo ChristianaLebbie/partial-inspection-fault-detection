@@ -1,0 +1,12 @@
+study,criteria_met,criteria_evaluated,source
+62,0,10,exp62_paired.csv
+63,8,10,exp63_paired.csv
+64,10,10,exp64_paired.csv
+65,6,10,exp65_paired.csv
+66,4,10,exp66_paired.csv
+67,10,16,exp67_paired.csv
+68,14,34,exp68_paired.csv
+69,16,42,exp69_paired.csv
+64_external_bounds,10,32,exp64_external_bounds.csv
+65_regime_bounds,9,16,exp65_regime_bounds.csv
+68_supplement_bounds,12,30,exp68_supplement_bounds.csv
