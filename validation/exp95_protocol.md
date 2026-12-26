@@ -1,0 +1,5 @@
+# Experiment 95 | Separate FD004 test engines
+
+Use every official FD004 test cycle. Label positive when final remaining life plus cycles to trajectory end is at most 30. These engines were used for other research including Experiment 64. They are separate from training the Experiment 94 correction and the base models, but are neither a pristine study nor a new equipment family.
+
+One fixed seed 0, random_mix 100 for training and independent 95100 for test. Fit C/H/GRU on FD004 training engines using Experiment 57 preprocessing and the Experiment 52 fixed GRU settings with internal early stopping. Fit ordinary stack on stored Experiment 57 grouped training predictions. Use unchanged Experiment 94 regular-grid rule with correction trained exclusively on FD001–003 seed 0. No test tuning. Compare full to ordinary, generic bounded and fast-rise anchor by paired AP, resampling test engines 20000 times, two-sided Bonferroni intervals for three contrasts at family 5%. Require positive lower bounds against ordinary for superiority and generic for added inspection value. Report terminal-cycle AP descriptively. No claim of publication priority from statistical tests.
