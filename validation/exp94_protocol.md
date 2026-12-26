@@ -1,0 +1,7 @@
+# Experiment 94 | Bounded transfer with a sampling check
+
+Retrospective design informed by 91–93. FD001 lost heavily in one seed. SCANIA lost in all three and only 14.6% of within-truck consecutive gaps were one step. These observations motivate the design but cannot establish causation. Use acquisition metadata (regular cycle grid versus irregular readouts) fixed before scoring. No inference from future gaps at prediction time.
+
+For regular cycles use the fast-rise anchor max(current log odds, plain smoothed log odds). Add 0.5 tanh(source correction minus current log odds), bounding the change to half a log-odds unit from the anchor. For irregular sampling use plain smoothing alone. Use Experiment 93 source fits unchanged. Compare to ordinary stacking, anchor alone, the same rule with generic source correction, and unrestricted Experiment 93. For irregular sampling the anchor and generic rule equal plain by construction. This cannot demonstrate inspection-specific benefit there.
+
+Report all three seeds, mean AP and paired equipment bootstrap intervals with 4000 draws (20000 for FD004 including a fresh precision check of Experiment 93 against stack). Bonferroni 21 contrasts at family 5%. Require all five adjusted lower bounds above zero for consistent superiority against ordinary stacking. Test added inspection value against generic separately. Larger resampling only refines numerical precision. No independent validation.
