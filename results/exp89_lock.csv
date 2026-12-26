@@ -1,0 +1,6 @@
+model,cut,tp,fp,selected
+old,0.7823449969291687,3,22,True
+current,0.4995271861553192,2,22,False
+trend,0.552852213382721,3,22,False
+history,0.5289602279663086,3,22,False
+average,0.5084986090660095,4,22,True
