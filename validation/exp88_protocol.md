@@ -1,0 +1,11 @@
+# Experiment 88 | Plan before validation outcomes
+
+Primary test on the official SCANIA Component X validation records. Require 5,046 distinct vehicle IDs disjoint from all training trucks. One prediction per vehicle at its final supplied readout. Positive means class 1–4 (within 48 steps), a different task from Experiment 87. This is same-source vehicle validation, not external-site replication.
+
+Split sorted training vehicles by permutation 88001 into 60% fitting, 20% alarm calibration and 20% stopping calibration. Train boosted trees on readouts, sampling negatives. Use one random eligible positive visit per repaired calibration truck if possible, otherwise one negative visit. Estimate the full threshold on negative calibration examples at the 0.5% upper tail. At decision time use the first 52 of 105 fields, time and past readings of the same fields. Only request the other 53 for continuing trucks. Count current fields, assuming historical records already exist.
+
+Use strict early normal exit. Among positive stopping-calibration records assign infinity to full-detector misses, otherwise use the prefix probability. Use the largest k satisfying BinomialCDF(k,n,0.02) ≤ 0.05 and stop below order statistic k+1. Disable if none. Cap at the lower 10th percentile of actual full detections and the 80th percentile of all prefix scores. Disable if no true detections. This targets incremental losses. Calibration sampling can differ from validation, so rely on test evidence rather than claiming automatic risk control.
+
+Compare the same full detector, the previous minimum-positive rule and a confidence exit at prefix probability below 0.15 with the same final alarm. On Wafer apply the new rule retrospectively with Experiment 86 out-of-fold scores and frozen full cutoff, compare published implementations already run in Experiment 87.
+
+Primary joint criteria on SCANIA at one-sided 0.01 each: savings over 10% of 105 fields, exact paired reduction in false alarms, upper bound for loss among positives below 2 percentage points, upper false-alarm bound below 1%, and lower sensitivity bound above 10% (exploratory floor). Other comparisons descriptive. Never select a new cutoff on validation outcomes.
