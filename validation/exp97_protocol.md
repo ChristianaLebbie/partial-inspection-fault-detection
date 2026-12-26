@@ -1,0 +1,5 @@
+# Experiment 97 | FD004 sensitivity to inspection schedules
+
+Freeze Experiment 95 training, seed 0 and Experiment 94 rule. Generate 20 independent uniform group schedules 97000 through 97019 for the same 248 FD004 test engines. Replay 95100 only as a check, excluded from inference. Score each schedule separately on all cycles with RUL at most 30 positive. No retraining on test cycles or test labels.
+
+Primary estimand is mean paired AP difference across the 20 schedules. Compare full to ordinary stacking and the matched generic correction. Use 5000 paired whole-engine bootstrap draws (seed 97020), same engine counts across every schedule and method, averaging each draw over schedules. Require two-sided Bonferroni 97.5% lower bounds above zero. This conditions on the selected schedules and fitted training model. Separately test schedule reliability on this fixed fleet via two-sided exact binomial sign tests on non-ties, Bonferroni for the two controls at family 5%. Tests address different populations. Never count repeated engines as independent. No claim of new test engines or first invention.
