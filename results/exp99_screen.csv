@@ -1,0 +1,11 @@
+source,split,engines,cycles,exact_trajectories,matching_sensor_rows,conflicting_labels,unmatched
+public_mirror,train,249,61249,249,61249,0,0
+local_copy,train,249,61249,249,61249,0,0
+public_mirror,test,248,41214,248,41214,0,0
+local_copy,test,248,41214,248,41214,0,0
+archive_1,train,249,61249,249,61249,0,0
+archive_1,test,248,41214,248,41214,0,0
+archive_2,train,249,61249,249,61249,0,0
+archive_2,test,248,41214,248,41214,0,0
+archive_3,train,249,61249,249,61249,0,0
+archive_4,train,249,61249,249,61249,0,0
