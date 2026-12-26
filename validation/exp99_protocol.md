@@ -1,0 +1,5 @@
+# Experiment 99 | FD004 eligibility and validation plan
+
+Check complete numerical trajectories after removing engine IDs and sorting cycles. Verify labels separately. A different filename, split or engine number does not qualify as a new history. Screen for exact overlapping sensor records and require documented independent generation under the six-condition dual-fault FD004 specification before evaluating any candidate. Keep the frozen Experiment 94 rule and ordinary stack comparator. Do not pool repeated records. When no new cohort qualifies, report the acquisition failure and perform a planning analysis only.
+
+Use Experiment 98 engine deletion estimates for pilot precision. Compute jackknife standard errors for paired fleet AP gains conditional on the existing predictions. Estimate the independent engine counts needed under each follow-up pattern for 90% marginal power at two-sided alpha .025 per cohort. Include half, observed and double pilot effect scenarios. No new significance test on historical data.
