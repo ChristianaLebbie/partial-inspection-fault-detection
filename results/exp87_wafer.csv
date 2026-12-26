@@ -1,0 +1,3 @@
+method,tp,fp,readings,stops,alarm_removed,alarm_added,alarm_p,new_detection,lost_detection
+ProbabilityThresholdEarlyClassifier,661,13,79.19338092147956,5905,1,4,0.375,2,6
+TEASER,650,12,83.92796885139519,5521,0,4,0.125,7,0
