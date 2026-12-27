@@ -137,6 +137,8 @@ def main(batch,external=False):
                     assert len(np.unique(selected))==k and delay.max()<=5 and delay.min()>=0
                     found=hits(selected,u,y)
                     row[method+'_useful']=int(y[selected].sum())
+                    if method=='filtered':
+                        assert reference.issubset(found)
                     row[method+'_hits']=len(found)
                     row[method+'_lost']=len(before-found)
                     row[method+'_shifted']=int((delay>0).sum())

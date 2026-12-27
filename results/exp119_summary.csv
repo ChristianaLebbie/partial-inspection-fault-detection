@@ -1,0 +1,4 @@
+sample,queues,filter_deficit,filter_lost,filter_added,before,recovered,remaining,deficient_queues,lost_hits,extra_hits_vs_guard,extra_hits_vs_deep,shifted,delay_cycles,all_shift_remaining
+replay,1200,0,371,1666,11,0,11,11,0,0,2037,635,1329,11
+new_masks,90,0,24,127,0,0,0,0,0,0,151,36,64,0
+fd004,90,0,100,43,1,0,1,1,0,0,143,46,127,1
