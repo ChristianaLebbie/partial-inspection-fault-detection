@@ -1,0 +1,3 @@
+# Diagnostic follow-up — robust regression
+
+After seeing the first schedule set for the age safeguard, make one separate comparison. Return to Experiment 107 without the age rule. Fit its scaled FD002 ridge model using five iteratively reweighted updates with Huber cutoff 1.345 times the median absolute deviation scaled by 1.4826. Keep original feature scaling fixed and normalize weights to mean one. No other change to the prediction rule. This reduces the influence of large source residuals without dropping any cases. Report both archived sets using the same engine draws and 99% and 99.5% intervals. This additional development test cannot replace the primary comparison.
