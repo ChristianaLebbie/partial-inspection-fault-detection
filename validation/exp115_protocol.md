@@ -1,0 +1,5 @@
+# Experiment 115 | Bounded expansion of the inspection queue
+
+Before scoring, fix K at floor(1% of visits). Primary policy retains the highest-ranked visit of each engine represented in the first K, adds first appearances in ranks K+1 through 2K while space remains, then fills from the highest remaining scores. Compare against unchanged top K, unrestricted first appearances and a conservative version using 1.5K. Apply identically to all four Experiment 114 rankings. No labels in queue selection.
+
+Primary endpoint is distinct engines with at least one selected visit within 30 cycles of failure. Require higher mean coverage on complete FD001 and PHM08 versus the original fixed queue, and no decrease on both FD003 cohorts with a positive margin over equally treated stacking, separately on each schedule set. Report losses in positive visits, matched stacking comparisons on all cohorts, and any lost engine hits. These are retrospective descriptive comparisons on reused engines. No population or deployment claim.
