@@ -1,0 +1,11 @@
+source,split,rows,identical
+local_mirror,train,20631,True
+external_folder,train,20631,True
+archive_1,train,20631,True
+archive_2,train,20631,True
+local_mirror,test,13096,True
+archive_1,test,13096,True
+archive_2,test,13096,True
+local_mirror,RUL,100,True
+archive_1,RUL,100,True
+archive_2,RUL,100,True
