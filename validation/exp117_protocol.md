@@ -1,0 +1,5 @@
+# Experiment 117 | Matched mixed-fleet protocol
+
+Before scoring, freeze the Experiment 116 exploratory rule. For K=floor(visits/100), expand from 2K to 4K when the first 2K fixed scores cover at least half the engines. Compare fixed, stack and fixed-first fusion with exactly the same number of distinct candidate visits selected by that gate. Fusion takes half from fixed then fills with unseen stacking visits. Include always 2K and always 4K fixed controls to isolate adaptation. All use the Experiment 115 queue.
+
+Construct 10 fixed samples per composition, each with 100 distinct engine histories without replacement within a sample. Use 20, 50 and 80 complete histories split as evenly as possible over FD001, FD003 and PHM08. Divide the remainder equally between FD001 test and FD003 test. Reuse each sample across all 40 schedules. Compare mean distinct engines reached within 30 cycles of failure and useful visits. Require no loss on either outcome versus each comparator in each composition and schedule set for dominance. Report switches and tradeoffs. Reused engines and schedules are descriptive, not independent replications.
