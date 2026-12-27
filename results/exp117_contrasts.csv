@@ -1,0 +1,7 @@
+batch,complete,expanded,stack_coverage,combined_coverage,shallow_coverage,deep_coverage,stack_useful,combined_useful,shallow_useful,deep_useful,dominates
+103,20,0.0,3.715,0.72,0.0,-6.685,0.0,0.0,0.0,0.43,False
+103,50,0.195,5.805,0.0,0.82,-5.025,0.0,0.0,0.0,0.0,False
+103,80,1.0,9.695,0.995,11.535,0.0,0.0,0.0,0.0,0.0,True
+104,20,0.0,3.855,0.745,0.0,-6.65,0.0,0.0,0.0,0.3,False
+104,50,0.205,5.855,0.135,0.82,-4.925,0.0,0.0,0.0,0.0,False
+104,80,1.0,9.755,1.14,12.195,0.0,0.0,0.0,0.0,0.0,True
