@@ -1,0 +1,7 @@
+# Experiment 102 | Direction reversal under transfer
+
+Retrospective development. Prior to freezing, reviewed full-sensor averages for Experiment 101 FD003 late misses and FD001 late cases. FD003 labels informed feature design. No coefficient fitting, normalizer estimation, threshold optimization or model selection on a target cohort. No FD004. All scored inputs use the original partial mask. This is not blind validation.
+
+Reuse FD002-only Experiment 101 stack and inspection schedules. Estimate per-regime sensor means and standard deviations from observed FD002 visits at cycles 1–40. If the trailing 12 visits contain a reading of m7 or m12 more than four source standard deviations above baseline, switch to a logistic score based on trailing 6, 12 and 24 visit sensor means of m2,m3,m4,m11,m17. Fit only on masked FD002. Otherwise mix 90% fast-rise anchor log odds and 10% fallback log odds. Report the no-switch mixture and anchor for diagnosis. No population ID or future input to scoring.
+
+Use cycle AP for remaining life at most 30. Test revised minus stack on complete FD001, FD003 and PHM08, requiring positive adjusted lower bounds on all three. Secondary truncated FD001 and FD003. Paired engine bootstrap 10000 draws with seed 102000 plus cohort index. Bonferroni 98.333% and 97.5% two-sided percentile intervals respectively. Compare against Experiment 101 separately with same adjustment. Retain all losses.
