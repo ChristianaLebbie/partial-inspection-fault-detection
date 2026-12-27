@@ -1,0 +1,9 @@
+dataset,split,engines,sea_only,sea_positive,single_hpc_protocol
+FD001,train,100,100,100,True
+FD001,test,100,100,25,True
+FD002,train,260,0,0,True
+FD002,test,259,0,0,True
+FD003,train,100,100,100,False
+FD003,test,100,100,20,False
+FD004,train,249,0,0,False
+FD004,test,248,0,0,False
