@@ -1,0 +1,5 @@
+# Experiment 128 protocol
+
+Frozen before scoring. New NASA milling machine data. Cases 1-8 fit models, 9-16 test. Predict measured VB >= 0.30 mm (study definition) without interpolation. Split each run into 24 sequential segments, sample three of six channels without replacement per segment under seeds 1280-1282. Use log RMS and its trailing six-segment mean, standardised from source observations with missing inputs neutral. Monitor spindle currents. Any observed absolute deviation above four SD within 12 segments switches to the model excluding currents and adds two log odds. Refit logistic models only on source. Mean segment log odds rank runs. Compare against equal and frozen 90/10 probability blends, both with and without identical priority, and prioritised regular model. Report pure switching descriptively.
+
+Mean run AP across masks. Enumerate all 256 paired case score swaps jointly across masks per comparison. One-sided under case-wise exchangeability, Holm 5% across five comparisons. Require positive gains and adjusted significance against all five. Single machine, no fleet inference. No changes after seeing results.
