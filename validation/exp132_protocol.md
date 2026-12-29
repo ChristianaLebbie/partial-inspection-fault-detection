@@ -1,0 +1,7 @@
+# Experiment 132 | Internal plan before scoring
+
+Reuse Experiment 131 splits and masks. Fit the same regressors and equipment classifiers on 425 training engines. Use 142 calibration engines for thresholds and learning from paired errors, reserving the other 142 for scoring. Earlier experiments examined these cohorts, so this is a retrospective evaluation. No priority.
+
+For disagreements between the raw and predicted-value diagnoses, predict whether the latter is correct. Use residual, score margins, operating settings, elapsed cycles, companion evidence and its availability and age. No future, fault label, stage, injection metadata or engine identifier as policy inputs. Switch above 0.5 to add an alarm and above 0.8 to remove one (a fourfold penalty for losing an alarm). These are decision thresholds on learned scores, not safety guarantees. Train on all observed disagreement cases including unaltered records. Report additional threshold-restricted, symmetric and no-age/availability ablations, matched automatic replacement, averaging, regular and sensor-excluded alternatives. No tuning after evaluation.
+
+Primary descriptive criteria are more corrections and fewer newly missed fault-window diagnoses than automatic replacement on the original corruption mix. Check clean decisions separately and report added false alarms, restored warnings and damage to existing warnings. Pair by engine within subset for 5000 bootstrap draws. No claims of independent replication or deployment guarantees.
