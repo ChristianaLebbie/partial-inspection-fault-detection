@@ -1,0 +1,15 @@
+mode,control,delta,lo,hi,adjusted_lo,adjusted_hi
+fixed,original_margin,0.0,0.0,0.0,0.0,0.0
+matched,original_margin,1587.0,1151.975,2060.0249999999996,1006.7107142857143,2236.4464285714257
+fixed,excluded_margin,0.0,0.0,0.0,0.0,0.0
+matched,excluded_margin,896.0,499.975,1313.0,341.13214285714287,1487.2892857142851
+fixed,either,0.0,0.0,0.0,0.0,0.0
+matched,either,1345.0,941.0,1785.0,816.7107142857143,1962.2892857142851
+fixed,average,0.0,0.0,0.0,0.0,0.0
+matched,average,921.0,593.975,1276.0,451.4214285714286,1423.024999999996
+fixed,detector_weighted,0.0,0.0,0.0,0.0,0.0
+matched,detector_weighted,796.0,459.975,1152.0,331.7107142857143,1290.5785714285703
+fixed,stack,0.0,0.0,0.0,0.0,0.0
+matched,stack,1046.0,729.975,1374.0,605.0,1517.0
+fixed,without_detector,0.0,0.0,0.0,0.0,0.0
+matched,without_detector,1401.0,1013.0,1813.0,861.4214285714286,1968.0

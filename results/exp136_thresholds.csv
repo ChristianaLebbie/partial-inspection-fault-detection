@@ -1,0 +1,17 @@
+mode,method,remaining_budget,cutoff
+fixed,original_margin,-85,inf
+matched,original_margin,20674,-1.4897340318330519
+fixed,excluded_margin,-85,inf
+matched,excluded_margin,20674,-1.7102244631990817
+fixed,either,-85,inf
+matched,either,20674,-1.3896474599773991
+fixed,average,-85,inf
+matched,average,20674,-1.6246272695076853
+fixed,detector_weighted,-85,inf
+matched,detector_weighted,20674,-1.7096555619493599
+fixed,stack,-85,inf
+matched,stack,20674,-0.6484038696497085
+fixed,without_detector,-85,inf
+matched,without_detector,20674,-0.5224829629704391
+fixed,combined,-85,inf
+matched,combined,20674,-0.7509998641464494
