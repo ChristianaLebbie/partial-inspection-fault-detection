@@ -1,0 +1,13 @@
+setting,kind,control,difference,lo,hi
+calibration,drift,instant,145834.0,140013.65,151882.05
+calibration,drift,history4,59218.0,56473.975,62077.34999999999
+calibration,drift,union,76366.0,73150.95,79735.175
+calibration,intermittent,instant,18299.0,17230.975,19411.05
+calibration,intermittent,history4,31010.0,29621.9,32446.025
+calibration,intermittent,union,19177.0,18071.975,20285.025
+roc,drift,instant,135295.0,129907.85,140934.05
+roc,drift,history4,53253.0,50563.975,56053.025
+roc,drift,union,70280.0,67179.8,73526.025
+roc,intermittent,instant,12705.0,11632.925,13790.025
+roc,intermittent,history4,29281.0,27860.925,30739.074999999997
+roc,intermittent,union,16539.0,15403.9,17692.025
