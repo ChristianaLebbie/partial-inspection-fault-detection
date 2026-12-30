@@ -1,0 +1,13 @@
+mode,control,endpoint,saved,harmed,net,lower,upper
+matched,equal,first,51,18,33,10.0,60.0
+matched,equal,urgent,2595,1063,1532,552.0,2666.0249999999996
+matched,quarter,first,5,13,-8,-20.0,2.0
+matched,quarter,urgent,621,474,147,-241.02499999999998,572.0249999999996
+matched,simple,first,60,60,0,-28.0,27.0
+matched,simple,urgent,4434,2452,1982,740.0,3368.0
+blocked,equal,first,70,12,58,35.0,83.0
+blocked,equal,urgent,4247,477,3770,2371.975,5401.074999999999
+blocked,quarter,first,59,13,46,5.0,101.0
+blocked,quarter,urgent,2425,728,1697,-122.0,4104.049999999999
+blocked,simple,first,90,61,29,-2.0249999999999773,62.0
+blocked,simple,urgent,7692,1627,6065,3950.95,8465.025
