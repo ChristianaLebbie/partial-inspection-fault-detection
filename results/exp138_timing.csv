@@ -1,0 +1,7 @@
+condition,remaining_cycles,negatives,original_fp,frozen_fp
+unaltered,31-45,6481,571,1511
+corrupted,31-45,91434,9770,15013
+unaltered,46-100,23972,54,370
+corrupted,46-100,337464,1246,3490
+unaltered,101+,47906,0,0
+corrupted,101+,675552,0,2
