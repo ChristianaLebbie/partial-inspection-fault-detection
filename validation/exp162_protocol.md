@@ -1,0 +1,2 @@
+# Experiment 162 | Same inspections with or without historical trends
+Freeze extra75 from Experiment 161. On its existing follow-up requests, accept additional maximum-only calls if the trend classifier scores at least 0.75. Report 0.50 and 0.90 controls. Require five net new first warnings and no false alarms. Compare current joint scoring, separate votes, trend scoring alone and combined scoring with the same eight readings per request. Preserve all original split and repeated evaluations. These engines have been studied previously. Treat results as exploratory.
