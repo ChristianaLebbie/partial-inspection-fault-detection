@@ -1,0 +1,2 @@
+# Experiment 161 | Same-cycle follow-up
+Freeze the 160 tilt950 extension. Request eight unscheduled peer readings only where maximum agrees with urgency and tilt950 does not. Use a training-fleet classifier with 0.50 primary threshold and 0.25, 0.75 and 0.90 sensitivity controls. Preserve all tilt950 calls. Count new first warnings, additional urgent calls, extra alarms and requests on the original split and ten repeated evaluations. Target at least nine new first warnings and zero total false alarms. This is simulated acquisition, with previously studied evaluation engines.
