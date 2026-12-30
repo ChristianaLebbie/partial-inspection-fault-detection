@@ -1,0 +1,9 @@
+# Experiment 159 | Protocol before scoring
+
+This is a calibration replication on the previously studied 707 C-MAPSS test engines. Their scores were available to earlier studies. No new population or independent method selection is claimed.
+
+Freeze the Experiment 158 ordered score. With random generator seed 159, permute engines within FD001 to FD004 in that order. Use the first floor(60%) of each fleet to set cutoffs, the remainder to evaluate. All sensors, replays, schedules and outcomes for one engine remain on one side. No threshold adjustment after evaluation. Repeat via five engine folds with seed 159 and 9 further seeds (160–168) for sensitivity, without pooling repeat counts as independent observations.
+
+For each schedule separately, on calibration negatives among candidate calls subtract each expert's maximum, then combine the higher margin at 75% and the lower at 25%. Center the resulting score at its calibration maximum among negative candidates. Use strict exceedance. Fixed 25% specialist weighting is primary. Also report fixed 50%, fixed 75%, and the maximum-margin rule from Experiment 157. Use identical candidate calls and the same maximum-negative calibration for each. The calibration protocol is common. Achieved rates may differ.
+
+Primary endpoints are net first original urgent calls retained on uncorrupted histories and net true urgent decisions across all replays versus fixed 25%. Require improvement on both with both lower bounds positive (two-sided 95% paired percentile intervals, 10000 stratified engine draws conditional on the fitted cutoffs), plus 1% overall, 31–45 and above 45 cycles in all 120 fleet by schedule by corruption cells. Report false alarm differences, equal-error-cost net benefit and fleet differences. No claim of matched operating rates unless counts coincide. No pooling of the held-out and sensitivity evaluations.

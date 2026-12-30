@@ -1,0 +1,17 @@
+control,endpoint,difference,lower,upper
+fixed25,first,39,11.0,80.0
+fixed25,true,5541,1791.9250000000002,10197.149999999998
+fixed25,false,0,0.0,0.0
+fixed25,net,5541,1791.9250000000002,10197.149999999998
+fixed50,first,47,28.0,70.0
+fixed50,true,4158,2340.975,6355.074999999999
+fixed50,false,0,0.0,0.0
+fixed50,net,4158,2340.975,6355.074999999999
+fixed75,first,49,25.0,80.0
+fixed75,true,3503,2019.0,5233.025
+fixed75,false,0,0.0,0.0
+fixed75,net,3503,2019.0,5233.025
+maximum,first,-48,-77.0,-25.0
+maximum,true,-3374,-5062.025,-1998.0
+maximum,false,-26,-65.0,0.0
+maximum,net,-3348,-5018.075,-1982.0
