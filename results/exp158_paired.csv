@@ -1,0 +1,17 @@
+rule,mode,comparator,endpoint,saved,lost,net,lower,upper
+ordered,blocked,fixed,first,84,23,61,22.0,110.0
+ordered,blocked,fixed,true_calls,8851,1096,7755,3049.975,13570.05
+ordered,blocked,previous,first,7,98,-91,-129.0,-59.0
+ordered,blocked,previous,true_calls,493,6192,-5699,-7739.0,-3887.9750000000004
+ordered,audit,fixed,first,45,42,3,-23.0,27.0
+ordered,audit,fixed,true_calls,4205,1241,2964,1929.95,4094.0
+ordered,audit,previous,first,59,24,35,14.0,57.0
+ordered,audit,previous,true_calls,2457,1350,1107,340.975,1853.0249999999996
+consensus,blocked,fixed,first,105,27,78,42.0,125.0
+consensus,blocked,fixed,true_calls,10647,1320,9327,4877.925,14726.074999999999
+consensus,blocked,previous,first,15,89,-74,-111.0,-42.0
+consensus,blocked,previous,true_calls,942,5069,-4127,-6255.025,-2368.9750000000004
+consensus,audit,fixed,first,39,36,3,-18.0,25.0
+consensus,audit,fixed,true_calls,3919,1433,2486,1623.0,3450.0249999999996
+consensus,audit,previous,first,64,29,35,13.0,58.0
+consensus,audit,previous,true_calls,2090,1461,629,-35.02499999999998,1287.0
