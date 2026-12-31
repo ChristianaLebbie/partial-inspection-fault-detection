@@ -1,0 +1,138 @@
+"""169 | Engine-relative confirmation of flight alerts on the previously examined DS08 split."""
+from exp165 import read,r,np,pd,sys,StandardScaler,PolynomialFeatures,Ridge,make_pipeline,LogisticRegression,expit,threadpool_limits
+
+def study(x,d,f):
+    sensors=x[:,4:18]
+    w=x[:,18:22]
+    fit=d.unit<=45
+    norm=make_pipeline(StandardScaler(),PolynomialFeatures(2),Ridge(alpha=10))
+    norm.fit(w[fit],sensors[fit])
+    z=pd.DataFrame(sensors-norm.predict(w)).groupby([d.unit,d.cycle]).mean().reset_index(drop=True)
+    u=f.unit.to_numpy()
+    train=u<=45
+    cal=(u>45)&(u<=65)
+    test=u>65
+    y=f.rul.to_numpy()<=30
+    # Exclude T24 and P24 as suspects in both groups.
+    z=z.drop(columns=[0,7]).to_numpy()
+    mode=f.cycle.to_numpy()%2
+    obs=np.where(np.arange(12)//6==mode[:,None],z,np.nan)
+    def history(span):
+        h=pd.DataFrame(obs).groupby(u).ewm(span=span,adjust=False,ignore_na=True).mean()
+        assert np.array_equal(h.index.get_level_values(1),np.arange(len(f)))
+        return np.nan_to_num(h.to_numpy())
+    fast=history(5)
+    delta=fast-history(21)
+    base=np.column_stack([np.nan_to_num(obs),fast,delta,mode])
+    def estimate(X,mask=train):
+        clf=make_pipeline(StandardScaler(),LogisticRegression(C=0.1,max_iter=2000))
+        return clf.fit(X[mask],y[mask]).decision_function(X)
+    pool=estimate(base)
+    spec=np.choose(mode,[estimate(base,train&(mode==i)) for i in range(2)])
+    extra=np.where(np.isnan(obs),z,0)
+    current=expit(estimate(np.c_[extra,mode]))
+    lev=expit(estimate(np.c_[extra,fast,mode]))
+    trend=expit(estimate(np.c_[extra,fast,delta,mode]))
+    def calls(idx):
+        neg=idx&~y
+        m=np.c_[pool,spec]
+        m-=m[neg].max(axis=0)
+        hi=m.max(axis=1)
+        lo=m.min(axis=1)
+        def margin(q):
+            s=q*hi+(1-q)*lo
+            return s-s[neg].max()
+        o=margin(.75)>0
+        maximum=hi>0
+        gap=margin(.95)
+        tilt=o|(maximum&(gap>0))
+        ask=maximum&~tilt
+        level=tilt|(ask&((current>=.75)|(lev>=.75)))
+        return o,maximum,tilt,ask,level,maximum&~level,gap
+    # Exactly the original 165 alert opportunities, no look-ahead.
+    original=calls(cal)[1]
+    def first(mask):
+        return mask & (pd.Series(mask).groupby(u).cumsum().to_numpy()==1)
+    protected=first(original&y)
+    assert sum(test&protected)==25 and sum(test&~y&original)==27
+    # Estimate calibration first alerts without using the engine to set its reference cutoff.
+    proto=np.zeros(len(u),bool)
+    for engine in np.unique(u[cal]):
+        proto[u==engine]=calls(cal&(u!=engine))[1][u==engine]
+    firstcal=first(proto&y)
+    # History from scheduled channels only, starting with the first ten flights.
+    initial=np.where(f.cycle.to_numpy()[:,None]<=10,obs,np.nan)
+    n=pd.DataFrame(np.isfinite(initial)).groupby(u).cumsum().to_numpy()
+    anchor=pd.DataFrame(np.nan_to_num(initial)).groupby(u).cumsum().to_numpy()/np.maximum(1,n)
+    valid=n>0
+    def relative(current):
+        return np.c_[np.where(valid,current-anchor,0),np.where(valid,fast-anchor,0),delta,mode]
+    # High-thrust snapshots use the top quartile of throttle angle within the completed flight.
+    residual=(sensors-norm.predict(w))[:,np.delete(np.arange(14),[0,7])]
+    key=[d.unit,d.cycle]
+    high=pd.Series(w[:,2]).groupby(key).rank(pct=True)>=.75
+    high_z=pd.DataFrame(residual).where(np.broadcast_to(high.to_numpy()[:,None],residual.shape)).groupby(key).mean()
+    assert np.array_equal(high_z.index.to_frame(index=False).values,f[['unit','cycle']].values)
+    active=high_z.to_numpy()
+    assert np.isfinite(active).all()
+    scores=dict(raw=estimate(np.c_[z,fast,delta,mode]),
+                relative=estimate(relative(z)),
+                scheduled=estimate(relative(fast)),
+                high_power=estimate(np.c_[relative(z),active-z]),
+                mean=(lev+trend)/2,minimum=np.minimum(lev,trend))
+    # Retrospective necessary conditions for ANY coordinatewise nondecreasing
+    # confirmation policy on these six scores at original calls.
+    matrix=np.column_stack(list(scores.values()))
+    ni=np.flatnonzero(test&original&~y)
+    gi=np.flatnonzero(test&protected)
+    dominates=(matrix[ni,None,:]>=matrix[gi][None,:,:]).all(axis=2)
+    pairs=pd.DataFrame(dominates.astype(int),columns=[f'first_{u[i]}' for i in gi])
+    pairs.insert(0,'cycle',f.cycle.to_numpy()[ni])
+    pairs.insert(0,'engine',u[ni])
+    pairs.to_csv(r/'exp169_dominance.csv',index=False)
+    print('forced FP',dominates.any(axis=1).sum(),'dominated alerts',dominates.any(axis=0).sum())
+    # A set of protected positives requires the union of their dominant
+    # negative sets. Keep the greatest cardinality per union mask.
+    masks=[sum(1<<int(i) for i in np.flatnonzero(col)) for col in dominates.T]
+    states={0:0}
+    for a in masks:
+        for b,num in list(states.items()):
+            if (a|b).bit_count()<=7:
+                states[a|b]=max(states.get(a|b,0),num+1)
+    print('ceiling at 7',max(states.values()))
+    pd.DataFrame([dict(required_fp=int(dominates.any(axis=1).sum()),upper_bound=max(states.values()))]).to_csv(r/'exp169_limits.csv',index=False)
+    rows=[]; bounds=[]
+    def log(name,policy,flag,cut):
+        assert (flag<=original).all()
+        for e in np.unique(u[test]):
+            k=u==e
+            hit=k&flag&y
+            delay=(f.cycle[hit].iloc[0]-f.cycle[k&protected].iloc[0]) if hit.any() else np.nan
+            rows.append([name,policy,cut,e,sum(k&~y),sum(k&y),sum(k&flag&~y),sum(hit),sum(k&flag&protected),
+                         sum(k&original&~flag&~y),sum(k&original&~flag&y),int(hit.any()),delay])
+    log('reference','original',original,np.nan)
+    for name,score in scores.items():
+        # 165 reference is fitted to the negative maximum. Use ALL calibration
+        # negatives for budget fitting to avoid an empty set of negative calls.
+        neg=score[cal&~y]
+        cut=np.sort(neg)[::-1][len(neg)//100]
+        floor=np.nextafter(score[firstcal].min(),-np.inf)
+        for policy,c in [('budget',cut),('protect',min(cut,floor))]:
+            log(name,policy,original&(score>c),c)
+        bad=score[test&original&~y]
+        good=score[test&protected]
+        bounds.append([name,sum(firstcal),sum(bad>=good.min()),sum(good>np.sort(bad)[::-1][7])])
+    cols='score policy cutoff engine negatives positives fp tp kept cleared lost detected delay'.split()
+    a=pd.DataFrame(rows,columns=cols)
+    a.to_csv(r/'exp169_engines.csv',index=False)
+    b=a.groupby(['score','policy'])[cols[4:-1]].sum()
+    b['fpr']=b.fp/b.negatives
+    b['pass_both']=(b.fp<=7)&(b.kept==25)
+    b.to_csv(r/'exp169_summary.csv')
+    print(b[['fp','tp','kept','detected']].to_string())
+    h=pd.DataFrame(bounds,columns='score cal_first min_fp_keep_all max_kept_at_7'.split())
+    h.to_csv(r/'exp169_bounds.csv',index=False)
+    print(h.to_string(index=False))
+if __name__=='__main__':
+    with threadpool_limits(limits=2): study(*read(sys.argv[1]))
+
