@@ -1,0 +1,9 @@
+variant,channel,detected,injected,clean_flags,clean_total
+exp167,Ps30,3607,3698,418,778
+exp167,T30,24,3628,5,769
+exp168,Ps30,3549,3698,282,778
+exp168,T30,17,3628,2,769
+exp168_time,Ps30,3549,3698,282,778
+exp168_time,T30,39,3628,6,769
+exp168_extra,Ps30,3234,3698,380,778
+exp168_extra,T30,58,3628,9,769
