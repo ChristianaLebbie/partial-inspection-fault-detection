@@ -1,17 +1,18 @@
 """170 | Operating-condition-matched confirmation of flight alerts on the previously examined DS08 split."""
 from exp165 import read,r,np,pd,sys,StandardScaler,PolynomialFeatures,Ridge,make_pipeline,LogisticRegression,expit,threadpool_limits
 
-def study(x,d,f,audit=None):
+def study(x,d,f,audit=None,split=None):
+    fit_end,cal_end=split or (45,65)
     sensors=x[:,4:18]
     w=x[:,18:22]
-    fit=d.unit<=45
+    fit=d.unit<=fit_end
     norm=make_pipeline(StandardScaler(),PolynomialFeatures(2),Ridge(alpha=10))
     norm.fit(w[fit],sensors[fit])
     z=pd.DataFrame(sensors-norm.predict(w)).groupby([d.unit,d.cycle]).mean().reset_index(drop=True)
     u=f.unit.to_numpy()
-    train=u<=45
-    cal=(u>45)&(u<=65)
-    test=u>65
+    train=u<=fit_end
+    cal=(u>fit_end)&(u<=cal_end)
+    test=u>cal_end
     y=f.rul.to_numpy()<=30
     # Exclude T24 and P24 as suspects in both groups.
     z=z.drop(columns=[0,7]).to_numpy()
@@ -54,7 +55,8 @@ def study(x,d,f,audit=None):
     def first(mask):
         return mask & (pd.Series(mask).groupby(u).cumsum().to_numpy()==1)
     protected=first(original&y)
-    assert sum(test&protected)==25 and sum(test&~y&original)==27
+    if split is None:
+        assert sum(test&protected)==25 and sum(test&~y&original)==27
     # Estimate calibration first alerts without using the engine to set its reference cutoff.
     proto=np.zeros(len(u),bool)
     for engine in np.unique(u[cal]):
@@ -107,11 +109,14 @@ def study(x,d,f,audit=None):
         assert np.array_equal(h.index.get_level_values(1),np.arange(len(u)))
         return np.nan_to_num(h.to_numpy())
     history_change=matched(change)
-    assert not (original&test&~later).any()
+    if split is None:
+        assert not (original&test&~later).any()
     scores.update(matched=estimate(np.c_[change,history_change,delta,mode]),
                   matched_only=estimate(np.c_[change,mode]),
                   scheduled_match=estimate(np.c_[np.where(np.isfinite(obs),change,0),history_change,delta,mode]),
                   joint=estimate(np.c_[relative(z),change,history_change,average(dist)]))
+    if split is not None:
+        return audit(f,original,protected,scores,dist,pool,spec,proto)
     if audit is not None:
         return audit(f,original,protected,scores,average(dist),pool,spec)
     # Retrospective necessary conditions for ANY coordinatewise nondecreasing

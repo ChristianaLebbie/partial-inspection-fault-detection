@@ -1,0 +1,5 @@
+split,method,negatives,budget,candidates,engines,first,accepted_fp,accepted_first,cutoff
+DS08,same,989,9,0,0,20,0,20,27.762533488140523
+DS08,excluded,989,9,1,1,20,0,20,27.762533488140523
+DS06_07,same,1054,10,0,0,14,0,14,49.16788777248386
+DS06_07,excluded,1054,10,7,1,14,7,14,49.16788777248386
