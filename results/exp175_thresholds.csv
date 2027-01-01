@@ -1,0 +1,7 @@
+method,cutoff,min_fp_keep_all,max_exact_at_7
+current_median,28.065106889613837,39,1
+current_upper,31.987927709316935,48,1
+rates_median,29.647235052184644,46,1
+rates_upper,31.019056420821837,44,1
+rates_age_median,29.714209579248966,41,1
+rates_age_upper,31.283948656755687,43,1
