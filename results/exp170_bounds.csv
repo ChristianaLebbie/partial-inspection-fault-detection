@@ -1,0 +1,11 @@
+score,cal_first,min_fp_keep_all,max_kept_at_7
+raw,20,26,1
+relative,20,27,1
+scheduled,20,27,1
+high_power,20,27,1
+mean,20,27,1
+minimum,20,27,2
+matched,20,27,1
+matched_only,20,27,1
+scheduled_match,20,27,1
+joint,20,27,1
