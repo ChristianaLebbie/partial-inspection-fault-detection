@@ -1,7 +1,7 @@
 """170 | Operating-condition-matched confirmation of flight alerts on the previously examined DS08 split."""
 from exp165 import read,r,np,pd,sys,StandardScaler,PolynomialFeatures,Ridge,make_pipeline,LogisticRegression,expit,threadpool_limits
 
-def study(x,d,f):
+def study(x,d,f,audit=None):
     sensors=x[:,4:18]
     w=x[:,18:22]
     fit=d.unit<=45
@@ -112,6 +112,8 @@ def study(x,d,f):
                   matched_only=estimate(np.c_[change,mode]),
                   scheduled_match=estimate(np.c_[np.where(np.isfinite(obs),change,0),history_change,delta,mode]),
                   joint=estimate(np.c_[relative(z),change,history_change,average(dist)]))
+    if audit is not None:
+        return audit(f,original,protected,scores,average(dist),pool,spec)
     # Retrospective necessary conditions for ANY coordinatewise nondecreasing
     # confirmation policy on these scores at original calls.
     matrix=np.column_stack(list(scores.values()))
