@@ -1,0 +1,4 @@
+method,negatives,positives,fp,tp,exact,detected,earlier,same,later,added_tp,lost_tp,added_fp,removed_fp,fpr,recall,passed
+original,772,775,27,582,25,25,0,25,0,0,0,0,0,0.034974093264248704,0.7509677419354839,False
+current,772,775,48,634,25,25,16,9,0,52,0,21,0,0.06217616580310881,0.8180645161290323,False
+history,772,775,43,627,24,24,15,9,0,49,4,16,0,0.05569948186528497,0.8090322580645162,False
