@@ -1,0 +1,4 @@
+method,candidate_cut,escalation_cut,cal_neg,candidates,cal_fp,min_fp_keep_all,max_exact_at_7
+boundary_strict,-0.533813157467715,0.4648402002729224,502,5,0,44,1
+base_strict,-0.533813157467715,0.11557192833735952,502,5,0,27,1
+boundary_budget,-0.533813157467715,-inf,502,5,5,44,1
