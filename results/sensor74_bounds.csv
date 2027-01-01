@@ -1,0 +1,7 @@
+method,min_fp_keep_all,forced74,max_exact_at_7
+pair,26,17,1
+T24,27,17,7
+P24,27,17,6
+opposite,27,17,2
+combined,27,17,2
+joint_monotone,23,15,17

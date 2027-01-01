@@ -1,0 +1,5 @@
+# Before 176 | Additional sensor feasibility protocol
+
+Replay 165 original calls. Primary confirmation reads T24 and P24 together on the current flight only. Controls use either alone, six opposite-schedule channels, and all eight extra readings. No scheduled diagnostic inputs or prior readings in confirmation. Operating settings and flight phase are shared. Separate channels do not imply statistical independence. The usually withheld pair may be unreliable, so this is an optimistic clean-data check.
+
+Fit operating residuals and logistic models on 1–45 using residual means, standard deviations and high minus low throttle contrasts. Use 46–65 to set a 1% cutoff on all nonurgent flights and a second cutoff relaxed to protect leave-one-engine-out first calls. Score original opportunities on 66–90. Count exact urgent firsts and premature alarms. Require 25 and at most seven. Check whether any threshold could succeed retrospectively and which premature alerts dominate firsts jointly. Never deploy label-derived bounds.
